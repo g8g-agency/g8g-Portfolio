@@ -25,6 +25,22 @@ export const metadata: Metadata = {
     description:
       'Explore selected brand films, commercials, product videos, and visual concepts by G8G Media across hospitality, real estate, F&B, travel, and tech.',
     url: `${SITE_URL}/work`,
+    images: [
+      {
+        url: '/g8g-media-logo.png',
+        width: 1200,
+        height: 630,
+        type: 'image/png',
+        alt: 'Selected Work & Video Portfolio | G8G Media',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Selected Work & Video Portfolio | G8G Media',
+    description:
+      'Explore selected brand films, commercials, product videos, and visual concepts by G8G Media across hospitality, real estate, F&B, travel, and tech.',
+    images: ['/g8g-media-logo.png'],
   },
 }
 

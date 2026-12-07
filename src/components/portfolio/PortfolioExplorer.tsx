@@ -65,6 +65,7 @@ export function PortfolioExplorer({ initialProjects }: PortfolioExplorerProps) {
       {/* ── C. PROJECT GRID / EMPTY STATE ─────────────────────── */}
       <section className="py-16 md:py-24 relative min-h-[50vh]" aria-label="Portfolio gallery">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="sr-only">Published Case Studies</h2>
           {filteredProjects.length === 0 ? (
             <PortfolioEmptyState
               categoryLabel={activeCategoryItem?.label}

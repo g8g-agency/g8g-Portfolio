@@ -5,7 +5,9 @@ import { Button } from '@/components/ui/Button'
 import { ArrowLeft } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Page Not Found | G8G Media',
+  title: {
+    absolute: 'Page Not Found | G8G Media',
+  },
   description: 'The sequence or page you requested does not exist in our production registry.',
   robots: {
     index: false,

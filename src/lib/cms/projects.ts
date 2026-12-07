@@ -132,6 +132,8 @@ export function mapPayloadProjectToFrontend(doc: Record<string, unknown>): CmsPr
     playbackId,
     clientName: typeof doc.clientName === 'string' ? doc.clientName : undefined,
     year: typeof doc.completionYear === 'number' ? doc.completionYear : undefined,
+    createdAt: typeof doc.createdAt === 'string' ? doc.createdAt : undefined,
+    updatedAt: typeof doc.updatedAt === 'string' ? doc.updatedAt : undefined,
     challenge: typeof doc.challenge === 'string' ? doc.challenge : '',
     solution: typeof doc.solution === 'string' ? doc.solution : '',
     deliverables,
@@ -228,6 +230,16 @@ export async function getPublishedProjectBySlug(slug: string): Promise<CmsProjec
 export async function getPublishedProjectSlugs(): Promise<string[]> {
   const projects = await getPublishedProjects()
   return projects.map((p) => p.slug)
+}
+
+export async function getPublishedProjectSitemapEntries(): Promise<
+  Array<{ slug: string; updatedAt?: string }>
+> {
+  const projects = await getPublishedProjects()
+  return projects.map((p) => ({
+    slug: p.slug,
+    updatedAt: p.updatedAt,
+  }))
 }
 
 export async function getProjectsForView(options?: {

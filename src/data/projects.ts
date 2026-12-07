@@ -46,6 +46,8 @@ export interface Project {
   previewStartTimes?: [number, number]
   clientName?: string
   year?: number
+  createdAt?: string
+  updatedAt?: string
   challenge: string
   solution: string
   deliverables: string[]

@@ -192,9 +192,9 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
           {/* Deliverables checklist */}
           <div className="pt-4 border-t border-border-subtle">
-            <h4 className="font-display text-sm font-semibold text-text-primary uppercase tracking-wider mb-4">
+            <h3 className="font-display text-sm font-semibold text-text-primary uppercase tracking-wider mb-4">
               Master Deliverables Included:
-            </h4>
+            </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {project.deliverables.map((item) => (
                 <div

@@ -83,12 +83,11 @@ const staticSitemapPath = path.join(ROOT_DIR, 'public', 'sitemap.xml')
 assert(!fs.existsSync(staticSitemapPath), 'public/sitemap.xml is removed so src/app/sitemap.ts is not overridden')
 const sitemapEntries = await sitemap()
 const sitemapUrls = sitemapEntries.map((e) => e.url)
-assert(Array.isArray(sitemapEntries) && sitemapEntries.length >= 12, `Dynamic sitemap returns ${sitemapEntries.length} URLs`)
+assert(Array.isArray(sitemapEntries) && sitemapEntries.length >= 10, `Dynamic sitemap returns ${sitemapEntries.length} URLs`)
 
-// Check essential static routes
+// Check essential static routes (excluding redirecting /services)
 const essentialRoutes = [
   'https://www.g8g.agency/',
-  'https://www.g8g.agency/services',
   'https://www.g8g.agency/services/video-production',
   'https://www.g8g.agency/work',
   'https://www.g8g.agency/about',
@@ -97,8 +96,10 @@ const essentialRoutes = [
 essentialRoutes.forEach((route) => {
   assert(sitemapUrls.includes(route), `Includes canonical route: ${route}`)
 })
+assert(!sitemapUrls.includes('https://www.g8g.agency/services'), 'Excludes redirecting /services URL from sitemap')
+assert(!sitemapUrls.some((u) => u.includes('g8g.media')), 'Excludes outdated g8g.media domain from sitemap')
 
-// Check all published project slugs exist in sitemap
+// Check published project slugs exist in sitemap
 assert(projects.length === 6, `Verified registry contains exactly 6 projects (found ${projects.length})`)
 projects.forEach((p) => {
   const projectUrl = `https://www.g8g.agency/work/${p.slug}`
@@ -107,12 +108,10 @@ projects.forEach((p) => {
 
 // Verify draft projects and private/test routes are excluded
 const draftSlugs = [
-  'welcome-hotel-by-itc',
-  'the-shawarma-factory',
   'real-estate',
+  'portfolio',
   'nishkar',
-  'makemytrip',
-  'giordano',
+  'project-set',
 ]
 draftSlugs.forEach((slug) => {
   assert(!sitemapUrls.includes(`https://www.g8g.agency/work/${slug}`), `Excludes draft project slug: ${slug}`)
@@ -145,6 +144,12 @@ assert(org['@context'] === 'https://schema.org', 'Organization context is schema
 assert(org['@type'] === 'Organization', 'Organization @type is Organization')
 assert(org.name === 'G8G Agency', 'Brand name is accurately G8G Agency')
 assert(org.alternateName.includes('G8G Media'), 'Alternate name includes G8G Media')
+assert(org.slogan === 'We Make Brands Impossible to Ignore.', 'Organization slogan matches approved positioning')
+assert(!('priceRange' in org) && !('currenciesAccepted' in org) && !('paymentAccepted' in org), 'Organization excludes LocalBusiness-only pricing/payment fields')
+assert(!('address' in org), 'Organization excludes invalid Worldwide address')
+assert(!('founder' in org) && !('foundingDate' in org), 'Organization excludes unverified founder/foundingDate')
+assert(Array.isArray(org.sameAs) && !org.sameAs.some((u) => u.includes('shandilyaAdarsh')), 'Organization sameAs excludes personal GitHub profile')
+assert(Array.isArray(org.knowsAbout) && org.knowsAbout.includes('AI-Assisted Video Creation') && org.knowsAbout.includes('Instagram & LinkedIn Social Media Management'), 'Organization knowsAbout includes AI video and Instagram/LinkedIn management')
 assert(Array.isArray(org.areaServed) && org.areaServed.length >= 3, 'Organization specifies international geographic reach (GEO)')
 assert(org.hasOfferCatalog && org.hasOfferCatalog['@type'] === 'OfferCatalog', 'Organization declares rich OfferCatalog')
 assert(!('aggregateRating' in org), 'Zero fake aggregate ratings in Organization schema')
@@ -152,7 +157,7 @@ assert(!('review' in org), 'Zero fake reviews in Organization schema')
 
 const serviceSchema = getVideoProductionServiceSchema('https://www.g8g.agency')
 assert(serviceSchema['@type'] === 'Service', 'Service schema @type is Service')
-assert(serviceSchema.serviceType === 'Video Production', 'Service type is Video Production')
+assert(serviceSchema.serviceType === 'Video Production & Digital Brand Growth', 'Service type covers Video Production & Digital Brand Growth')
 
 const breadcrumbs = getBreadcrumbSchema([
   { name: 'Home', path: '/' },
@@ -185,6 +190,12 @@ assert(videoObject.name === sampleProject.title, 'VideoObject name matches proje
 assert(Array.isArray(videoObject.thumbnailUrl), 'VideoObject contains valid thumbnailUrl array')
 assert(typeof videoObject.duration === 'string' && videoObject.duration.startsWith('PT'), 'VideoObject duration is formatted in ISO 8601 (PT)')
 
+const videoObjectWithTimestamp = getVideoObjectSchema(
+  { ...sampleProject, createdAt: '2026-12-05T01:00:00.000Z' },
+  'https://www.g8g.agency',
+)
+assert(videoObjectWithTimestamp.uploadDate === '2026-12-05T01:00:00.000Z', 'VideoObject uses actual CMS createdAt/updatedAt when available')
+
 const processSchema = getProductionProcessSchema('https://www.g8g.agency')
 assert(processSchema['@type'] === 'HowTo', 'Process schema @type is HowTo')
 assert(Array.isArray(processSchema.step) && processSchema.step.length === 4, 'Process contains 4 production steps')
@@ -216,6 +227,34 @@ if (fs.existsSync(llmsFullPath)) {
   assert(fullContent.includes('Executive Summary'), 'llms-full.txt provides full Executive Summary')
   assert(fullContent.includes('Production Workflow'), 'llms-full.txt details 4-phase production pipeline')
 }
+
+// 7. Page Metadata, Canonical Isolation & Heading Hierarchy
+console.log('\n--- 7. Page Metadata, Canonical Isolation & Heading Hierarchy ---')
+const layoutSrc = fs.readFileSync(path.join(ROOT_DIR, 'src', 'app', '(frontend)', 'layout.tsx'), 'utf-8')
+assert(!layoutSrc.includes('25.2048') && !layoutSrc.includes('55.2708'), 'layout.tsx removes unverified Dubai geo coordinates')
+assert(!layoutSrc.includes('alternates:'), 'layout.tsx does not leak homepage canonical to 404 pages')
+
+const notFoundSrc = fs.readFileSync(path.join(ROOT_DIR, 'src', 'app', '(frontend)', 'not-found.tsx'), 'utf-8')
+assert(notFoundSrc.includes('absolute:') && notFoundSrc.includes('index: false'), 'not-found.tsx uses absolute title and noindex')
+
+for (const pageRel of [
+  'about/page.tsx',
+  'contact/page.tsx',
+  'services/video-production/page.tsx',
+  'work/page.tsx',
+]) {
+  const src = fs.readFileSync(path.join(ROOT_DIR, 'src', 'app', '(frontend)', pageRel), 'utf-8')
+  assert(src.includes('images:') && src.includes('twitter:'), `${pageRel} defines explicit Open Graph images and Twitter metadata`)
+}
+
+const servicesSrc = fs.readFileSync(path.join(ROOT_DIR, 'src', 'app', '(frontend)', 'services', 'video-production', 'page.tsx'), 'utf-8')
+assert(!servicesSrc.includes("path: '/services'"), 'Services breadcrumb uses canonical non-redirecting path')
+
+const explorerSrc = fs.readFileSync(path.join(ROOT_DIR, 'src', 'components', 'portfolio', 'PortfolioExplorer.tsx'), 'utf-8')
+assert(explorerSrc.includes('<h2'), 'PortfolioExplorer provides h2 before h3 project cards')
+
+const caseStudySrc = fs.readFileSync(path.join(ROOT_DIR, 'src', 'app', '(frontend)', 'work', '[slug]', 'page.tsx'), 'utf-8')
+assert(!caseStudySrc.includes('<h4'), 'Case study template avoids h2 -> h4 heading skip')
 
 console.log('\n------------------------------------------------------')
 console.log(`Results: ${passedCount} passed, ${failedCount} failed`)

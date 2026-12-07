@@ -10,7 +10,9 @@ import { CONTACT_EMAIL, SITE_URL } from '@/lib/siteConfig'
 import { Mail, Shield, Clock, Lock } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Contact G8G Media | Start a Project',
+  title: {
+    absolute: 'Contact G8G Media | Start a Project',
+  },
   description:
     'Share your goals, timeline, and creative brief with G8G Media for video production, CGI, AI visuals, content strategy, or Instagram & LinkedIn growth.',
   alternates: {
@@ -21,6 +23,22 @@ export const metadata: Metadata = {
     description:
       'Share your goals, timeline, and creative brief with G8G Media for video production, CGI, AI visuals, content strategy, or Instagram & LinkedIn growth.',
     url: `${SITE_URL}/contact`,
+    images: [
+      {
+        url: '/g8g-media-logo.png',
+        width: 1200,
+        height: 630,
+        type: 'image/png',
+        alt: 'Contact G8G Media — Start a Project',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Contact G8G Media | Start a Project',
+    description:
+      'Share your goals, timeline, and creative brief with G8G Media for video production, CGI, AI visuals, content strategy, or Instagram & LinkedIn growth.',
+    images: ['/g8g-media-logo.png'],
   },
 }
 

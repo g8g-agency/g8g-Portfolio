@@ -51,15 +51,10 @@ export function getOrganizationSchema(origin: string = SITE_URL) {
       width: '1200',
       height: '630',
     },
-    slogan: 'Turning Great Ideas into Great Products.',
+    slogan: 'We Make Brands Impossible to Ignore.',
     email: CONTACT_EMAIL,
     description:
-      'G8G Agency is a creative enterprise with G8G Media as its specialized creative production division, delivering cinematic product videos, 3D CGI commercials, luxury real estate visual showcases, and technical brand films.',
-    foundingDate: '2023',
-    founder: {
-      '@type': 'Person',
-      name: 'Adarsh Shandilya',
-    },
+      'G8G Agency is a creative enterprise with G8G Media as its creative production and brand growth division, delivering video production, CGI, animation, AI-assisted visual creation, content strategy, and Instagram & LinkedIn management.',
     areaServed: [
       {
         '@type': 'AdministrativeArea',
@@ -86,83 +81,51 @@ export function getOrganizationSchema(origin: string = SITE_URL) {
         name: 'European Union',
       },
     ],
-    address: {
-      '@type': 'PostalAddress',
-      addressCountry: 'Worldwide',
-      addressLocality: 'Global Digital Production Studio',
-      description: 'Distributed international creative studio serving clients globally.',
-    },
-    priceRange: '$$$',
-    currenciesAccepted: 'USD, EUR, GBP, AED, INR',
-    paymentAccepted: 'Bank Wire, Stripe, Credit Card',
     sameAs: [
-      'https://github.com/shandilyaAdarsh/g8g-Portfolio',
       'https://vimeo.com/g8gmedia',
       'https://www.youtube.com/@g8gmedia',
       'https://www.linkedin.com/company/g8g-media',
       'https://twitter.com/g8gmedia',
     ],
     knowsAbout: [
-      'Video Production',
-      '3D Motion Design & CGI',
-      'Luxury Real Estate Commercial Films',
-      'Automotive Brand Films',
-      'Product Demo Videos',
-      'Technical Explainer Videos',
-      'Product Launch Campaigns',
+      'Creative Video Production',
       'Commercial Advertising',
-      'DaVinci Resolve Studio Color Grading',
-      'Dolby Atmos Spatial Audio',
-      'Unreal Engine 5.4 Cinematics',
-      'Frame.io Review Pipeline',
+      'Brand Films',
+      'Product Videos',
+      '3D CGI & Animation',
+      'AI-Assisted Video Creation',
+      'Digital Content Strategy',
+      'Instagram & LinkedIn Social Media Management',
     ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'G8G Media Production Capabilities',
+      name: 'G8G Media Capabilities',
       itemListElement: [
         {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            name: '3D CGI Commercials & Architectural Films',
+            name: 'Creative Video Production & Filmmaking',
             description:
-              'Photorealistic 3D CGI, volumetric lighting, and cinema-grade commercial films for luxury real estate and physical technology.',
+              'Commercials, brand films, product videos, and narrative storytelling engineered for audience retention.',
           },
         },
         {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            name: 'Product Demo Videos',
+            name: 'CGI, 3D Animation & AI-Assisted Visual Creation',
             description:
-              'Interface-accurate, cinematic demonstration videos communicating the core utility of enterprise SaaS and hardware products.',
+              'Photorealistic 3D CGI, motion design, and AI-assisted video creation for modern brand campaigns.',
           },
         },
         {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            name: 'Technical Explainer Videos',
+            name: 'Digital Content Strategy & Brand Growth',
             description:
-              'Narrative-driven explanatory videos simplifying complex protocols, fintech mechanisms, and cloud architectures.',
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Cinematic Brand Films',
-            description:
-              'High-concept brand anthems establishing visionary positioning, founder legacy, and market authority.',
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Product Launch Keynote Videos',
-            description:
-              'High-impact reveal films engineered for global press conferences, social drops, and keynote reveals.',
+              'Content planning, campaign structure, and ongoing social media management for Instagram and LinkedIn.',
           },
         },
       ],
@@ -185,7 +148,7 @@ export function getWebsiteSchema(origin: string = SITE_URL) {
       '@id': `${origin}/#organization`,
     },
     description:
-      'G8G Media creates product videos, 3D CGI commercials, technical explainers, and brand films that turn complex stories into scroll-stopping video content.',
+      'We make brands impossible to ignore. G8G Media delivers video production, CGI, animation, AI-assisted visual creation, content strategy, and Instagram & LinkedIn growth.',
     inLanguage: 'en-US',
   }
 }
@@ -218,61 +181,43 @@ export function getVideoProductionServiceSchema(origin: string = SITE_URL) {
     '@context': 'https://schema.org',
     '@type': 'Service',
     '@id': `${origin}/services/video-production#service`,
-    name: 'Video Production & Creative Content',
-    serviceType: 'Video Production',
+    name: 'Video Production, CGI, AI Video & Brand Growth',
+    serviceType: 'Video Production & Digital Brand Growth',
     provider: {
       '@id': `${origin}/#organization`,
     },
     description:
-      'End-to-end video production services by G8G Media, including 3D CGI commercials, product demo videos, technical explainers, brand films, and multi-format launch campaigns.',
+      'End-to-end creative services by G8G Media, uniting commercial video production, 3D CGI, animation, AI-assisted video creation, content strategy, and Instagram & LinkedIn social media management.',
     areaServed: 'Worldwide',
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'G8G Media Production Capabilities',
+      name: 'G8G Media Service Capabilities',
       itemListElement: [
         {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            name: 'Product Demo Videos',
+            name: 'Commercial Video Production & Brand Films',
             description:
-              'Cinematic, interface-accurate demonstration videos for digital software and physical tech products.',
+              'Commercials, brand films, and product videos built for clarity, visual craft, and audience retention.',
           },
         },
         {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            name: 'Explainer Videos',
+            name: 'CGI, 3D Animation & AI-Assisted Video Creation',
             description:
-              'Narrative-driven explanatory videos clarifying complex business architectures and mechanisms.',
+              'Photorealistic 3D CGI, motion design, and AI-assisted visual production for product and brand campaigns.',
           },
         },
         {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            name: 'Brand Films',
+            name: 'Digital Content Strategy & Social Media Management',
             description:
-              'High-concept cinematic narratives establishing vision, mission, and long-term brand equity.',
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Product Launch Videos',
-            description:
-              'High-impact cinematic launch films engineered for keynotes, social drops, and press releases.',
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Promotional & Advertising Videos',
-            description:
-              'Paced, performance-tested commercial creatives for paid media and social campaigns.',
+              'Ongoing content planning, creative direction, and social media management for Instagram and LinkedIn.',
           },
         },
       ],
@@ -338,7 +283,7 @@ export function getVideoObjectSchema(project: Project, origin: string = SITE_URL
     name: project.title,
     description: project.description,
     thumbnailUrl: [thumbnailUrl],
-    uploadDate: `${project.year || 2025}-01-01T00:00:00Z`,
+    uploadDate: project.createdAt || project.updatedAt || `${project.year || 2025}-01-01T00:00:00Z`,
     contentUrl: project.videoUrl || undefined,
     embedUrl: project.videoUrl || undefined,
     duration: formatDurationISO(project.duration),

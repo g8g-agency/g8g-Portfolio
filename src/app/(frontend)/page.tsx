@@ -30,7 +30,14 @@ export const metadata: Metadata = {
   description:
     'We make brands impossible to ignore. G8G Media delivers video production, 3D CGI, AI-assisted visual creation, content strategy, and Instagram & LinkedIn growth.',
   alternates: {
-    canonical: `${SITE_URL}/`,
+    canonical: SITE_URL,
+    languages: {
+      'en-US': SITE_URL,
+      'en-GB': SITE_URL,
+      'en-AE': SITE_URL,
+      'en-IN': SITE_URL,
+      'x-default': SITE_URL,
+    },
   },
   openGraph: {
     title: 'G8G Media | Video Production, CGI & Digital Brand Growth',
