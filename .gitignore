@@ -46,3 +46,7 @@ top_portion.png
 /data/inquiries.csv
 /data/*.xlsx
 /data/*.csv
+.neon
+
+# Local source video uploads (never commit to git)
+/video-assets/

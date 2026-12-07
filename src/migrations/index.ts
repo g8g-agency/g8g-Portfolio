@@ -1,0 +1,21 @@
+import * as migration_20261204_134724 from './20261204_134724';
+import * as migration_20261204_141236 from './20261204_141236';
+import * as migration_20261205_005400 from './20261205_005400';
+
+export const migrations = [
+  {
+    up: migration_20261204_134724.up,
+    down: migration_20261204_134724.down,
+    name: '20261204_134724',
+  },
+  {
+    up: migration_20261204_141236.up,
+    down: migration_20261204_141236.down,
+    name: '20261204_141236',
+  },
+  {
+    up: migration_20261205_005400.up,
+    down: migration_20261205_005400.down,
+    name: '20261205_005400'
+  },
+];
