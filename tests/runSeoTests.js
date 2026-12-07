@@ -19,6 +19,8 @@ import {
   getContactPageSchema,
 } from '../src/lib/structuredData.ts'
 import { projects } from '../src/data/projects.ts'
+import robots from '../src/app/robots.ts'
+import sitemap from '../src/app/sitemap.ts'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
@@ -43,56 +45,81 @@ console.log('======================================================\n')
 
 // 1. Robots.txt & AI Crawler Verification (SEO + AEO + GEO)
 console.log('--- 1. Robots.txt Directives & AI Crawlers ---')
-const robotsPath = path.join(ROOT_DIR, 'public', 'robots.txt')
-assert(fs.existsSync(robotsPath), 'public/robots.txt exists on disk')
-if (fs.existsSync(robotsPath)) {
-  const robotsContent = fs.readFileSync(robotsPath, 'utf-8')
-  assert(robotsContent.includes('User-agent: *'), 'Specifies User-agent: *')
-  assert(robotsContent.includes('Allow: /'), 'Allows root path indexing')
-  assert(robotsContent.includes('Disallow: /api/'), 'Disallows indexing of backend /api/ endpoints')
-  assert(
-    robotsContent.includes('Sitemap: https://g8g.media/sitemap.xml'),
-    'Declares canonical sitemap location',
-  )
-  assert(robotsContent.includes('User-agent: GPTBot'), 'Explicitly allows OpenAI GPTBot for ChatGPT search')
-  assert(robotsContent.includes('User-agent: PerplexityBot'), 'Explicitly allows PerplexityBot for Perplexity AI')
-  assert(robotsContent.includes('User-agent: ClaudeBot'), 'Explicitly allows Anthropic ClaudeBot')
-  assert(robotsContent.includes('User-agent: Google-Extended'), 'Explicitly allows Google-Extended for Gemini / SGE')
-}
+const staticRobotsPath = path.join(ROOT_DIR, 'public', 'robots.txt')
+assert(!fs.existsSync(staticRobotsPath), 'public/robots.txt is removed so src/app/robots.ts is not overridden')
+const robotsConfig = robots()
+const rulesList = Array.isArray(robotsConfig.rules) ? robotsConfig.rules : [robotsConfig.rules]
+const wildcardRule = rulesList.find((r) => r.userAgent === '*')
+assert(Boolean(wildcardRule), 'Specifies User-agent: *')
+assert(wildcardRule?.allow === '/', 'Allows root path indexing')
+assert(
+  Array.isArray(wildcardRule?.disallow) &&
+    wildcardRule.disallow.includes('/admin') &&
+    wildcardRule.disallow.includes('/api/'),
+  'Disallows indexing of /admin and /api/ endpoints',
+)
+assert(
+  robotsConfig.sitemap === 'https://www.g8g.agency/sitemap.xml',
+  'Declares canonical sitemap location (https://www.g8g.agency/sitemap.xml)',
+)
+assert(
+  robotsConfig.host === 'https://www.g8g.agency',
+  'Declares canonical host (https://www.g8g.agency)',
+)
+const aiRule = rulesList.find((r) => Array.isArray(r.userAgent))
+const aiAgents = Array.isArray(aiRule?.userAgent) ? aiRule.userAgent : []
+assert(aiAgents.includes('GPTBot'), 'Explicitly allows OpenAI GPTBot for ChatGPT search')
+assert(aiAgents.includes('PerplexityBot'), 'Explicitly allows PerplexityBot for Perplexity AI')
+assert(aiAgents.includes('ClaudeBot'), 'Explicitly allows Anthropic ClaudeBot')
+assert(aiAgents.includes('Google-Extended'), 'Explicitly allows Google-Extended for Gemini / SGE')
+assert(
+  Array.isArray(aiRule?.disallow) && aiRule.disallow.includes('/admin'),
+  'Disallows /admin for AI crawlers as well',
+)
 
-// 2. Sitemap.xml Verification
+// 2. Dynamic Sitemap.xml Verification
 console.log('\n--- 2. XML Sitemap Verification ---')
-const sitemapPath = path.join(ROOT_DIR, 'public', 'sitemap.xml')
-assert(fs.existsSync(sitemapPath), 'public/sitemap.xml exists on disk')
-if (fs.existsSync(sitemapPath)) {
-  const sitemapContent = fs.readFileSync(sitemapPath, 'utf-8')
-  assert(sitemapContent.startsWith('<?xml'), 'Has valid XML declaration')
-  assert(sitemapContent.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'), 'Has valid sitemap urlset namespace')
+const staticSitemapPath = path.join(ROOT_DIR, 'public', 'sitemap.xml')
+assert(!fs.existsSync(staticSitemapPath), 'public/sitemap.xml is removed so src/app/sitemap.ts is not overridden')
+const sitemapEntries = await sitemap()
+const sitemapUrls = sitemapEntries.map((e) => e.url)
+assert(Array.isArray(sitemapEntries) && sitemapEntries.length >= 12, `Dynamic sitemap returns ${sitemapEntries.length} URLs`)
 
-  // Check essential static routes
-  const essentialRoutes = [
-    'https://g8g.media/',
-    'https://g8g.media/services',
-    'https://g8g.media/services/video-production',
-    'https://g8g.media/work',
-    'https://g8g.media/about',
-    'https://g8g.media/contact',
-  ]
-  essentialRoutes.forEach((route) => {
-    assert(sitemapContent.includes(`<loc>${route}</loc>`), `Includes canonical route: ${route}`)
-  })
+// Check essential static routes
+const essentialRoutes = [
+  'https://www.g8g.agency/',
+  'https://www.g8g.agency/services',
+  'https://www.g8g.agency/services/video-production',
+  'https://www.g8g.agency/work',
+  'https://www.g8g.agency/about',
+  'https://www.g8g.agency/contact',
+]
+essentialRoutes.forEach((route) => {
+  assert(sitemapUrls.includes(route), `Includes canonical route: ${route}`)
+})
 
-  // Check all real project slugs exist in sitemap
-  assert(projects.length === 6, `Verified registry contains exactly 6 projects (found ${projects.length})`)
-  projects.forEach((p) => {
-    const projectUrl = `https://g8g.media/work/${p.slug}`
-    assert(sitemapContent.includes(`<loc>${projectUrl}</loc>`), `Includes case study slug: ${p.slug}`)
-  })
+// Check all published project slugs exist in sitemap
+assert(projects.length === 6, `Verified registry contains exactly 6 projects (found ${projects.length})`)
+projects.forEach((p) => {
+  const projectUrl = `https://www.g8g.agency/work/${p.slug}`
+  assert(sitemapUrls.includes(projectUrl), `Includes published case study slug: ${p.slug}`)
+})
 
-  // Verify NO fake or test routes exist
-  assert(!sitemapContent.includes('/test'), 'Excludes testing routes')
-  assert(!sitemapContent.includes('/api'), 'Excludes API endpoints')
-}
+// Verify draft projects and private/test routes are excluded
+const draftSlugs = [
+  'welcome-hotel-by-itc',
+  'the-shawarma-factory',
+  'real-estate',
+  'nishkar',
+  'makemytrip',
+  'giordano',
+]
+draftSlugs.forEach((slug) => {
+  assert(!sitemapUrls.includes(`https://www.g8g.agency/work/${slug}`), `Excludes draft project slug: ${slug}`)
+})
+assert(!sitemapUrls.some((u) => u.includes('/test')), 'Excludes testing routes')
+assert(!sitemapUrls.some((u) => u.includes('/api')), 'Excludes API endpoints')
+assert(!sitemapUrls.some((u) => u.includes('/admin')), 'Excludes /admin route')
 
 // 3. Hosting & SPA Fallbacks
 console.log('\n--- 3. Hosting & SPA Direct Routing Fallbacks ---')
@@ -113,7 +140,7 @@ if (fs.existsSync(vercelPath)) {
 
 // 4. Structured Data (JSON-LD) Validation (SEO + AEO + GEO)
 console.log('\n--- 4. Structured Data (JSON-LD) Schemas ---')
-const org = getOrganizationSchema('https://g8g.media')
+const org = getOrganizationSchema('https://www.g8g.agency')
 assert(org['@context'] === 'https://schema.org', 'Organization context is schema.org')
 assert(org['@type'] === 'Organization', 'Organization @type is Organization')
 assert(org.name === 'G8G Agency', 'Brand name is accurately G8G Agency')
@@ -123,19 +150,19 @@ assert(org.hasOfferCatalog && org.hasOfferCatalog['@type'] === 'OfferCatalog', '
 assert(!('aggregateRating' in org), 'Zero fake aggregate ratings in Organization schema')
 assert(!('review' in org), 'Zero fake reviews in Organization schema')
 
-const serviceSchema = getVideoProductionServiceSchema('https://g8g.media')
+const serviceSchema = getVideoProductionServiceSchema('https://www.g8g.agency')
 assert(serviceSchema['@type'] === 'Service', 'Service schema @type is Service')
 assert(serviceSchema.serviceType === 'Video Production', 'Service type is Video Production')
 
 const breadcrumbs = getBreadcrumbSchema([
   { name: 'Home', path: '/' },
   { name: 'Work', path: '/work' },
-], 'https://g8g.media')
+], 'https://www.g8g.agency')
 assert(breadcrumbs['@type'] === 'BreadcrumbList', 'Breadcrumbs @type is BreadcrumbList')
 assert(breadcrumbs.itemListElement.length === 2, 'Breadcrumbs has 2 hierarchy items')
 
 const sampleProject = projects[0]
-const caseStudySchema = getCaseStudySchema(sampleProject, 'https://g8g.media')
+const caseStudySchema = getCaseStudySchema(sampleProject, 'https://www.g8g.agency')
 assert(caseStudySchema['@type'] === 'CreativeWork', 'Case study @type is CreativeWork')
 assert(caseStudySchema.headline === sampleProject.title, 'Case study headline matches project title')
 assert(caseStudySchema.video && caseStudySchema.video['@type'] === 'VideoObject', 'Case study links to VideoObject schema')
@@ -146,27 +173,27 @@ const sampleFaqs = [
   { question: 'What is the turnaround time?', answer: '3 to 5 weeks standard.' },
   { question: 'Do you offer 3D CGI?', answer: 'Yes, Unreal Engine 5.4 photorealistic CGI.' },
 ]
-const faqSchema = getFaqSchema(sampleFaqs, 'https://g8g.media')
+const faqSchema = getFaqSchema(sampleFaqs, 'https://www.g8g.agency')
 assert(faqSchema['@type'] === 'FAQPage', 'FAQ schema @type is FAQPage')
 assert(Array.isArray(faqSchema.mainEntity) && faqSchema.mainEntity.length === 2, 'FAQ schema formats question-answer entity pairs')
 assert(faqSchema.mainEntity[0]['@type'] === 'Question', 'First item is a Schema Question')
 assert(faqSchema.mainEntity[0].acceptedAnswer['@type'] === 'Answer', 'First item has acceptedAnswer Answer')
 
-const videoObject = getVideoObjectSchema(sampleProject, 'https://g8g.media')
+const videoObject = getVideoObjectSchema(sampleProject, 'https://www.g8g.agency')
 assert(videoObject['@type'] === 'VideoObject', 'VideoObject schema @type is VideoObject')
 assert(videoObject.name === sampleProject.title, 'VideoObject name matches project title')
 assert(Array.isArray(videoObject.thumbnailUrl), 'VideoObject contains valid thumbnailUrl array')
 assert(typeof videoObject.duration === 'string' && videoObject.duration.startsWith('PT'), 'VideoObject duration is formatted in ISO 8601 (PT)')
 
-const processSchema = getProductionProcessSchema('https://g8g.media')
+const processSchema = getProductionProcessSchema('https://www.g8g.agency')
 assert(processSchema['@type'] === 'HowTo', 'Process schema @type is HowTo')
 assert(Array.isArray(processSchema.step) && processSchema.step.length === 4, 'Process contains 4 production steps')
 
-const collectionSchema = getPortfolioCollectionSchema(projects, 'https://g8g.media')
+const collectionSchema = getPortfolioCollectionSchema(projects, 'https://www.g8g.agency')
 assert(collectionSchema['@type'] === 'ItemList', 'Portfolio collection @type is ItemList')
 assert(collectionSchema.itemListElement.length === 6, 'Portfolio ItemList contains all 6 projects')
 
-const contactSchema = getContactPageSchema('https://g8g.media')
+const contactSchema = getContactPageSchema('https://www.g8g.agency')
 assert(contactSchema['@type'] === 'ContactPage', 'ContactPage schema @type is ContactPage')
 assert(contactSchema.mainEntity['@type'] === 'ContactPoint', 'ContactPage includes ContactPoint entity')
 
@@ -178,8 +205,8 @@ if (fs.existsSync(llmsPath)) {
   const llmsContent = fs.readFileSync(llmsPath, 'utf-8')
   assert(llmsContent.includes('# G8G Media'), 'llms.txt declares primary header # G8G Media')
   assert(llmsContent.includes('120M+'), 'llms.txt provides verifiable 120M+ proof points')
-  assert(llmsContent.includes('hello@g8g.media'), 'llms.txt provides direct inquiry channel')
-  assert(llmsContent.includes('https://g8g.media/work'), 'llms.txt includes canonical project links')
+  assert(llmsContent.includes('harsh.raj@g8g.agency'), 'llms.txt provides direct inquiry channel')
+  assert(llmsContent.includes('https://www.g8g.agency/work'), 'llms.txt includes canonical project links')
 }
 
 const llmsFullPath = path.join(ROOT_DIR, 'public', 'llms-full.txt')

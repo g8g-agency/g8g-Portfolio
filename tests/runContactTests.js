@@ -13,11 +13,18 @@
  */
 
 import { EventEmitter } from 'events'
+import fs from 'fs'
+import os from 'os'
+import path from 'path'
 import {
   handleContactRequest,
   resetRateLimitStore,
 } from '../server/contactHandler.ts'
 import { mapQueryToService } from '../src/schemas/contact.ts'
+
+const originalExcelPath = process.env.EXCEL_INQUIRIES_PATH
+const tempTestDir = fs.mkdtempSync(path.join(os.tmpdir(), 'g8g-contact-test-'))
+process.env.EXCEL_INQUIRIES_PATH = path.join(tempTestDir, 'inquiries.xlsx')
 
 // Helper to simulate Node.js IncomingMessage
 function createMockRequest({
@@ -284,6 +291,10 @@ async function runTests() {
   console.log('\n------------------------------------------------------')
   console.log(`Results: ${passed} passed, ${failed} failed`)
   console.log('======================================================\n')
+
+  if (originalExcelPath === undefined) delete process.env.EXCEL_INQUIRIES_PATH
+  else process.env.EXCEL_INQUIRIES_PATH = originalExcelPath
+  fs.rmSync(tempTestDir, { recursive: true, force: true })
 
   if (failed > 0) {
     process.exit(1)
