@@ -15,6 +15,10 @@ import { VideoPlayer } from '../video/VideoPlayer'
  * - Two distinct CTAs: Launch Your Campaign + Watch Studio Reel
  * - Standalone 4K Mux Studio Player on right column
  */
+const HERO_MUX_PLAYBACK_ID = 'ybGUlCUoFydHVh9CZUYwfGq2iAZtWHq13Ni4IbfHf6s'
+const HERO_MUX_POSTER =
+  'https://image.mux.com/ybGUlCUoFydHVh9CZUYwfGq2iAZtWHq13Ni4IbfHf6s/thumbnail.webp?time=2&width=1920&height=1080&fit_mode=smartcrop'
+
 export function ShowcaseHero() {
   const [showreelOpen, setShowreelOpen] = useState(false)
   const shouldReduceMotion = useReducedMotion()
@@ -37,7 +41,7 @@ export function ShowcaseHero() {
             >
               <span className="w-1.5 h-1.5 rounded-full bg-[#FF2E79] animate-pulse" />
               <p className="font-display text-[11px] font-bold uppercase tracking-[0.18em] text-[#FF2E79]">
-                CINEMATIC PRODUCT FILMS · 3D CGI · MOTION DESIGN
+                VIDEO PRODUCTION · CGI &amp; AI VISUALS · BRAND GROWTH
               </p>
             </motion.div>
 
@@ -48,7 +52,7 @@ export function ShowcaseHero() {
               transition={{ duration: 0.55, delay: 0.2, ease: [0.21, 0.47, 0.32, 0.98] }}
               className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-[62px] xl:text-[72px] font-extrabold text-[#111111] leading-[1.05] tracking-tight mb-5"
             >
-              We Direct Films That Make<br className="hidden sm:inline" /> Products Impossible to Ignore.
+              We Make Brands<br className="hidden sm:inline" /> Impossible to Ignore.
             </motion.h1>
 
             {/* Clear Supporting Copy */}
@@ -58,7 +62,7 @@ export function ShowcaseHero() {
               transition={{ duration: 0.5, delay: 0.32 }}
               className="text-[15px] sm:text-[16px] md:text-[17px] leading-[1.58] text-[#52525B] max-w-lg mb-7 font-normal"
             >
-              We create cinematic product videos, photorealistic 3D animation and commercials that bring ambitious ideas to life.
+              G8G Media combines creative video production, CGI and AI-assisted visual creation, and digital content strategy—including Instagram and LinkedIn management—to help modern brands stand out and grow.
             </motion.p>
 
             {/* Interactive Actions: Primary Black Pill + Watch Showreel */}
@@ -68,12 +72,12 @@ export function ShowcaseHero() {
               transition={{ duration: 0.5, delay: 0.42 }}
               className="flex flex-wrap items-center gap-3.5 sm:gap-5 relative"
             >
-              {/* Primary CTA Button: Launch Your Campaign */}
+              {/* Primary CTA Button: Start a Project */}
               <Link
                 href="/contact"
                 className="inline-flex items-center gap-2.5 bg-[#111111] text-white font-display text-xs sm:text-sm font-semibold px-6 sm:px-7 py-3 sm:py-3.5 rounded-full hover:bg-neutral-800 active:scale-95 transition-all duration-200 shadow-sm group cursor-pointer"
               >
-                <span>Launch Your Campaign</span>
+                <span>Start a Project</span>
                 <ArrowRight
                   size={15}
                   className="transition-transform duration-200 group-hover:translate-x-1"
@@ -105,8 +109,9 @@ export function ShowcaseHero() {
             <div className="relative w-full max-w-[580px] xl:max-w-[620px]">
               {/* Interactive Mux 4K Video Player with Hover Controls & Fullscreen */}
               <VideoPlayer
-                playbackId="lnhJ3HkEx00ppw8y9cXOaIRTQ0101RDsjzupOP13nqMnWw"
-                poster="https://image.mux.com/lnhJ3HkEx00ppw8y9cXOaIRTQ0101RDsjzupOP13nqMnWw/thumbnail.webp?time=1&width=1920&height=1080&fit_mode=smartcrop"
+                playbackId={HERO_MUX_PLAYBACK_ID}
+                videoId="hero-portfolio"
+                poster={HERO_MUX_POSTER}
                 title="G8G Media · Creative Showcase Reel"
                 aspect="16/9"
                 autoPlay={true}
@@ -138,7 +143,7 @@ export function ShowcaseHero() {
             >
               <div className="p-4 flex items-center justify-between border-b border-white/10">
                 <span className="font-display font-semibold text-white text-sm">
-                  G8G Media · Creative Showreel
+                  G8G Media · Studio Showreel
                 </span>
                 <button
                   type="button"
@@ -151,8 +156,9 @@ export function ShowcaseHero() {
               </div>
               <div className="relative aspect-video w-full bg-black flex items-center justify-center">
                 <VideoPlayer
-                  playbackId="lnhJ3HkEx00ppw8y9cXOaIRTQ0101RDsjzupOP13nqMnWw"
-                  poster="https://image.mux.com/lnhJ3HkEx00ppw8y9cXOaIRTQ0101RDsjzupOP13nqMnWw/thumbnail.webp?time=1&width=1920&height=1080&fit_mode=smartcrop"
+                  playbackId={HERO_MUX_PLAYBACK_ID}
+                  videoId="hero-portfolio"
+                  poster={HERO_MUX_POSTER}
                   title="G8G Media Master Reel 4K"
                   aspect="16/9"
                   autoPlay={true}

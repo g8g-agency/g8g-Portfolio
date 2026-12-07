@@ -5,23 +5,28 @@ export interface FaqItem {
 
 export const HOMEPAGE_FAQS: FaqItem[] = [
   {
-    question: 'How long does a typical project take?',
+    question: 'What does G8G Media do?',
     answer:
-      'Production timelines depend on project scope. A standard 3D CGI or live-action production typically spans 2 to 6 weeks from initial kickoff to final delivery.',
+      'G8G Media is the creative media and digital brand growth division of G8G Agency. We combine creative video production, 3D CGI and AI-assisted visual creation, and digital content strategy—including Instagram and LinkedIn management—to help brands stand out.',
+  },
+  {
+    question: 'How are video production and social media management structured?',
+    answer:
+      'Video production engagements focus on scoped project deliverables such as brand films, commercials, product videos, or reels. Ongoing content strategy and social media management for Instagram and LinkedIn are structured separately around regular publishing and channel growth.',
   },
   {
     question: 'Do we need a finished script before reaching out?',
     answer:
-      'No. We collaborate with teams at any stage, whether shaping an idea from scratch or working directly from an existing script and creative brief.',
+      'No. You can reach out with an early idea, a product overview, or a full brief. We handle creative direction, scripting, and storyboarding during pre-production.',
   },
   {
-    question: 'How are review rounds and revisions handled?',
+    question: 'How are timelines and deliverables determined?',
     answer:
-      'Structured review milestones are agreed before production begins. Feedback is integrated at defined stages—concept, storyboard, rough cut, and final grade—ensuring smooth, predictable progress.',
+      'Timelines and deliverable formats are scoped per project based on creative complexity, production style (live action, 3D CGI, AI-assisted, or hybrid), and the channels you plan to publish on.',
   },
   {
-    question: 'What deliverables do we receive upon project completion?',
+    question: 'Which industries does G8G Media create content for?',
     answer:
-      'You receive full-resolution 4K master files alongside web-optimised versions and agreed platform-specific cutdowns formatted for your campaign channels.',
+      'Our work and capabilities span hospitality, luxury real estate and architecture, food and beverage, travel and tourism, retail and lifestyle, and technology or SaaS brands.',
   },
 ]

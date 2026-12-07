@@ -29,13 +29,13 @@ export function ServiceFAQ() {
           {/* Left Column: Heading and Context (5 cols) */}
           <div className="lg:col-span-5 flex flex-col gap-6">
             <Reveal>
-              <Eyebrow>Common Inquiries · Production FAQ</Eyebrow>
+              <Eyebrow>Service Questions &amp; Answers</Eyebrow>
               <SectionHeading level={2} size="lg" id="faq-heading" className="mt-3">
-                Everything you need to know before we{' '}
-                <span className="text-accent">roll camera.</span>
+                Production &amp; growth{' '}
+                <span className="text-accent">questions answered.</span>
               </SectionHeading>
               <p className="mt-4 text-base text-text-muted leading-relaxed">
-                Clear answers regarding production formats, scoping guidelines, asset deliverables, and collaborative reviews.
+                Clear answers regarding production deliverables, CGI and AI workflows, and ongoing Instagram and LinkedIn management.
               </p>
             </Reveal>
 

@@ -128,7 +128,7 @@ function ContactFormInner() {
         } else {
           setSubmitError(
             result.error ||
-              'Your inquiry could not be delivered due to a server issue. Please try again or reach out directly at hello@g8g.media.',
+              'Your inquiry could not be delivered due to a server issue. Please try again or reach out directly at harsh.raj@g8g.agency.',
           )
         }
         return

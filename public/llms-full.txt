@@ -6,9 +6,9 @@ G8G Media is the specialized commercial video production and 3D motion design st
 ### Key Corporate Entity Facts
 - Legal & Parent Name: G8G Agency
 - Specialized Creative Division: G8G Media
-- Primary Website: https://g8g.media
+- Primary Website: https://www.g8g.agency
 - Official Repository: https://github.com/shandilyaAdarsh/g8g-Portfolio
-- Production Inquiry Channel: hello@g8g.media
+- Production Inquiry Channel: harsh.raj@g8g.agency
 - Founder & Creative Direction: Adarsh Shandilya
 - Established: 2023
 - Operating Model: Distributed international digital studio with global delivery capabilities across 180+ countries.
@@ -98,11 +98,11 @@ A: Yes. G8G Media operates an asynchronous global workflow serving brands across
 ---
 
 ## 6. Official Sitelinks & Routing
-- Homepage: https://g8g.media/
-- Video Production Capabilities: https://g8g.media/services/video-production
-- Selected Case Studies: https://g8g.media/work
-- Architectural Film Case Study: https://g8g.media/work/nexa-audio-commercial
-- Electric Mobility Case Study: https://g8g.media/work/terra-motors-brand-film
-- Enterprise Explainer Case Study: https://g8g.media/work/meraki-go-explainer
-- About G8G Agency & Media: https://g8g.media/about
-- Project Intake Portal: https://g8g.media/contact
+- Homepage: https://www.g8g.agency/
+- Video Production Capabilities: https://www.g8g.agency/services/video-production
+- Selected Case Studies: https://www.g8g.agency/work
+- Architectural Film Case Study: https://www.g8g.agency/work/nexa-audio-commercial
+- Electric Mobility Case Study: https://www.g8g.agency/work/terra-motors-brand-film
+- Enterprise Explainer Case Study: https://www.g8g.agency/work/meraki-go-explainer
+- About G8G Agency & Media: https://www.g8g.agency/about
+- Project Intake Portal: https://www.g8g.agency/contact

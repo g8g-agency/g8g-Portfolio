@@ -1,17 +1,32 @@
 import { NextRequest, NextResponse } from 'next/server'
+import crypto from 'crypto'
 import fs from 'fs'
 import { getExcelFilePath, getCsvFilePath } from '@/lib/excelHandler'
+
+function isValidSecret(provided: string | null, expected: string): boolean {
+  if (!provided) return false
+  const providedBuf = Buffer.from(provided, 'utf8')
+  const expectedBuf = Buffer.from(expected, 'utf8')
+  if (providedBuf.length !== expectedBuf.length) return false
+  return crypto.timingSafeEqual(providedBuf, expectedBuf)
+}
 
 export async function GET(req: NextRequest) {
   const url = new URL(req.url)
   const format = url.searchParams.get('format') || 'xlsx'
-  const secretKey = url.searchParams.get('secret')
+  const secretKey = url.searchParams.get('secret') || req.headers.get('x-admin-secret')
 
-  // Optional protection: if ADMIN_SECRET_KEY is configured in env, require it
-  const adminSecret = process.env.ADMIN_SECRET_KEY
-  if (adminSecret && secretKey !== adminSecret) {
+  const adminSecret = process.env.ADMIN_SECRET_KEY?.trim()
+  if (!adminSecret) {
     return NextResponse.json(
-      { error: 'Unauthorized. Provide valid secret key (?secret=YOUR_KEY).' },
+      { error: 'Export service is not configured.' },
+      { status: 503 },
+    )
+  }
+
+  if (!isValidSecret(secretKey, adminSecret)) {
+    return NextResponse.json(
+      { error: 'Unauthorized. Provide a valid secret key.' },
       { status: 401 },
     )
   }

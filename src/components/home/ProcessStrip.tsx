@@ -9,25 +9,25 @@ const flowSteps = [
     step: '01',
     name: 'Discover',
     icon: Compass,
-    description: 'Define the audience, goals and creative direction.',
+    description: 'Align on audience, goals, industry context, and creative direction.',
   },
   {
     step: '02',
     name: 'Develop',
     icon: FileText,
-    description: 'Shape the concept, script and storyboard.',
+    description: 'Shape the concept, script, visual references, and storyboard.',
   },
   {
     step: '03',
     name: 'Produce',
     icon: Film,
-    description: 'Film, animate, edit and refine the visuals.',
+    description: 'Film, animate, generate, edit, grade, and refine the visual story.',
   },
   {
     step: '04',
     name: 'Deliver',
     icon: Share2,
-    description: 'Prepare approved assets in the agreed formats.',
+    description: 'Export approved assets in the agreed formats for web, ads, and social.',
   },
 ]
 
@@ -60,7 +60,7 @@ export function ProcessStrip() {
             </div>
 
             <p className="text-xs sm:text-sm text-[#52525B] max-w-sm leading-relaxed">
-              A collaborative process that keeps every project focused on the message, the visuals and the intended audience.
+              A focused four-stage workflow that keeps every project aligned on message, craft, and intended channels.
             </p>
           </div>
 

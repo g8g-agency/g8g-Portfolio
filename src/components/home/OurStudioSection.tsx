@@ -27,7 +27,7 @@ export function OurStudioSection() {
               {/* Eyebrow: dark dash + THE PHILOSOPHY */}
               <div className="flex items-center gap-2 font-display text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#111111]/80 mb-3">
                 <span className="w-4 h-[2px] bg-[#111111]" />
-                <span>THE PHILOSOPHY</span>
+                <span>THE STUDIO</span>
               </div>
 
               {/* Headline */}
@@ -37,7 +37,7 @@ export function OurStudioSection() {
 
               {/* Body paragraph */}
               <p className="text-[#111111]/85 text-xs sm:text-sm md:text-[14px] leading-relaxed mb-6 font-normal max-w-md">
-                G8G Media combines visual storytelling and production craft to help brands communicate products, technology and ideas with clarity and impact.
+                As the creative media division of G8G Agency, G8G Media pairs cinematic production with digital brand growth—helping companies across hospitality, real estate, food and beverage, travel, retail, and technology communicate clearly.
               </p>
 
               {/* Pill Button */}
@@ -45,7 +45,7 @@ export function OurStudioSection() {
                 href="/about"
                 className="inline-flex items-center gap-1.5 bg-[#111111] text-white font-display text-xs sm:text-sm font-semibold px-5 sm:px-6 py-2.5 sm:py-3 rounded-full hover:bg-neutral-800 active:scale-95 transition-all shadow-sm group"
               >
-                <span>Explore the Studio</span>
+                <span>Explore G8G Media</span>
                 <ArrowRight
                   size={13}
                   className="transition-transform duration-200 group-hover:translate-x-0.5"
@@ -58,7 +58,7 @@ export function OurStudioSection() {
               <div className="relative aspect-[16/9] rounded-2xl overflow-hidden shadow-2xl border border-black/10 bg-neutral-900 group">
                 <img
                   src="/images/showcase/studio-team-animated.jpg"
-                  alt="G8G Media Creative Studio Team"
+                  alt="G8G Media creative studio visual showcase"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.015]"
                   width={1024}
                   height={576}
@@ -72,34 +72,34 @@ export function OurStudioSection() {
           <div className="mt-8 pt-8 border-t border-[#111111]/15 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-[1300px] ml-auto">
             <div>
               <div className="font-display text-lg sm:text-xl lg:text-2xl font-extrabold text-[#111111] tracking-tight">
-                Product Films
+                Video Production
               </div>
               <p className="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-[#111111]/75 mt-1 font-semibold">
-                Cinematic Launch Visuals
+                Films, Commercials &amp; Reels
               </p>
             </div>
             <div>
               <div className="font-display text-lg sm:text-xl lg:text-2xl font-extrabold text-[#111111] tracking-tight">
-                3D CGI &amp; Animation
+                CGI &amp; AI Visuals
               </div>
               <p className="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-[#111111]/75 mt-1 font-semibold">
-                Photorealistic Visualisation
+                3D Animation &amp; Generation
               </p>
             </div>
             <div>
               <div className="font-display text-lg sm:text-xl lg:text-2xl font-extrabold text-[#111111] tracking-tight">
-                Commercials
+                Content Strategy
               </div>
               <p className="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-[#111111]/75 mt-1 font-semibold">
-                Brand &amp; Campaign Films
+                Direction &amp; Scripting
               </p>
             </div>
             <div>
               <div className="font-display text-lg sm:text-xl lg:text-2xl font-extrabold text-[#111111] tracking-tight">
-                Explainer Videos
+                Social Growth
               </div>
               <p className="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-[#111111]/75 mt-1 font-semibold">
-                Clear Technical Storytelling
+                Instagram &amp; LinkedIn
               </p>
             </div>
           </div>

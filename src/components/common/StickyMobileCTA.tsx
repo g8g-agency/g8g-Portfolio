@@ -40,10 +40,10 @@ export function StickyMobileCTA() {
           <div className="flex items-center justify-between gap-3 max-w-md mx-auto">
             <div>
               <p className="font-display text-xs font-bold text-[#111111] leading-tight">
-                Ready to make a video?
+                Ready to stand out?
               </p>
               <p className="text-[11px] text-[#52525B]">
-                Tell us about your project
+                Share your brief with us
               </p>
             </div>
 

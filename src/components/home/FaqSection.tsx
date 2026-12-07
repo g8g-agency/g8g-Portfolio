@@ -32,11 +32,11 @@ export function FaqSection() {
             id="faq-heading"
             className="font-display text-3xl sm:text-4xl md:text-[44px] font-black text-[#111111] text-center tracking-tight leading-tight mb-3"
           >
-            Before We Roll.
+            Frequently Asked Questions
           </h2>
 
           <p className="text-[#52525B] text-center text-sm sm:text-base max-w-lg mx-auto mb-10 leading-relaxed font-normal">
-            Clear answers about working with G8G Media, from the first brief to final delivery.
+            Clear answers about G8G Media&apos;s video production, CGI and AI visuals, and social growth services.
           </p>
 
           {/* Accordion List */}

@@ -62,8 +62,8 @@ export async function dispatchInquiryEmail(data: ContactFormInputs, referenceId:
   note: string
 }> {
   const apiKey = process.env.EMAIL_PROVIDER_API_KEY || process.env.RESEND_API_KEY
-  const toEmail = process.env.CONTACT_EMAIL_TO || 'hello@g8g.media'
-  const fromEmail = process.env.CONTACT_EMAIL_FROM || 'inquiries@g8g.media'
+  const toEmail = process.env.CONTACT_EMAIL_TO || 'harsh.raj@g8g.agency'
+  const fromEmail = process.env.CONTACT_EMAIL_FROM || 'harsh.raj@g8g.agency'
 
   if (!apiKey) {
     // Documented unconfigured state: Validated and logged, but no live credentials

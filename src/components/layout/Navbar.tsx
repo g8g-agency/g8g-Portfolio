@@ -9,8 +9,8 @@ import { PageContainer } from './PageContainer'
 
 const navLinks = [
   { label: 'Work', to: '/work' },
-  { label: 'Capabilities', to: '/services' },
-  { label: 'Pipeline', to: '/#pipeline' },
+  { label: 'Services', to: '/services/video-production' },
+  { label: 'Process', to: '/#pipeline' },
   { label: 'Studio', to: '/#studio' },
   { label: 'About', to: '/about' },
 ]

@@ -4,6 +4,7 @@ import React from 'react'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { PageContainer } from '../layout/PageContainer'
+import { CONTACT_EMAIL } from '@/lib/siteConfig'
 
 interface ClosingCTAProps {
   headline?: string
@@ -21,8 +22,8 @@ interface ClosingCTAProps {
  * - Right: black pill "Start a Project →" button with magnetic hover & arrow slide
  */
 export function ClosingCTA({
-  headline = 'Have a Product Worth Showing?',
-  supportingCopy = "Tell us what you're building. We'll help you explore the right approach to product films, 3D animation or commercial video production.",
+  headline = 'Have a Film or Campaign in Mind?',
+  supportingCopy = "Share what you're building or launching. We'll help shape the right approach across video production, CGI and AI visuals, or Instagram and LinkedIn growth.",
   primaryLabel = 'Start Your Project',
   primaryHref = '/contact',
   secondaryLabel,
@@ -38,7 +39,7 @@ export function ClosingCTA({
             {/* Availability Pill */}
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/10 border border-black/10 text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-[#111111] font-bold mb-3">
               <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" />
-              <span>CURRENTLY BOOKING COMMISSIONS</span>
+              <span>ACCEPTING NEW BRIEFS</span>
             </div>
 
             <h2
@@ -67,10 +68,10 @@ export function ClosingCTA({
             </Link>
 
             <a
-              href="mailto:team@g8g.media"
+              href={`mailto:${CONTACT_EMAIL}`}
               className="font-mono text-xs text-[#111111]/80 hover:text-[#111111] font-medium transition-colors underline decoration-black/25 underline-offset-4"
             >
-              Prefer a quick email? team@g8g.media
+              Prefer email? {CONTACT_EMAIL}
             </a>
           </div>
         </div>

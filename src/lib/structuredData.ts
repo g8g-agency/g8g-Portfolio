@@ -4,6 +4,7 @@
  * Strictly adheres to verified business facts without fictitious awards, ratings, or fake reviews.
  */
 import { Project } from '../data/projects'
+import { CONTACT_EMAIL, SITE_URL } from './siteConfig'
 
 export interface BreadcrumbItem {
   name: string
@@ -35,7 +36,7 @@ export function formatDurationISO(durationStr?: string): string {
  * Primary Organization and ProfessionalService Schema (SEO + GEO).
  * Provides clear entity identity, geographic reach, and service catalog for search and generative engines.
  */
-export function getOrganizationSchema(origin: string = 'https://g8g.media') {
+export function getOrganizationSchema(origin: string = SITE_URL) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -51,7 +52,7 @@ export function getOrganizationSchema(origin: string = 'https://g8g.media') {
       height: '630',
     },
     slogan: 'Turning Great Ideas into Great Products.',
-    email: 'hello@g8g.media',
+    email: CONTACT_EMAIL,
     description:
       'G8G Agency is a creative enterprise with G8G Media as its specialized creative production division, delivering cinematic product videos, 3D CGI commercials, luxury real estate visual showcases, and technical brand films.',
     foundingDate: '2023',
@@ -172,7 +173,7 @@ export function getOrganizationSchema(origin: string = 'https://g8g.media') {
 /**
  * WebSite Schema for Search Sitelinks and Generative Search Indexing
  */
-export function getWebsiteSchema(origin: string = 'https://g8g.media') {
+export function getWebsiteSchema(origin: string = SITE_URL) {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
@@ -193,7 +194,7 @@ export function getWebsiteSchema(origin: string = 'https://g8g.media') {
  * FAQPage Schema (Answer Engine Optimization - AEO).
  * Enables Google AI Overviews, Perplexity, Claude, and ChatGPT to directly cite answers.
  */
-export function getFaqSchema(faqs: FaqItem[], origin: string = 'https://g8g.media') {
+export function getFaqSchema(faqs: FaqItem[], origin: string = SITE_URL) {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -212,7 +213,7 @@ export function getFaqSchema(faqs: FaqItem[], origin: string = 'https://g8g.medi
 /**
  * Video Production Service Schema (SEO + GEO).
  */
-export function getVideoProductionServiceSchema(origin: string = 'https://g8g.media') {
+export function getVideoProductionServiceSchema(origin: string = SITE_URL) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -283,7 +284,7 @@ export function getVideoProductionServiceSchema(origin: string = 'https://g8g.me
  * HowTo Schema for Production Workflow (AEO).
  * Structures the 4-step production workflow for AI reasoning engines.
  */
-export function getProductionProcessSchema(origin: string = 'https://g8g.media') {
+export function getProductionProcessSchema(origin: string = SITE_URL) {
   return {
     '@context': 'https://schema.org',
     '@type': 'HowTo',
@@ -323,7 +324,7 @@ export function getProductionProcessSchema(origin: string = 'https://g8g.media')
 /**
  * VideoObject Schema for Case Studies and Portfolio Commercials (AEO + SEO Video Rich Results).
  */
-export function getVideoObjectSchema(project: Project, origin: string = 'https://g8g.media') {
+export function getVideoObjectSchema(project: Project, origin: string = SITE_URL) {
   const thumbnailUrl = project.thumbnail
     ? project.thumbnail.startsWith('http')
       ? project.thumbnail
@@ -354,7 +355,7 @@ export function getVideoObjectSchema(project: Project, origin: string = 'https:/
 /**
  * BreadcrumbList Schema for Navigation Hierarchy
  */
-export function getBreadcrumbSchema(items: BreadcrumbItem[], origin: string = 'https://g8g.media') {
+export function getBreadcrumbSchema(items: BreadcrumbItem[], origin: string = SITE_URL) {
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -370,7 +371,7 @@ export function getBreadcrumbSchema(items: BreadcrumbItem[], origin: string = 'h
 /**
  * ContactPage Schema for Contact Portal (SEO + GEO Local Entity)
  */
-export function getContactPageSchema(origin: string = 'https://g8g.media') {
+export function getContactPageSchema(origin: string = SITE_URL) {
   return {
     '@context': 'https://schema.org',
     '@type': 'ContactPage',
@@ -381,7 +382,7 @@ export function getContactPageSchema(origin: string = 'https://g8g.media') {
     mainEntity: {
       '@type': 'ContactPoint',
       contactType: 'Production Inquiries & Sales',
-      email: 'hello@g8g.media',
+      email: CONTACT_EMAIL,
       availableLanguage: ['English'],
       areaServed: 'Worldwide',
     },
@@ -391,7 +392,7 @@ export function getContactPageSchema(origin: string = 'https://g8g.media') {
 /**
  * Portfolio ItemList Schema for /work (SEO + AEO List Citation)
  */
-export function getPortfolioCollectionSchema(projects: Project[], origin: string = 'https://g8g.media') {
+export function getPortfolioCollectionSchema(projects: Project[], origin: string = SITE_URL) {
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
@@ -410,7 +411,7 @@ export function getPortfolioCollectionSchema(projects: Project[], origin: string
 /**
  * CaseStudy CreativeWork Schema
  */
-export function getCaseStudySchema(project: Project, origin: string = 'https://g8g.media') {
+export function getCaseStudySchema(project: Project, origin: string = SITE_URL) {
   return {
     '@context': 'https://schema.org',
     '@type': 'CreativeWork',

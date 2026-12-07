@@ -9,35 +9,35 @@ export function OurTeamPartnersSection() {
     {
       type: 'image' as const,
       src: '/images/showcase/studio-team.png',
-      alt: 'Creative team crafting video storyboard',
+      alt: 'Selected visual storyboard frame crafted by G8G Media',
     },
     {
       type: 'image' as const,
       src: 'https://image.mux.com/MP3DuFGuhTlLI8MyK8rHEzpb9evbHHMnGQTgxgSOJcE/thumbnail.webp?time=6&width=960&height=540&fit_mode=smartcrop',
-      alt: 'Real Estate Commercial - Billionaire Rubaab video master',
+      alt: 'Architectural luxury real estate visual frame',
       showPlayIcon: true,
     },
     {
       type: 'image' as const,
       src: '/images/showcase/crohns-media.png',
-      alt: 'American Society of Gene & Cell Therapy animation master',
+      alt: '3D scientific visualization preview frame',
       showPlayIcon: true,
     },
     {
       type: 'image' as const,
       src: 'https://image.mux.com/u9BqX02dLjNqoAMpiD8x00HJIgzftTI02IODOtlm4jX6wQ/thumbnail.webp?width=640&height=480&fit_mode=smartcrop',
-      alt: 'Animated character video production preview',
+      alt: '3D animation and motion design preview frame',
       showPlayIcon: true,
     },
     {
       type: 'image' as const,
       src: '/images/showcase/studio-team-animated.jpg',
-      alt: 'G8G Media production crew on set',
+      alt: 'G8G Media creative studio visual frame',
     },
     {
       type: 'image' as const,
       src: '/images/showcase/studio-team.png',
-      alt: 'Behind the scenes video editing workflow',
+      alt: 'Selected motion editing and direction frame',
     },
   ]
 
@@ -53,15 +53,15 @@ export function OurTeamPartnersSection() {
           <div className="lg:col-span-5 flex flex-col items-start pr-4 sm:pr-8 lg:pr-4 py-2">
             <div className="flex items-center gap-2 font-display text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#FF2E79] mb-3">
               <span className="w-1.5 h-1.5 rounded-full bg-[#FF2E79] animate-pulse" />
-              <span>THE STUDIO CREW</span>
+              <span>CREATIVE DIRECTION</span>
             </div>
 
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#111111] tracking-tight mb-5 leading-[1.08]">
-              The People Behind the Picture.
+              Craft Meets Direction.
             </h2>
 
             <p className="text-sm sm:text-[15px] leading-relaxed text-[#52525B] font-normal max-w-lg mb-8">
-              We bring together creative direction, filmmaking, 3D animation and motion design to turn ideas into compelling visual stories.
+              We unite creative direction, scripting, filmmaking, 3D CGI, AI-assisted visual creation, and social strategy so your brand&apos;s visual presence works as one system.
             </p>
 
             {/* Pill CTA button matching original #EE82FB theme color */}
@@ -69,7 +69,7 @@ export function OurTeamPartnersSection() {
               href="/about"
               className="inline-flex items-center justify-center bg-[#EE82FB] text-[#111111] hover:bg-[#EE82FB]/85 active:scale-95 font-semibold text-xs sm:text-sm px-6 sm:px-7 py-3 sm:py-3.5 rounded-full shadow-xs transition-all duration-200"
             >
-              <span>Meet the Team</span>
+              <span>About G8G Media</span>
             </Link>
           </div>
 
@@ -79,10 +79,10 @@ export function OurTeamPartnersSection() {
             <div className="mb-6">
               <div className="flex items-center gap-2 font-display text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#111111]/75 mb-2">
                 <span className="w-3 h-[2px] bg-[#111111]" />
-                <span>CORE CRAFT &amp; PRODUCTION</span>
+                <span>CONNECTED CAPABILITIES</span>
               </div>
               <h3 className="font-display text-base sm:text-lg md:text-xl font-extrabold text-[#111111] leading-snug">
-                Product Films · 3D CGI &amp; Animation · Commercials · Explainer Videos
+                Video Production · CGI &amp; AI Visuals · Strategy · Instagram &amp; LinkedIn
               </h3>
             </div>
 

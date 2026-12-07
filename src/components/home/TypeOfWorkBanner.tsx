@@ -23,13 +23,13 @@ interface WorkTypeCategory {
 const workTypeCategories: WorkTypeCategory[] = [
   {
     id: 'animation',
-    name: '3D CGI',
-    tagline: 'Product animation and visualisation.',
-    ctaText: 'Explore 3D Work',
+    name: '3D CGI & Motion',
+    tagline: 'Product animation, architectural visualization, and motion design.',
+    ctaText: 'Explore 3D & Motion',
     href: '/work?category=motion-graphics',
-    projectTitle: 'Tech Product Animation & 3D CGI',
+    projectTitle: '3D CGI & Motion',
     projectDescription:
-      'Photorealistic 3D visuals and dynamic motion design that reveal intricate product engineering, hardware features, and internal mechanics.',
+      'Photorealistic 3D visuals and kinetic motion that reveal product craft, spatial architecture, and brand worlds without physical staging limits.',
     badgeLabel: '4K CGI BREAKDOWN',
     playbackId: 'u9BqX02dLjNqoAMpiD8x00HJIgzftTI02IODOtlm4jX6wQ',
     poster:
@@ -37,26 +37,26 @@ const workTypeCategories: WorkTypeCategory[] = [
   },
   {
     id: 'live-action',
-    name: 'Live Action',
-    tagline: 'Product films and commercials.',
-    ctaText: 'Explore 3D Work',
+    name: 'Live Action & Brand',
+    tagline: 'Commercials, brand films, and story-led filmmaking.',
+    ctaText: 'Explore Brand Films',
     href: '/work?category=brand-film',
-    projectTitle: 'Cinematic Brand Film',
+    projectTitle: 'Brand Films & Commercials',
     projectDescription:
-      'Cinematic live-action storytelling combining deliberate lighting, authentic performances, and camera direction that connect on a human level.',
+      'Directed cinematography, natural lighting, and disciplined pacing designed to build recognition for hospitality, retail, real estate, and consumer brands.',
     badgeLabel: 'ANAMORPHIC CINEMA',
     videoLoop: '/videos/showcase/loop-19.mp4',
     poster: '/images/showcase/terra-media.png',
   },
   {
     id: 'hybrid',
-    name: 'Hybrid',
-    tagline: 'Filmmaking meets CGI and motion.',
-    ctaText: 'Explore 3D Work',
+    name: 'AI & Hybrid Visuals',
+    tagline: 'Filmmaking paired with VFX and AI-assisted visual creation.',
+    ctaText: 'Explore Selected Work',
     href: '/work',
-    projectTitle: '3D & Live Action Commercial',
+    projectTitle: 'AI Video & Hybrid VFX',
     projectDescription:
-      'Physical cinematography seamlessly fused with photorealistic CGI, simulated physics, and visual effects to bring future-facing products to life.',
+      'AI video generation, visual effects, and UI overlays combined with editorial direction to bring ambitious concepts to screen rapidly.',
     badgeLabel: 'HYBRID VFX COMPOSITE',
     playbackId: 'MP3DuFGuhTlLI8MyK8rHEzpb9evbHHMnGQTgxgSOJcE',
     poster:

@@ -1,9 +1,10 @@
 import { MetadataRoute } from 'next'
-import { getAllProjectSlugs } from '@/sanity/service'
+import { getPublishedProjectSlugs } from '@/lib/cms/projects'
+import { SITE_URL } from '@/lib/siteConfig'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = 'https://g8g.media'
-  const slugs = await getAllProjectSlugs()
+  const baseUrl = SITE_URL
+  const slugs = await getPublishedProjectSlugs()
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {

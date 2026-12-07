@@ -7,34 +7,34 @@ import { PageContainer } from '../layout/PageContainer'
 
 const services = [
   {
-    title: 'Product Films',
-    description: 'Cinematic hardware & software launches that drive conversions.',
+    title: 'Video Production & Filmmaking',
+    description: 'Brand films, commercials, product videos, explainers, and short-form reels directed from concept to master.',
     icon: Camera,
-    href: '/services/video-production#product-demos',
+    href: '/services/video-production#production',
   },
   {
-    title: 'CGI & 3D Animation',
-    description: 'Exploded CAD views and photoreal simulations made to stop the scroll.',
+    title: 'CGI, Animation & AI Visuals',
+    description: '3D CGI visualization, motion graphics, hybrid VFX, and client-facing AI video creation.',
     icon: Box,
-    href: '/services/video-production#motion-graphics',
+    href: '/services/video-production#cgi-ai',
   },
   {
-    title: 'Commercials & Ads',
-    description: 'High-impact broadcast and digital campaign spots built for recall.',
+    title: 'Creative Direction & Scripting',
+    description: 'Concepts, treatments, scripts, and storyboards that align every visual frame with your message.',
     icon: Clapperboard,
-    href: '/services/video-production#commercials',
+    href: '/services/video-production#creative-direction',
   },
   {
-    title: 'Explainer Videos',
-    description: 'Translating complex platforms into clear, engaging visual guides.',
+    title: 'Content Strategy',
+    description: 'Campaign architecture and multi-format content planning built for digital brand growth.',
     icon: Layers,
-    href: '/services/video-production#explainers',
+    href: '/services/video-production#strategy-social',
   },
   {
-    title: 'Brand Content',
-    description: 'Authentic founder narratives and anthem films that build lasting trust.',
+    title: 'Instagram & LinkedIn Management',
+    description: 'Ongoing content calendars, publishing, and visual channel growth tailored for Instagram and LinkedIn.',
     icon: Diamond,
-    href: '/services/video-production#brand-films',
+    href: '/services/video-production#social-management',
   },
 ]
 
@@ -52,11 +52,11 @@ export function OurServicesStrip() {
             <div className="flex items-center gap-2 mb-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#FF2E79]" />
               <p className="font-display text-[11px] font-bold uppercase tracking-[0.18em] text-[#FF2E79]">
-                CAPABILITIES & FORMATS
+                CAPABILITIES
               </p>
             </div>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-[#111111] tracking-tight leading-[1.1]">
-              Our services
+              Three Connected Capabilities.
             </h2>
           </div>
 
@@ -64,7 +64,7 @@ export function OurServicesStrip() {
             href="/services/video-production"
             className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-display font-semibold text-[#111111] hover:text-[#FF2E79] transition-colors group self-start sm:self-auto cursor-pointer"
           >
-            <span>Explore All Capabilities</span>
+            <span>Explore All Services</span>
             <ArrowRight size={14} className="transition-transform duration-200 group-hover:translate-x-1" />
           </Link>
         </div>
