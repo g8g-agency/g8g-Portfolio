@@ -1,32 +1,37 @@
 import React from 'react'
 import type { Metadata } from 'next'
+import { draftMode } from 'next/headers'
 import { PageContainer } from '@/components/layout/PageContainer'
 import { Eyebrow } from '@/components/ui/Eyebrow'
 import { PortfolioExplorer } from '@/components/portfolio/PortfolioExplorer'
 import { ClosingCTA } from '@/components/sections/ClosingCTA'
 import { WavyDivider } from '@/components/common/WavyDivider'
 import { BackgroundLogoWatermark } from '@/components/common/BackgroundLogoWatermark'
-import { getProjects } from '@/sanity/service'
+import { getProjectsForView } from '@/lib/cms/projects'
 import { getBreadcrumbSchema, getPortfolioCollectionSchema } from '@/lib/structuredData'
+import { SITE_URL } from '@/lib/siteConfig'
+
+export const revalidate = 60
 
 export const metadata: Metadata = {
-  title: 'Selected Creative Work | G8G Media',
+  title: 'Selected Work & Video Portfolio',
   description:
-    'Explore selected creative work, product films, explainer videos, and brand storytelling by G8G Media.',
+    'Explore selected brand films, commercials, product videos, and visual concepts by G8G Media across hospitality, real estate, F&B, travel, and tech.',
   alternates: {
-    canonical: 'https://g8g.media/work',
+    canonical: `${SITE_URL}/work`,
   },
   openGraph: {
-    title: 'Selected Creative Work | G8G Media',
+    title: 'Selected Work & Video Portfolio | G8G Media',
     description:
-      'Explore selected creative work, product films, explainer videos, and brand storytelling by G8G Media.',
-    url: 'https://g8g.media/work',
+      'Explore selected brand films, commercials, product videos, and visual concepts by G8G Media across hospitality, real estate, F&B, travel, and tech.',
+    url: `${SITE_URL}/work`,
   },
 }
 
 export default async function WorkPage() {
-  const origin = 'https://g8g.media'
-  const projects = await getProjects()
+  const origin = SITE_URL
+  const { isEnabled: isDraftPreview } = await draftMode()
+  const projects = await getProjectsForView({ includeDrafts: isDraftPreview })
 
   const portfolioSchema = getPortfolioCollectionSchema(projects, origin)
   const breadcrumbs = getBreadcrumbSchema(
@@ -67,26 +72,26 @@ export default async function WorkPage() {
                 id="portfolio-hero-heading"
                 className="mt-4 font-display text-display-xl md:text-display-2xl font-bold text-text-primary tracking-tight leading-[1.05]"
               >
-                Ideas made{' '}
+                Ideas Made{' '}
                 <span className="text-accent underline decoration-accent/30 decoration-2 underline-offset-8">
-                  visible.
+                  Visible.
                 </span>
               </h1>
 
               <p className="mt-6 text-lg md:text-xl text-text-muted leading-relaxed max-w-2xl font-normal">
-                Explore selected creative work, product stories and visual experiences. Each project begins with a message worth communicating.
+                Selected films, product showcases, and creative concepts—each built around a clear visual story.
               </p>
 
               {/* Quick stats strip */}
               <div className="mt-10 pt-6 border-t border-border-subtle flex flex-wrap items-center gap-6 text-xs font-mono text-text-muted">
                 <span className="flex items-center gap-2">
                   <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                  <span>{projects.length} CASE STUDIES &amp; SPEC CONCEPTS</span>
+                  <span>{projects.length} SELECTED WORKS &amp; CONCEPTS</span>
                 </span>
                 <span>·</span>
-                <span>MULTI-ASPECT FORMATS</span>
+                <span>16:9 &amp; SOCIAL FORMATS</span>
                 <span>·</span>
-                <span>ZERO SYNTHETIC METRICS</span>
+                <span>FILM, CGI &amp; AI VISUALS</span>
               </div>
             </div>
 

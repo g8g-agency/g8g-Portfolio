@@ -2,9 +2,10 @@ import type { Metadata } from 'next'
 import '@/styles/index.css'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
+import { SITE_URL } from '@/lib/siteConfig'
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://g8g.media'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'G8G Media | Product Films, 3D Animation & Video Production',
     template: '%s | G8G Media',
@@ -28,26 +29,26 @@ export const metadata: Metadata = {
     'corporate video production',
     'Frame.io review pipeline',
   ],
-  authors: [{ name: 'G8G Agency', url: 'https://g8g.media' }],
+  authors: [{ name: 'G8G Agency', url: SITE_URL }],
   creator: 'G8G Agency',
   publisher: 'G8G Agency',
   category: 'Commercial Video Production & 3D Motion',
   classification: 'Creative Production Studio',
   alternates: {
-    canonical: 'https://g8g.media',
+    canonical: SITE_URL,
     languages: {
-      'en-US': 'https://g8g.media',
-      'en-GB': 'https://g8g.media',
-      'en-AE': 'https://g8g.media',
-      'en-IN': 'https://g8g.media',
-      'x-default': 'https://g8g.media',
+      'en-US': SITE_URL,
+      'en-GB': SITE_URL,
+      'en-AE': SITE_URL,
+      'en-IN': SITE_URL,
+      'x-default': SITE_URL,
     },
   },
   openGraph: {
     type: 'website',
     locale: 'en_US',
     alternateLocale: ['en_GB', 'en_AE', 'en_IN'],
-    url: 'https://g8g.media',
+    url: SITE_URL,
     siteName: 'G8G Media',
     title: 'G8G Media | Product Films, 3D Animation & Video Production',
     description:

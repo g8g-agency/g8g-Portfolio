@@ -1,5 +1,6 @@
 import React from 'react'
 import type { Metadata } from 'next'
+import { draftMode } from 'next/headers'
 import { notFound } from 'next/navigation'
 import { PageContainer } from '@/components/layout/PageContainer'
 import { CaseStudyHero } from '@/components/portfolio/CaseStudyHero'
@@ -8,8 +9,15 @@ import { CaseStudySection } from '@/components/portfolio/CaseStudySection'
 import { NextProject } from '@/components/portfolio/NextProject'
 import { ClosingCTA } from '@/components/sections/ClosingCTA'
 import { WavyDivider } from '@/components/common/WavyDivider'
-import { getProjectBySlug, getProjects } from '@/sanity/service'
+import {
+  getProjectBySlugForView,
+  getProjectsForView,
+  getPublishedProjectSlugs,
+} from '@/lib/cms/projects'
 import { getCaseStudySchema, getVideoObjectSchema, getBreadcrumbSchema } from '@/lib/structuredData'
+import { SITE_URL } from '@/lib/siteConfig'
+
+export const revalidate = 60
 import { CheckCircle2, ShieldCheck } from 'lucide-react'
 
 interface PageProps {
@@ -17,15 +25,16 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  const projects = await getProjects()
-  return projects.map((p) => ({
-    slug: p.slug,
+  const slugs = await getPublishedProjectSlugs()
+  return slugs.map((slug) => ({
+    slug,
   }))
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params
-  const project = await getProjectBySlug(slug)
+  const { isEnabled: isDraftPreview } = await draftMode()
+  const project = await getProjectBySlugForView(slug, { includeDrafts: isDraftPreview })
 
   if (!project) {
     return {
@@ -33,12 +42,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     }
   }
 
-  const origin = 'https://g8g.media'
-  const ogImage = project.thumbnail || '/g8g-media-logo.png'
+  const origin = SITE_URL
+  const canonicalUrl = project.canonicalUrl || `${origin}/work/${project.slug}`
+  const rawTitle = project.seoTitle || `${project.title} | Case Study`
+  const metaTitle = rawTitle.replace(/\s*\|\s*G8G Media\s*$/i, '')
+  const fullMetaTitle = `${metaTitle} | G8G Media`
+  const metaDescription = project.seoDescription || project.description
+  const ogImage = project.ogImage || project.thumbnail || '/g8g-media-logo.png'
 
   return {
-    title: `${project.title} | Case Study | G8G Media`,
-    description: project.description,
+    title: metaTitle,
+    description: metaDescription,
     keywords: [
       project.categoryLabel,
       project.title,
@@ -47,13 +61,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       ...project.technologies,
     ],
     alternates: {
-      canonical: `${origin}/work/${project.slug}`,
+      canonical: canonicalUrl,
     },
     openGraph: {
       type: 'video.other',
-      title: `${project.title} | Case Study | G8G Media`,
-      description: project.description,
-      url: `${origin}/work/${project.slug}`,
+      title: fullMetaTitle,
+      description: metaDescription,
+      url: canonicalUrl,
       images: [
         {
           url: ogImage,
@@ -65,8 +79,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${project.title} | Case Study | G8G Media`,
-      description: project.description,
+      title: fullMetaTitle,
+      description: metaDescription,
       images: [ogImage],
     },
   }
@@ -74,16 +88,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function ProjectCaseStudyPage({ params }: PageProps) {
   const { slug } = await params
-  const project = await getProjectBySlug(slug)
+  const { isEnabled: isDraftPreview } = await draftMode()
+  const project = await getProjectBySlugForView(slug, { includeDrafts: isDraftPreview })
 
   if (!project) {
     notFound()
   }
 
-  const origin = 'https://g8g.media'
-  const allProjects = await getProjects()
+  const origin = SITE_URL
+  const allProjects = await getProjectsForView({ includeDrafts: isDraftPreview })
   const nextProject =
-    (project.nextSlug ? await getProjectBySlug(project.nextSlug) : undefined) ||
+    (project.nextSlug
+      ? await getProjectBySlugForView(project.nextSlug, { includeDrafts: isDraftPreview })
+      : undefined) ||
     allProjects.find((p) => p.slug !== project.slug) ||
     allProjects[0]
 
@@ -123,39 +140,31 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
         </PageContainer>
       </section>
 
-      {/* Organic Wavy Divider */}
-      <WavyDivider index={1} />
-
-      {/* ── C. THE CHALLENGE ─────────────────────────────────── */}
-      <CaseStudySection
-        eyebrow="Phase 01 · Production Context"
-        title="The Core Communication Challenge"
-        id="challenge"
-      >
-        <div className="space-y-6">
-          <p className="text-base sm:text-lg text-text-muted leading-relaxed">
-            {project.challenge}
-          </p>
-
-          <div className="p-6 rounded-md bg-bg-secondary border border-border-subtle flex flex-col gap-2">
-            <span className="font-mono text-xs uppercase tracking-wider text-accent">
-              Objective Metric
-            </span>
-            <p className="text-sm text-text-primary">
-              Transform intricate technological specifications into visceral, intuitive storytelling
-              without reducing technical fidelity for expert stakeholders.
-            </p>
-          </div>
-        </div>
-      </CaseStudySection>
+      {/* ── C. CREATIVE BRIEF & CONTEXT ───────────────────────── */}
+      {project.challenge && project.challenge.trim().length > 0 && (
+        <>
+          <WavyDivider index={1} />
+          <CaseStudySection
+            eyebrow="Phase 01 · Production Context"
+            title="Creative Brief & Context"
+            id="challenge"
+          >
+            <div className="space-y-6">
+              <p className="text-base sm:text-lg text-text-muted leading-relaxed">
+                {project.challenge}
+              </p>
+            </div>
+          </CaseStudySection>
+        </>
+      )}
 
       {/* Organic Wavy Divider */}
       <WavyDivider index={2} />
 
-      {/* ── D. THE SOLUTION & CRAFT APPROACH ────────────────── */}
+      {/* ── D. CREATIVE DIRECTION & EXECUTION ────────────────── */}
       <CaseStudySection
         eyebrow="Phase 02 · Execution"
-        title="Creative Direction & Treatment"
+        title="Creative Direction & Execution"
         altBg
         id="solution"
         aside={
@@ -206,8 +215,8 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
         <>
           <WavyDivider index={3} />
           <CaseStudySection
-            eyebrow="Phase 03 · Quality Verification"
-            title="Verified Production Outcomes"
+            eyebrow="Phase 03 · Production Highlights"
+            title="Production Highlights"
             id="results"
           >
             <div className="space-y-4">
@@ -243,8 +252,8 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
       {/* ── G. CLOSING INQUIRY CTA ──────────────────────────── */}
       <ClosingCTA
-        headline={`Ready to create a standout film like ${project.title.split('·')[0].trim()}?`}
-        supportingCopy="Tell us about the product or brand vision you want to communicate. We will prepare a detailed creative treatment and production estimate."
+        headline={`Ready to create a film like ${project.title.split('·')[0].trim()}?`}
+        supportingCopy="Share your goals, target channels, and creative vision. We will help shape the right approach."
         primaryLabel="Start a Project"
         primaryHref={`/contact?project=${project.slug}`}
         secondaryLabel="Explore More Work"

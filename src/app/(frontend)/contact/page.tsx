@@ -6,25 +6,26 @@ import { ContactForm } from '@/components/contact/ContactForm'
 import { getBreadcrumbSchema, getContactPageSchema } from '@/lib/structuredData'
 import { WavyDivider } from '@/components/common/WavyDivider'
 import { BackgroundLogoWatermark } from '@/components/common/BackgroundLogoWatermark'
+import { CONTACT_EMAIL, SITE_URL } from '@/lib/siteConfig'
 import { Mail, Shield, Clock, Lock } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Contact G8G Media | Start a Project Inquiry',
+  title: 'Contact G8G Media | Start a Project',
   description:
-    'Tell us about the product, brand or idea you want to bring to life. Contact G8G Media to discuss your video production brief.',
+    'Share your goals, timeline, and creative brief with G8G Media for video production, CGI, AI visuals, content strategy, or Instagram & LinkedIn growth.',
   alternates: {
-    canonical: 'https://g8g.media/contact',
+    canonical: `${SITE_URL}/contact`,
   },
   openGraph: {
-    title: 'Contact G8G Media | Start a Project Inquiry',
+    title: 'Contact G8G Media | Start a Project',
     description:
-      'Tell us about the product, brand or idea you want to bring to life. Contact G8G Media to discuss your video production brief.',
-    url: 'https://g8g.media/contact',
+      'Share your goals, timeline, and creative brief with G8G Media for video production, CGI, AI visuals, content strategy, or Instagram & LinkedIn growth.',
+    url: `${SITE_URL}/contact`,
   },
 }
 
 export default function ContactPage() {
-  const origin = 'https://g8g.media'
+  const origin = SITE_URL
   const contactPageSchema = getContactPageSchema(origin)
   const breadcrumbs = getBreadcrumbSchema(
     [
@@ -62,7 +63,7 @@ export default function ContactPage() {
             {/* ── Left Column: Editorial Information (5 cols) ─────── */}
             <div className="lg:col-span-5 flex flex-col gap-6">
               <div>
-                <Eyebrow>LET&apos;S TALK PRODUCTION</Eyebrow>
+                <Eyebrow>START A CONVERSATION</Eyebrow>
                 <h1 className="mt-4 font-display text-display-xl font-bold text-text-primary tracking-tight leading-[1.08]">
                   Tell Us What You&apos;re{' '}
                   <span className="text-accent underline decoration-accent/30 decoration-2 underline-offset-8">
@@ -70,7 +71,7 @@ export default function ContactPage() {
                   </span>
                 </h1>
                 <p className="mt-6 text-base sm:text-lg text-text-muted leading-relaxed">
-                  Tell us about your goals, target launch window, and budget tier. We will return a tailored creative treatment and roadmap within 24 hours.
+                  Share your goals, target timeline, and the type of production or ongoing growth support you need. We will review your brief and follow up with next steps.
                 </p>
               </div>
 
@@ -82,13 +83,13 @@ export default function ContactPage() {
                   </span>
                   <div>
                     <span className="text-xs text-text-muted block font-mono uppercase">
-                      Verified Studio Inbox
+                      Studio Inbox
                     </span>
                     <a
-                      href="mailto:hello@g8g.media"
+                      href={`mailto:${CONTACT_EMAIL}`}
                       className="font-display text-sm font-semibold text-text-primary hover:text-accent transition-colors"
                     >
-                      hello@g8g.media
+                      {CONTACT_EMAIL}
                     </a>
                   </div>
                 </div>
@@ -99,10 +100,10 @@ export default function ContactPage() {
                   </span>
                   <div>
                     <span className="text-xs text-text-muted block font-mono uppercase">
-                      Confidentiality Guarantee
+                      Confidentiality
                     </span>
                     <span className="text-xs text-text-primary font-medium">
-                      Standard NDA available upon initial request
+                      Project briefs and materials shared through this form are kept confidential
                     </span>
                   </div>
                 </div>
@@ -113,10 +114,10 @@ export default function ContactPage() {
                   </span>
                   <div>
                     <span className="text-xs text-text-muted block font-mono uppercase">
-                      Inquiry Scope
+                      What Happens Next
                     </span>
                     <span className="text-xs text-text-primary font-medium">
-                      Submission is an inquiry, not a guaranteed booking
+                      We review your brief, align on creative direction and formats, and propose a tailored scope
                     </span>
                   </div>
                 </div>

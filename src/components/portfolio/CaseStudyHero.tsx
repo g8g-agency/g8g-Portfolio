@@ -78,12 +78,14 @@ export function CaseStudyHero({ project }: CaseStudyHeroProps) {
                   {project.format}
                 </span>
               </div>
-              <div>
-                <span className="font-mono text-text-muted uppercase tracking-wider block">Duration / Runtime</span>
-                <span className="font-display font-semibold text-text-primary mt-1 block">
-                  {project.duration}
-                </span>
-              </div>
+              {project.duration && (
+                <div>
+                  <span className="font-mono text-text-muted uppercase tracking-wider block">Duration / Runtime</span>
+                  <span className="font-display font-semibold text-text-primary mt-1 block">
+                    {project.duration}
+                  </span>
+                </div>
+              )}
               <div>
                 <span className="font-mono text-text-muted uppercase tracking-wider block">Native Aspect</span>
                 <span className="font-display font-semibold text-text-primary mt-1 block">
@@ -93,7 +95,8 @@ export function CaseStudyHero({ project }: CaseStudyHeroProps) {
               <div>
                 <span className="font-mono text-text-muted uppercase tracking-wider block">Deliverables Count</span>
                 <span className="font-display font-semibold text-accent mt-1 block">
-                  {project.deliverables.length} Master Assets
+                  {project.deliverables.length}{' '}
+                  {project.deliverables.length === 1 ? 'Master Asset' : 'Master Assets'}
                 </span>
               </div>
             </div>

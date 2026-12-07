@@ -140,6 +140,7 @@ export function PortfolioExplorer({ initialProjects }: PortfolioExplorerProps) {
                 <VideoPlayer
                   src={activeModalProject.videoUrl || activeModalProject.videoLoop || '/videos/showcase/loop-03.mp4'}
                   playbackId={activeModalProject.playbackId}
+                  videoId={activeModalProject.id}
                   poster={activeModalProject.thumbnail}
                   title={activeModalProject.title}
                   aspect="16/9"

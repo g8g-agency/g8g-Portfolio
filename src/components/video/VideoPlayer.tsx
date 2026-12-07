@@ -13,6 +13,13 @@ import {
   Check,
 } from 'lucide-react'
 import clsx from 'clsx'
+import {
+  attachMuxMonitor,
+  buildMuxVideoMetadata,
+  destroyMuxMonitor,
+  detachMuxHls,
+  getMuxDataEnvKey,
+} from '@/lib/mux/analytics'
 
 export interface QualityOption {
   id: number
@@ -22,6 +29,7 @@ export interface QualityOption {
 export interface VideoPlayerProps {
   src?: string
   playbackId?: string
+  videoId?: string
   poster?: string
   title?: string
   aspect?: '16/9' | '4/3' | '9/16' | '1/1' | 'auto'
@@ -48,6 +56,7 @@ function formatTime(seconds: number): string {
 export function VideoPlayer({
   src,
   playbackId,
+  videoId,
   poster,
   title = 'Video Showcase',
   aspect = '16/9',
@@ -65,6 +74,8 @@ export function VideoPlayer({
   const progressTrackRef = useRef<HTMLDivElement>(null)
   const hideControlsTimerRef = useRef<NodeJS.Timeout | null>(null)
   const hlsRef = useRef<Hls | null>(null)
+  const playerInitTimeRef = useRef<number>(Date.now())
+  const lastMonitoredSrcRef = useRef<string | null>(null)
 
   const [isPlaying, setIsPlaying] = useState<boolean>(autoPlay)
   const [isMuted, setIsMuted] = useState<boolean>(initialMuted)
@@ -154,6 +165,24 @@ export function VideoPlayer({
       hlsRef.current = hls
       hls.attachMedia(video)
 
+      if (lastMonitoredSrcRef.current !== resolvedSrc) {
+        const envKey = getMuxDataEnvKey()
+        attachMuxMonitor({
+          videoEl: video,
+          envKey,
+          hlsInstance: hls,
+          HlsConstructor: Hls,
+          metadata: buildMuxVideoMetadata({
+            envKey,
+            videoId,
+            playbackId,
+            title,
+            playerInitTime: playerInitTimeRef.current,
+          }),
+        })
+        lastMonitoredSrcRef.current = resolvedSrc
+      }
+
       hls.on(Hls.Events.MEDIA_ATTACHED, () => {
         hls.loadSource(resolvedSrc)
       })
@@ -211,12 +240,28 @@ export function VideoPlayer({
       })
 
       return () => {
+        detachMuxHls(video)
         hls.destroy()
         hlsRef.current = null
       }
     } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
       // Native Apple HLS (Safari, iOS WebKit)
       video.src = resolvedSrc
+      if (lastMonitoredSrcRef.current !== resolvedSrc) {
+        const envKey = getMuxDataEnvKey()
+        attachMuxMonitor({
+          videoEl: video,
+          envKey,
+          metadata: buildMuxVideoMetadata({
+            envKey,
+            videoId,
+            playbackId,
+            title,
+            playerInitTime: playerInitTimeRef.current,
+          }),
+        })
+        lastMonitoredSrcRef.current = resolvedSrc
+      }
       if (autoPlay && !userPausedRef.current) {
         const playPromise = video.play()
         if (playPromise !== undefined) {
@@ -234,7 +279,37 @@ export function VideoPlayer({
         }
       }
     }
-  }, [resolvedSrc, isHls, autoPlay, hasError])
+  }, [resolvedSrc, isHls, autoPlay, hasError, videoId, playbackId, title])
+
+  // ── Mux Data monitoring for non-HLS <video> & unmount cleanup ───────────
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video || !isVideo || isHls || !resolvedSrc || hasError) return
+
+    if (lastMonitoredSrcRef.current !== resolvedSrc) {
+      const envKey = getMuxDataEnvKey()
+      attachMuxMonitor({
+        videoEl: video,
+        envKey,
+        metadata: buildMuxVideoMetadata({
+          envKey,
+          videoId,
+          playbackId,
+          title,
+          playerInitTime: playerInitTimeRef.current,
+        }),
+      })
+      lastMonitoredSrcRef.current = resolvedSrc
+    }
+  }, [resolvedSrc, isVideo, isHls, hasError, videoId, playbackId, title])
+
+  useEffect(() => {
+    const video = videoRef.current
+    return () => {
+      destroyMuxMonitor(video)
+      lastMonitoredSrcRef.current = null
+    }
+  }, [])
 
   // ── Viewport intersection observer: pause offscreen to eliminate scroll lag ──
   useEffect(() => {

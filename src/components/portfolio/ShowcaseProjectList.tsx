@@ -466,10 +466,10 @@ function ProjectRow({
           <div className="relative z-10 max-w-2xl">
             <div className="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-[#FF2E79] mb-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#FF2E79] animate-pulse" />
-              <span>DIRECTOR&apos;S BENCHMARK</span>
+              <span>CREATIVE STANDARD</span>
             </div>
             <p className="font-serif italic text-xl sm:text-2xl md:text-3xl text-white/95 leading-snug">
-              &ldquo;When your product video feels like cinema, people stop scrolling and start believing.&rdquo;
+              &ldquo;When brand storytelling feels like cinema, audiences stop scrolling and start remembering.&rdquo;
             </p>
           </div>
           <div className="relative z-10 shrink-0">
@@ -477,7 +477,7 @@ function ProjectRow({
               href="/contact"
               className="inline-flex items-center gap-2 bg-[#FF2E79] hover:bg-[#ff1464] text-white font-display text-xs sm:text-sm font-semibold px-5 sm:px-6 py-3 rounded-full transition-all shadow-md group"
             >
-              <span>Commission a Film</span>
+              <span>Discuss a Project</span>
               <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
@@ -500,6 +500,7 @@ function ProjectRow({
             <div className="relative w-full aspect-video rounded-2xl sm:rounded-3xl overflow-hidden bg-black border border-neutral-200/60 shadow-lg group">
               <VideoPlayer
                 playbackId={pid}
+                videoId={project.id}
                 src={!pid ? (project.videoUrl || project.videoLoop) : undefined}
                 poster={posterImage}
                 title={project.title}
@@ -713,14 +714,14 @@ export function ShowcaseProjectList({ projects }: ShowcaseProjectListProps) {
             <div>
               <div className="flex items-center gap-2 font-display text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#111111]/75 mb-3">
                 <span className="w-3.5 h-[2px] bg-[#111111]" />
-                <span>SELECTED COMMISSIONS (2024–2026)</span>
+                <span>SELECTED WORK</span>
               </div>
               <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#111111] tracking-tight leading-tight">
                 Proof in Motion.
               </h2>
             </div>
             <p className="text-xs sm:text-sm md:text-[15px] text-[#52525B] max-w-md leading-relaxed font-normal">
-              Every project is engineered for two metrics: viewer retention and brand prestige.
+              Visual work shaped around two priorities: holding viewer attention and elevating brand perception.
             </p>
           </div>
 

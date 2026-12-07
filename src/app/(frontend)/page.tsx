@@ -1,5 +1,6 @@
 import React from 'react'
 import type { Metadata } from 'next'
+import { draftMode } from 'next/headers'
 import { ShowcaseHero } from '@/components/home/ShowcaseHero'
 import { TypeOfWorkBanner } from '@/components/home/TypeOfWorkBanner'
 import { ShowcaseProjectList } from '@/components/portfolio/ShowcaseProjectList'
@@ -19,34 +20,38 @@ import {
   getProductionProcessSchema,
 } from '@/lib/structuredData'
 import { HOMEPAGE_FAQS } from '@/data/homepageFaqs'
-import { getProjects } from '@/sanity/service'
+import { getProjectsForView } from '@/lib/cms/projects'
+import { SITE_URL } from '@/lib/siteConfig'
+
+export const revalidate = 60
 
 export const metadata: Metadata = {
-  title: 'G8G Media | Product Films, 3D Animation & Video Production',
+  title: 'G8G Media | Video Production, CGI & Digital Brand Growth',
   description:
-    'G8G Media creates cinematic product films, 3D CGI animation, commercials and explainer videos for brands looking to communicate ideas through visual storytelling.',
+    'We make brands impossible to ignore. G8G Media delivers video production, 3D CGI, AI-assisted visual creation, content strategy, and Instagram & LinkedIn growth.',
   alternates: {
-    canonical: 'https://g8g.media/',
+    canonical: `${SITE_URL}/`,
   },
   openGraph: {
-    title: 'G8G Media | Product Films, 3D Animation & Video Production',
+    title: 'G8G Media | Video Production, CGI & Digital Brand Growth',
     description:
-      'G8G Media creates cinematic product films, 3D CGI animation, commercials and explainer videos for brands looking to communicate ideas through visual storytelling.',
-    url: 'https://g8g.media/',
+      'We make brands impossible to ignore. G8G Media delivers video production, 3D CGI, AI-assisted visual creation, content strategy, and Instagram & LinkedIn growth.',
+    url: `${SITE_URL}/`,
     images: ['/g8g-media-logo.png'],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'G8G Media | Product Films, 3D Animation & Video Production',
+    title: 'G8G Media | Video Production, CGI & Digital Brand Growth',
     description:
-      'G8G Media creates cinematic product films, 3D CGI animation, commercials and explainer videos for brands looking to communicate ideas through visual storytelling.',
+      'We make brands impossible to ignore. G8G Media delivers video production, 3D CGI, AI-assisted visual creation, content strategy, and Instagram & LinkedIn growth.',
     images: ['/g8g-media-logo.png'],
   },
 }
 
 export default async function HomePage() {
-  const origin = 'https://g8g.media'
-  const projects = await getProjects()
+  const origin = SITE_URL
+  const { isEnabled: isDraftPreview } = await draftMode()
+  const projects = await getProjectsForView({ includeDrafts: isDraftPreview })
 
   const orgSchema = getOrganizationSchema(origin)
   const webSchema = getWebsiteSchema(origin)

@@ -8,25 +8,26 @@ import { ClosingCTA } from '@/components/sections/ClosingCTA'
 import { WavyDivider } from '@/components/common/WavyDivider'
 import { BackgroundLogoWatermark } from '@/components/common/BackgroundLogoWatermark'
 import { getOrganizationSchema, getBreadcrumbSchema } from '@/lib/structuredData'
+import { SITE_URL } from '@/lib/siteConfig'
 import { ArrowUpRight, Compass, Layers, ShieldCheck } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'About G8G Agency & G8G Media | Turning Great Ideas into Great Products',
+  title: 'About G8G Media & G8G Agency | Creative Media Studio',
   description:
-    'The brand architecture and creative philosophy behind G8G Agency and G8G Media. Turning Great Ideas into Great Products.',
+    'G8G Media is the creative media and video production division of G8G Agency, uniting filmmaking, CGI, AI visuals, and social growth for modern brands.',
   alternates: {
-    canonical: 'https://g8g.media/about',
+    canonical: `${SITE_URL}/about`,
   },
   openGraph: {
-    title: 'About G8G Agency & G8G Media | Turning Great Ideas into Great Products',
+    title: 'About G8G Media & G8G Agency | Creative Media Studio',
     description:
-      'The brand architecture and creative philosophy behind G8G Agency and G8G Media. Turning Great Ideas into Great Products.',
-    url: 'https://g8g.media/about',
+      'G8G Media is the creative media and video production division of G8G Agency, uniting filmmaking, CGI, AI visuals, and social growth for modern brands.',
+    url: `${SITE_URL}/about`,
   },
 }
 
 export default function AboutPage() {
-  const origin = 'https://g8g.media'
+  const origin = SITE_URL
   const orgSchema = getOrganizationSchema(origin)
   const breadcrumbs = getBreadcrumbSchema(
     [
@@ -49,15 +50,15 @@ export default function AboutPage() {
         <PageContainer>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative">
             <div className="lg:col-span-7 xl:col-span-7 relative z-10">
-              <Eyebrow>Brand Architecture · About Us</Eyebrow>
+              <Eyebrow>ABOUT G8G MEDIA</Eyebrow>
               <h1 className="mt-4 font-display text-display-xl md:text-display-2xl font-bold text-text-primary tracking-tight leading-[1.05]">
-                Turning Great Ideas into{' '}
+                Turning Ideas into{' '}
                 <span className="text-accent underline decoration-accent/30 decoration-2 underline-offset-8">
-                  Great Products.
+                  Brand Momentum.
                 </span>
               </h1>
               <p className="mt-6 text-lg md:text-xl text-text-muted leading-relaxed max-w-2xl">
-                G8G Agency is a creative and technological parent enterprise. G8G Media is its dedicated creative production division, built specifically to provide high-end video storytelling, technical explainers, and commercial film assets.
+                G8G Media is the creative media, video production, and digital brand growth division of G8G Agency. We combine filmmaking, 3D CGI, AI-assisted visual creation, content strategy, and Instagram and LinkedIn management to help brands communicate clearly.
               </p>
             </div>
 
@@ -89,11 +90,11 @@ export default function AboutPage() {
               <div>
                 <Eyebrow>Organizational Framework</Eyebrow>
                 <SectionHeading level={2} size="lg" className="mt-3">
-                  Two unified entities with a{' '}
-                  <span className="text-accent">singular standard.</span>
+                  G8G Agency &amp;{' '}
+                  <span className="text-accent">G8G Media.</span>
                 </SectionHeading>
                 <p className="mt-4 text-base text-text-muted leading-relaxed">
-                  Rather than behaving like a dispersed generalist agency, G8G separates strategic product architecture from focused visual storytelling.
+                  Our structure connects strategic product thinking with dedicated visual craft and brand growth.
                 </p>
               </div>
             </div>
@@ -111,7 +112,7 @@ export default function AboutPage() {
                   G8G Agency
                 </h3>
                 <p className="mt-3 text-sm text-text-muted leading-relaxed">
-                  Provides high-level strategic direction, brand positioning, and foundational infrastructure. G8G Agency anchors the collective mission to turn ambitious concepts into enduring market products.
+                  Focuses on product strategy, digital product building, and growth systems under the guiding principle: &ldquo;Turning Great Ideas into Great Products.&rdquo;
                 </p>
               </div>
 
@@ -119,7 +120,7 @@ export default function AboutPage() {
               <div className="p-8 rounded-md bg-bg-primary border border-accent/40 shadow-xl shadow-accent/5">
                 <div className="flex items-center justify-between mb-3">
                   <span className="font-mono text-xs uppercase tracking-widest text-accent">
-                    PRIMARY CREATIVE DIVISION
+                    CREATIVE MEDIA DIVISION
                   </span>
                   <span className="h-2 w-2 rounded-full bg-accent animate-pulse" />
                 </div>
@@ -127,12 +128,12 @@ export default function AboutPage() {
                   G8G Media
                 </h3>
                 <p className="mt-3 text-sm text-text-muted leading-relaxed">
-                  The cinematic production studio executing films, product videos, explainers, launch anthems, and multi-channel campaign creatives. G8G Media operates with its own distinct creative direction and specialized production pipelines.
+                  Dedicated to commercial video production, brand films, CGI and AI-assisted visuals, creative direction, and digital brand growth across Instagram and LinkedIn.
                 </p>
 
                 <div className="mt-6 pt-4 border-t border-border-subtle flex items-center justify-between">
                   <span className="text-xs font-mono text-text-muted">
-                    ESTABLISHED PRODUCTION PIPELINE
+                    VIDEO · CGI &amp; AI · SOCIAL GROWTH
                   </span>
                   <Button
                     as="a"
@@ -141,7 +142,7 @@ export default function AboutPage() {
                     size="sm"
                     className="gap-1.5"
                   >
-                    <span>View Capabilities</span>
+                    <span>Explore Services</span>
                     <ArrowUpRight size={14} />
                   </Button>
                 </div>
@@ -158,10 +159,10 @@ export default function AboutPage() {
       <section className="py-20 md:py-28 relative">
         <PageContainer>
           <div className="max-w-3xl mb-16">
-            <Eyebrow>Operating Tenets · Craft Principles</Eyebrow>
+            <Eyebrow>Craft Principles</Eyebrow>
             <SectionHeading level={2} size="lg" className="mt-3">
-              How we approach creative{' '}
-              <span className="text-accent">execution.</span>
+              How we approach{' '}
+              <span className="text-accent">the work.</span>
             </SectionHeading>
           </div>
 
@@ -171,10 +172,10 @@ export default function AboutPage() {
                 <Compass size={20} />
               </span>
               <h3 className="font-display text-lg font-bold text-text-primary">
-                Uncompromising Narrative Rigor
+                Story Before Spectacle
               </h3>
               <p className="text-sm text-text-muted leading-relaxed">
-                Visual effects and motion typography mean nothing without an ironclad narrative structure. We write treatments that respect the intelligence of your target customer.
+                Visual polish only works when the message is clear. Every project starts with positioning, audience context, and a tight script.
               </p>
             </div>
 
@@ -183,10 +184,10 @@ export default function AboutPage() {
                 <Layers size={20} />
               </span>
               <h3 className="font-display text-lg font-bold text-text-primary">
-                Multi-Format Engineering
+                Built for Modern Feeds &amp; Screens
               </h3>
               <p className="text-sm text-text-muted leading-relaxed">
-                A video must work where it is consumed. We engineer every project from pre-production with framing guides for 16:9 widescreen, 9:16 mobile feeds, and looping website hero frames.
+                We design creative direction to move cleanly between widescreen web placements and vertical social formats.
               </p>
             </div>
 
@@ -195,10 +196,10 @@ export default function AboutPage() {
                 <ShieldCheck size={20} />
               </span>
               <h3 className="font-display text-lg font-bold text-text-primary">
-                Transparent Milestones
+                Structured Collaboration
               </h3>
               <p className="text-sm text-text-muted leading-relaxed">
-                Clear briefs, script sign-offs, and scheduled revision windows. No surprise timelines, hidden costs, or black-box processes.
+                Clear checkpoints from brief and script to rough cut and final master keep expectations aligned without guesswork.
               </p>
             </div>
           </div>
