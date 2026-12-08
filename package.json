@@ -17,7 +17,8 @@
     "test:mux": "tsx tests/runMuxTests.js",
     "test:mux-analytics": "tsx tests/runMuxAnalyticsTests.js",
     "test:projects": "tsx tests/runProjectsTests.js",
-    "test": "npm run test:contact && npm run test:seo && npm run test:security && npm run test:mux && npm run test:mux-analytics && npm run test:projects"
+    "test:blog": "tsx tests/runBlogTests.js",
+    "test": "npm run test:contact && npm run test:seo && npm run test:security && npm run test:mux && npm run test:mux-analytics && npm run test:projects && npm run test:blog"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.2",

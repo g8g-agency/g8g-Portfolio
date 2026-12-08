@@ -71,6 +71,8 @@ export interface Config {
     media: Media;
     videos: Video;
     projects: Project;
+    'blog-categories': BlogCategory;
+    posts: Post;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -82,6 +84,8 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     videos: VideosSelect<false> | VideosSelect<true>;
     projects: ProjectsSelect<false> | ProjectsSelect<true>;
+    'blog-categories': BlogCategoriesSelect<false> | BlogCategoriesSelect<true>;
+    posts: PostsSelect<false> | PostsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -347,6 +351,103 @@ export interface Project {
   createdAt: string;
 }
 /**
+ * Editorial categories for G8G Media blog articles.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "blog-categories".
+ */
+export interface BlogCategory {
+  id: number;
+  name: string;
+  /**
+   * URL-friendly category identifier (auto-generated from name if left blank).
+   */
+  slug: string;
+  description?: string | null;
+  seo?: {
+    title?: string | null;
+    description?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Manage G8G Media editorial articles. Store static images in public/images/blog/ or reuse Mux thumbnails.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts".
+ */
+export interface Post {
+  id: number;
+  title: string;
+  slug: string;
+  /**
+   * Concise 1-3 sentence article summary displayed on /blog cards and meta descriptions.
+   */
+  excerpt: string;
+  content: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  category: number | BlogCategory;
+  tags?:
+    | {
+        tag: string;
+        id?: string | null;
+      }[]
+    | null;
+  authorName: string;
+  authorRole?: string | null;
+  /**
+   * Optional verified portrait path under /images/blog/authors/. Leave blank to render HR initials.
+   */
+  authorAvatarPath?: string | null;
+  /**
+   * Repo-hosted image path (/images/blog/...) or Mux thumbnail URL (https://image.mux.com/...).
+   */
+  featuredImagePath?: string | null;
+  /**
+   * Required for published posts. Descriptive alt text for accessibility and SEO.
+   */
+  featuredImageAlt?: string | null;
+  featuredImageWidth?: number | null;
+  featuredImageHeight?: number | null;
+  /**
+   * Optional Mux video asset for video-backed editorial posts.
+   */
+  featuredVideo?: (number | null) | Video;
+  /**
+   * Auto-calculated from content (~200 wpm) unless manually overridden.
+   */
+  readingTimeMinutes?: number | null;
+  relatedPosts?: (number | Post)[] | null;
+  seo?: {
+    title?: string | null;
+    description?: string | null;
+    canonicalUrl?: string | null;
+    /**
+     * Optional /images/blog/... or Mux thumbnail URL override for Open Graph.
+     */
+    ogImagePath?: string | null;
+    noIndex?: boolean | null;
+  };
+  status: 'draft' | 'published';
+  publishedAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -385,6 +486,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'projects';
         value: number | Project;
+      } | null)
+    | ({
+        relationTo: 'blog-categories';
+        value: number | BlogCategory;
+      } | null)
+    | ({
+        relationTo: 'posts';
+        value: number | Post;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -611,6 +720,63 @@ export interface ProjectsSelect<T extends boolean = true> {
   featuredOnHomepage?: T;
   displayOrder?: T;
   completionYear?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "blog-categories_select".
+ */
+export interface BlogCategoriesSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  description?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts_select".
+ */
+export interface PostsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  excerpt?: T;
+  content?: T;
+  category?: T;
+  tags?:
+    | T
+    | {
+        tag?: T;
+        id?: T;
+      };
+  authorName?: T;
+  authorRole?: T;
+  authorAvatarPath?: T;
+  featuredImagePath?: T;
+  featuredImageAlt?: T;
+  featuredImageWidth?: T;
+  featuredImageHeight?: T;
+  featuredVideo?: T;
+  readingTimeMinutes?: T;
+  relatedPosts?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        canonicalUrl?: T;
+        ogImagePath?: T;
+        noIndex?: T;
+      };
+  status?: T;
+  publishedAt?: T;
   updatedAt?: T;
   createdAt?: T;
 }

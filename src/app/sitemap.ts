@@ -1,21 +1,17 @@
 import { MetadataRoute } from 'next'
 import { getPublishedProjectSitemapEntries } from '@/lib/cms/projects'
+import { getPublishedPostSitemapEntries } from '@/lib/cms/blog'
 import { SITE_URL } from '@/lib/siteConfig'
 
 const STATIC_LAST_MODIFIED = new Date('2026-12-07T00:00:00.000Z')
 
-async function getPublishedBlogSitemapEntries(): Promise<
-  Array<{ slug: string; updatedAt?: string }>
-> {
-  // Phase 6.3 hook: query published blog posts once the Posts collection is added.
-  return []
-}
+export const dynamic = 'force-dynamic'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = SITE_URL
   const [projectEntries, blogEntries] = await Promise.all([
     getPublishedProjectSitemapEntries(),
-    getPublishedBlogSitemapEntries(),
+    getPublishedPostSitemapEntries(),
   ])
 
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -36,6 +32,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: STATIC_LAST_MODIFIED,
       changeFrequency: 'weekly',
       priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/blog`,
+      lastModified: STATIC_LAST_MODIFIED,
+      changeFrequency: 'weekly',
+      priority: 0.85,
     },
     {
       url: `${baseUrl}/about`,

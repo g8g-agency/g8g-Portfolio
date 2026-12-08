@@ -11,6 +11,8 @@ import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { Videos } from './collections/Videos'
 import { Projects } from './collections/Projects'
+import { BlogCategories } from './collections/BlogCategories'
+import { Posts } from './collections/Posts'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -75,7 +77,7 @@ export default buildConfig({
       titleSuffix: '— G8G Media CMS',
     },
   },
-  collections: [Users, Media, Videos, Projects],
+  collections: [Users, Media, Videos, Projects, BlogCategories, Posts],
   editor: lexicalEditor(),
   secret: getPayloadSecret(),
   typescript: {

@@ -4,6 +4,7 @@
  * Strictly adheres to verified business facts without fictitious awards, ratings, or fake reviews.
  */
 import { Project } from '../data/projects'
+import type { BlogPostItem } from './cms/blog'
 import { CONTACT_EMAIL, SITE_URL } from './siteConfig'
 
 export interface BreadcrumbItem {
@@ -373,5 +374,66 @@ export function getCaseStudySchema(project: Project, origin: string = SITE_URL) 
     aspectRatio: project.aspect,
     duration: project.duration,
     video: getVideoObjectSchema(project, origin),
+  }
+}
+
+/**
+ * BlogPosting Schema for Editorial Articles (SEO + AEO + GEO)
+ */
+export function getBlogPostingSchema(post: BlogPostItem, origin: string = SITE_URL) {
+  const rawImage = post.ogImagePath || post.featuredImagePath || '/g8g-media-logo.png'
+  const imageUrl = rawImage.startsWith('http') ? rawImage : `${origin}${rawImage}`
+  const articleUrl = post.canonicalUrl || `${origin}/blog/${post.slug}`
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    '@id': `${articleUrl}#article`,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': articleUrl,
+    },
+    headline: post.title,
+    description: post.seoDescription || post.excerpt,
+    image: [imageUrl],
+    datePublished: post.publishedAt || post.createdAt || undefined,
+    dateModified: post.updatedAt || post.publishedAt || post.createdAt || undefined,
+    author: {
+      '@type': 'Person',
+      name: post.authorName || 'Harsh Raj',
+    },
+    publisher: {
+      '@id': `${origin}/#organization`,
+    },
+    articleSection: post.category?.name || undefined,
+    keywords: post.tags.length > 0 ? post.tags : undefined,
+    inLanguage: 'en-US',
+  }
+}
+
+/**
+ * Blog CollectionPage Schema for /blog (SEO + AEO)
+ */
+export function getBlogCollectionSchema(posts: BlogPostItem[], origin: string = SITE_URL) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${origin}/blog#collection`,
+    url: `${origin}/blog`,
+    name: 'G8G Media Blog & Editorial Insights',
+    description:
+      'Editorial insights on commercial video production, 3D CGI, AI-assisted visual creation, and brand growth for Instagram and LinkedIn.',
+    publisher: {
+      '@id': `${origin}/#organization`,
+    },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: posts.map((post, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        url: `${origin}/blog/${post.slug}`,
+        name: post.title,
+      })),
+    },
   }
 }
