@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useRef, useEffect, useState } from 'react'
+import React, { useRef, useEffect } from 'react'
 import Link from 'next/link'
 import {
   motion,
@@ -361,7 +361,7 @@ function ScrollAnimatedFeatures({
       {/* Grid: Preview Image on Left, Features List on Right */}
       <div className="grid grid-cols-1 sm:grid-cols-12 gap-3.5 sm:gap-4 items-center">
         {/* Preview Image Thumbnail with Craft Badge (5 cols) */}
-        <div className="sm:col-span-5 relative aspect-video rounded-xl overflow-hidden bg-neutral-900 border border-neutral-200 shadow-2xs group">
+        <div className="sm:col-span-5 relative aspect-video rounded-xl overflow-hidden bg-neutral-900 border border-neutral-200 shadow-sm group">
           <img
             src={previewImage}
             alt={`${projectTitle} – ${previewLabel}`}
@@ -550,7 +550,7 @@ function ProjectRow({
             {/* Project Title */}
             <h2
               id={`project-title-${project.slug}`}
-              className="font-display text-2xl sm:text-3xl lg:text-[2.25rem] xl:text-[2.45rem] font-extrabold text-[#111111] leading-[1.1] tracking-tight mb-3"
+              className="font-display text-2xl sm:text-3xl lg:text-[2.25rem] xl:text-[2.45rem] font-bold text-[#111111] leading-[1.1] tracking-tight mb-3"
             >
               <Link href={`/work/${project.slug}`} className="hover:text-neutral-700 transition-colors">
                 {project.title}
@@ -577,7 +577,7 @@ function ProjectRow({
 
               <Link
                 href={`/work/${project.slug}`}
-                className="inline-flex items-center justify-center bg-[#111111] text-white hover:bg-neutral-800 active:scale-95 px-5 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap self-start shrink-0 shadow-2xs group"
+                className="inline-flex items-center justify-center bg-[#111111] text-white hover:bg-neutral-800 active:scale-95 px-5 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap self-start shrink-0 shadow-sm group"
               >
                 <span>View Case Study</span>
                 <ArrowRight size={13} className="ml-1.5 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -643,63 +643,14 @@ function ProjectRow({
   )
 }
 
-const filterPills = [
-  'All Selected',
-  '3D Animation',
-  'Commercials',
-  'Brand Anthems',
-  'Hardware Demos',
-] as const
-
-type FilterPill = (typeof filterPills)[number]
-
 /**
  * ShowcaseProjectList – Editorial portfolio with full video showcase:
- * - Section Header: Selected Commissions (2024–2026) · Proof in Motion
- * - Interactive category filters & break strip callouts
- * - Left: 16:9 widescreen VideoPlayer + Scroll-Animated Feature Card + Large G8G Logo Background Watermark
- * - Right: Elaborated Project Narrative & Micro-Brief + Staggered Dual Preview Screens
+ * - Section Header: Selected Work · Proof in Motion
+ * - Displays 2 featured case studies followed by a CTA to /work
  */
 export function ShowcaseProjectList({ projects }: ShowcaseProjectListProps) {
-  const [activeFilter, setActiveFilter] = useState<FilterPill>('All Selected')
   const baseProjects = projects && projects.length > 0 ? projects : defaultProjects
-
-  const filteredProjects = baseProjects.filter((p) => {
-    if (activeFilter === 'All Selected') return true
-    if (activeFilter === '3D Animation') {
-      return (
-        p.category === 'motion-graphics' ||
-        p.slug.includes('geico') ||
-        p.slug.includes('crohns') ||
-        p.slug.includes('nexenta')
-      )
-    }
-    if (activeFilter === 'Commercials') {
-      return (
-        p.category === 'advertising' ||
-        p.slug.includes('nexa') ||
-        p.slug.includes('nexenta') ||
-        p.slug.includes('geico')
-      )
-    }
-    if (activeFilter === 'Brand Anthems') {
-      return (
-        p.category === 'brand-film' ||
-        p.slug.includes('terra') ||
-        p.slug.includes('crohns')
-      )
-    }
-    if (activeFilter === 'Hardware Demos') {
-      return (
-        p.category === 'product-video' ||
-        p.slug.includes('meraki') ||
-        p.slug.includes('nexa')
-      )
-    }
-    return true
-  })
-
-  const displayProjects = filteredProjects.length > 0 ? filteredProjects : baseProjects
+  const displayProjects = baseProjects.slice(0, 2)
 
   return (
     <section
@@ -709,46 +660,18 @@ export function ShowcaseProjectList({ projects }: ShowcaseProjectListProps) {
     >
       <PageContainer>
         {/* Section Header & Subtitle */}
-        <div className="pt-6 sm:pt-10 pb-8 sm:pb-12 border-b border-neutral-200/80 mb-6 sm:mb-8">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
-            <div>
-              <div className="flex items-center gap-2 font-display text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#111111]/75 mb-3">
-                <span className="w-3.5 h-[2px] bg-[#111111]" />
-                <span>SELECTED WORK</span>
-              </div>
-              <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#111111] tracking-tight leading-tight">
-                Proof in Motion.
-              </h2>
+        <div className="pt-6 sm:pt-10 pb-8 sm:pb-10 border-b border-border-subtle mb-6 sm:mb-8">
+          <div className="max-w-xl">
+            <div className="flex items-center gap-2 font-display text-xs font-semibold uppercase tracking-wider text-text-primary/75 mb-3">
+              <span className="w-3.5 h-[2px] bg-text-primary" />
+              <span>SELECTED WORK</span>
             </div>
-            <p className="text-xs sm:text-sm md:text-[15px] text-[#52525B] max-w-md leading-relaxed font-normal">
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-text-primary tracking-tight leading-tight">
+              Proof in Motion.
+            </h2>
+            <p className="mt-3 font-body text-sm sm:text-[15px] text-text-muted leading-relaxed">
               Visual work shaped around two priorities: holding viewer attention and elevating brand perception.
             </p>
-          </div>
-
-          {/* Filter Pills */}
-          <div
-            className="flex flex-wrap items-center gap-2 sm:gap-2.5"
-            role="tablist"
-            aria-label="Filter Selected Commissions"
-          >
-            {filterPills.map((pill) => {
-              const isActive = activeFilter === pill
-              return (
-                <button
-                  key={pill}
-                  onClick={() => setActiveFilter(pill)}
-                  role="tab"
-                  aria-selected={isActive}
-                  className={`font-display text-xs sm:text-[13px] font-semibold px-4 sm:px-5 py-2 rounded-full transition-all duration-200 cursor-pointer ${
-                    isActive
-                      ? 'bg-[#111111] text-white shadow-sm'
-                      : 'bg-neutral-100 hover:bg-neutral-200 text-[#111111]/80 hover:text-[#111111]'
-                  }`}
-                >
-                  {pill}
-                </button>
-              )
-            })}
           </div>
         </div>
 
@@ -760,6 +683,21 @@ export function ShowcaseProjectList({ projects }: ShowcaseProjectListProps) {
               index={index}
             />
           ))}
+        </div>
+
+        {/* View All Work CTA */}
+        <div className="pt-4 pb-6 flex justify-center">
+          <Link
+            href="/work"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-dark-pill hover:bg-[#242429] active:scale-95 text-white font-display text-sm font-semibold px-7 py-3.5 transition-all duration-200 shadow-sm group"
+          >
+            <span>Explore All Work</span>
+            <ArrowRight
+              size={15}
+              className="transition-transform duration-200 group-hover:translate-x-1"
+              aria-hidden="true"
+            />
+          </Link>
         </div>
       </PageContainer>
     </section>

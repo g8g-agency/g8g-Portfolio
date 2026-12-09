@@ -54,6 +54,7 @@ export function PortfolioExplorer({ initialProjects }: PortfolioExplorerProps) {
           <ProjectFilters
             activeCategory={activeCategory}
             onSelectCategory={setActiveCategory}
+            projects={initialProjects}
           />
 
           <span className="text-xs font-mono text-text-muted hidden md:inline">
@@ -136,22 +137,32 @@ export function PortfolioExplorer({ initialProjects }: PortfolioExplorerProps) {
                 {activeModalProject.title}
               </h3>
 
-              {/* Media Preview Box with Real Video Player */}
-              <div className="mt-6 w-full rounded-xl overflow-hidden aspect-video relative border border-border-subtle bg-black">
-                <VideoPlayer
-                  src={activeModalProject.videoUrl || activeModalProject.videoLoop || '/videos/showcase/loop-03.mp4'}
-                  playbackId={activeModalProject.playbackId}
-                  videoId={activeModalProject.id}
-                  poster={activeModalProject.thumbnail}
-                  title={activeModalProject.title}
-                  aspect="16/9"
-                  autoPlay={true}
-                  loop={true}
-                  muted={false}
-                  badgeLabel={activeModalProject.format}
-                  className="w-full h-full rounded-none border-none shadow-none"
-                />
-              </div>
+              {/* Media Preview Box */}
+              {(activeModalProject.videoUrl || activeModalProject.videoLoop || activeModalProject.playbackId) ? (
+                <div className="mt-6 w-full rounded-xl overflow-hidden aspect-video relative border border-border-subtle bg-black">
+                  <VideoPlayer
+                    src={activeModalProject.videoUrl || activeModalProject.videoLoop || ''}
+                    playbackId={activeModalProject.playbackId}
+                    videoId={activeModalProject.id}
+                    poster={activeModalProject.thumbnail}
+                    title={activeModalProject.title}
+                    aspect="16/9"
+                    autoPlay={true}
+                    loop={true}
+                    muted={false}
+                    badgeLabel={activeModalProject.format}
+                    className="w-full h-full rounded-none border-none shadow-none"
+                  />
+                </div>
+              ) : activeModalProject.thumbnail ? (
+                <div className="mt-6 w-full rounded-xl overflow-hidden aspect-video relative border border-border-subtle bg-bg-subtle">
+                  <img
+                    src={activeModalProject.thumbnail}
+                    alt={activeModalProject.title}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              ) : null}
 
               {/* Description & Details */}
               <div className="mt-6 space-y-4">

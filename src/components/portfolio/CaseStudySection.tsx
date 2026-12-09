@@ -28,7 +28,7 @@ export function CaseStudySection({
     <section
       id={id}
       className={clsx(
-        'py-20 md:py-28 relative border-b border-border-subtle',
+        'py-14 md:py-20 relative border-b border-border-subtle',
         altBg && 'bg-bg-secondary/30',
         className,
       )}

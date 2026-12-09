@@ -55,7 +55,7 @@ export function getOrganizationSchema(origin: string = SITE_URL) {
     slogan: 'We Make Brands Impossible to Ignore.',
     email: CONTACT_EMAIL,
     description:
-      'G8G Agency is a creative enterprise with G8G Media as its creative production and brand growth division, delivering video production, CGI, animation, AI-assisted visual creation, content strategy, and Instagram & LinkedIn management.',
+      'G8G Agency is a creative enterprise with G8G Media as its creative media and digital brand growth division, delivering social media management (Instagram & LinkedIn), content creation, video production, CGI, animation, AI-assisted visuals, and brand strategy.',
     areaServed: [
       {
         '@type': 'AdministrativeArea',
@@ -235,33 +235,33 @@ export function getProductionProcessSchema(origin: string = SITE_URL) {
     '@context': 'https://schema.org',
     '@type': 'HowTo',
     '@id': `${origin}/#process`,
-    name: 'G8G Media Production Process: From Brief to Final Cut',
+    name: 'G8G Media Creative & Brand Growth Process: From Brief to Brand Growth',
     description:
-      'A collaborative process that keeps every project focused on the message, the visuals and the intended audience, spanning 4 concise stages.',
+      'A collaborative four-stage workflow that keeps every project aligned on brand strategy, creative craft, and audience channels.',
     step: [
       {
         '@type': 'HowToStep',
         position: 1,
         name: 'Discover',
-        text: 'Define the audience, goals and creative direction.',
+        text: 'Define the audience, brand goals, channels, and creative direction.',
       },
       {
         '@type': 'HowToStep',
         position: 2,
         name: 'Develop',
-        text: 'Shape the concept, script and storyboard.',
+        text: 'Shape the content strategy, concept, script, and visual references.',
       },
       {
         '@type': 'HowToStep',
         position: 3,
         name: 'Produce',
-        text: 'Film, animate, edit and refine the visuals.',
+        text: 'Create, film, animate, edit, and refine the visual assets.',
       },
       {
         '@type': 'HowToStep',
         position: 4,
         name: 'Deliver',
-        text: 'Prepare approved assets in the agreed formats.',
+        text: 'Publish and deliver approved assets formatted for web, campaigns, and social platforms.',
       },
     ],
   }
@@ -323,11 +323,12 @@ export function getContactPageSchema(origin: string = SITE_URL) {
     '@type': 'ContactPage',
     '@id': `${origin}/contact#contactpage`,
     url: `${origin}/contact`,
-    name: 'Contact G8G Media Studio',
-    description: 'Direct inquiry and production brief intake portal for G8G Media.',
+    name: 'Contact G8G Media',
+    description:
+      'Direct project inquiry portal for G8G Media across social media management, content creation, video production, CGI, and brand strategy.',
     mainEntity: {
       '@type': 'ContactPoint',
-      contactType: 'Production Inquiries & Sales',
+      contactType: 'Project Inquiries & Partnerships',
       email: CONTACT_EMAIL,
       availableLanguage: ['English'],
       areaServed: 'Worldwide',
@@ -357,23 +358,45 @@ export function getPortfolioCollectionSchema(projects: Project[], origin: string
 /**
  * CaseStudy CreativeWork Schema
  */
-export function getCaseStudySchema(project: Project, origin: string = SITE_URL) {
+export function getCaseStudySchema(
+  project: Project,
+  origin: string = SITE_URL,
+  options?: { location?: string; descriptionOverride?: string; headlineOverride?: string },
+) {
+  const hasVideo = Boolean(project.videoUrl || project.playbackId)
+
   return {
     '@context': 'https://schema.org',
     '@type': 'CreativeWork',
     '@id': `${origin}/work/${project.slug}#work`,
-    headline: project.title,
+    url: `${origin}/work/${project.slug}`,
+    headline: options?.headlineOverride || project.title,
     name: project.title,
-    description: project.description,
+    description: options?.descriptionOverride || project.description,
     creator: {
       '@id': `${origin}/#organization`,
     },
+    publisher: {
+      '@id': `${origin}/#organization`,
+    },
+    ...(options?.location
+      ? {
+          contentLocation: {
+            '@type': 'Place',
+            name: options.location,
+          },
+        }
+      : {}),
     genre: project.categoryLabel,
     keywords: [project.categoryLabel, ...project.deliverables, ...project.technologies],
     inLanguage: 'en-US',
     aspectRatio: project.aspect,
     duration: project.duration,
-    video: getVideoObjectSchema(project, origin),
+    ...(hasVideo
+      ? {
+          video: getVideoObjectSchema(project, origin),
+        }
+      : {}),
   }
 }
 
@@ -422,7 +445,7 @@ export function getBlogCollectionSchema(posts: BlogPostItem[], origin: string = 
     url: `${origin}/blog`,
     name: 'G8G Media Blog & Editorial Insights',
     description:
-      'Editorial insights on commercial video production, 3D CGI, AI-assisted visual creation, and brand growth for Instagram and LinkedIn.',
+      'Editorial insights on social media management, content creation, brand strategy, video production, 3D CGI, and digital brand growth.',
     publisher: {
       '@id': `${origin}/#organization`,
     },
