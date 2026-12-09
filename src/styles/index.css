@@ -16,10 +16,37 @@
 
 @keyframes marquee {
   0% {
-    transform: translateX(0%);
+    transform: translate3d(0%, 0, 0);
   }
   100% {
-    transform: translateX(-33.333333%);
+    transform: translate3d(-33.333333%, 0, 0);
+  }
+}
+
+.animate-logo-ribbon {
+  animation: marquee 22s linear infinite;
+  will-change: transform;
+}
+
+.animate-logo-ribbon:hover {
+  animation-play-state: paused;
+}
+
+.animate-industry-marquee {
+  animation: marquee 22s linear infinite;
+  will-change: transform;
+}
+
+.animate-industry-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-logo-ribbon {
+    animation: none;
+  }
+  .animate-industry-marquee {
+    animation: marquee 55s linear infinite;
   }
 }
 
@@ -38,12 +65,12 @@ html {
 
 body {
   background-color: #FFFFFF;
-  color: #111215;
+  color: #111111;
   font-family: var(--font-inter), 'Inter', sans-serif;
   font-size: 1rem;
   line-height: 1.65;
   margin: 0;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -54,7 +81,7 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
-  color: #111215;
+  color: #111111;
   margin: 0;
 }
 
@@ -88,8 +115,9 @@ button {
 }
 
 /* ─── Gradient Text Utility ─────────────────────────── */
+.gradient-text-brand,
 .gradient-text-pink-purple-cyan {
-  background: linear-gradient(135deg, #FF2E79 0%, #8A2BE2 55%, #00D2FF 100%);
+  background: linear-gradient(135deg, #FF2E79 0%, #EE82FB 55%, #FF8A7A 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -124,10 +152,10 @@ button {
   width: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #FAFAF8;
+  background: #FAFAFA;
 }
 ::-webkit-scrollbar-thumb {
-  background: #D8D8D2;
+  background: #E9E6EB;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {

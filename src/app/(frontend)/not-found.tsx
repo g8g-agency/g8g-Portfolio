@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: {
     absolute: 'Page Not Found | G8G Media',
   },
-  description: 'The sequence or page you requested does not exist in our production registry.',
+  description: 'The page you requested could not be found on G8G Media.',
   robots: {
     index: false,
     follow: false,
@@ -17,17 +17,17 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main id="main-content" className="pt-32 pb-24 min-h-[70vh] flex items-center">
+    <main id="main-content" className="pt-32 pb-24 min-h-[70vh] flex items-center bg-white">
       <PageContainer>
         <div className="max-w-xl mx-auto text-center flex flex-col items-center gap-6">
-          <span className="font-mono text-xs text-accent uppercase tracking-widest px-2.5 py-1 rounded bg-accent/10 border border-accent/20">
-            ERROR 404 · SCENE NOT FOUND
+          <span className="font-body text-xs font-semibold text-accent uppercase tracking-widest px-3 py-1 rounded-full bg-accent/10 border border-accent/20">
+            Error 404 · Page Not Found
           </span>
           <h1 className="font-display text-4xl md:text-5xl font-bold text-text-primary tracking-tight">
-            Off-Script Destination
+            Page Not Found
           </h1>
           <p className="text-base text-text-muted leading-relaxed">
-            The sequence you are looking for does not exist or has been relocated in our production reel.
+            The page you are looking for does not exist or may have been moved.
           </p>
           <div className="pt-4 flex flex-wrap gap-4 justify-center">
             <Button as="a" href="/" variant="primary" size="md" className="gap-2">

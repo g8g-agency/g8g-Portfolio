@@ -26,9 +26,11 @@ import { SITE_URL } from '@/lib/siteConfig'
 export const revalidate = 60
 
 export const metadata: Metadata = {
-  title: 'G8G Media | Video Production, CGI & Digital Brand Growth',
+  title: {
+    absolute: 'G8G Media | Creative Media & Digital Brand Growth',
+  },
   description:
-    'We make brands impossible to ignore. G8G Media delivers video production, 3D CGI, AI-assisted visual creation, content strategy, and Instagram & LinkedIn growth.',
+    'G8G Media is a creative media and digital brand growth company helping brands build, manage, and grow their online presence through social media management, content creation, video production, CGI, and brand strategy.',
   alternates: {
     canonical: SITE_URL,
     languages: {
@@ -40,17 +42,17 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: 'G8G Media | Video Production, CGI & Digital Brand Growth',
+    title: 'G8G Media | Creative Media & Digital Brand Growth',
     description:
-      'We make brands impossible to ignore. G8G Media delivers video production, 3D CGI, AI-assisted visual creation, content strategy, and Instagram & LinkedIn growth.',
+      'G8G Media is a creative media and digital brand growth company helping brands build, manage, and grow their online presence through social media management, content creation, video production, CGI, and brand strategy.',
     url: `${SITE_URL}/`,
     images: ['/g8g-media-logo.png'],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'G8G Media | Video Production, CGI & Digital Brand Growth',
+    title: 'G8G Media | Creative Media & Digital Brand Growth',
     description:
-      'We make brands impossible to ignore. G8G Media delivers video production, 3D CGI, AI-assisted visual creation, content strategy, and Instagram & LinkedIn growth.',
+      'G8G Media is a creative media and digital brand growth company helping brands build, manage, and grow their online presence through social media management, content creation, video production, CGI, and brand strategy.',
     images: ['/g8g-media-logo.png'],
   },
 }
@@ -75,64 +77,55 @@ export default async function HomePage() {
         }}
       />
 
-      {/* 1. HERO — Your Video Production Partner /// with rotating animation */}
+      {/* 1. HERO */}
       <ShowcaseHero />
 
-      {/* Organic Wavy Divider */}
       <WavyDivider index={0} />
 
-      {/* 2. TYPE OF WORK — Interactive #EE82FB Banner */}
+      {/* 2. TYPE OF WORK */}
       <TypeOfWorkBanner />
 
-      {/* Organic Wavy Divider */}
       <WavyDivider index={1} />
 
-      {/* 4. FEATURED PROJECTS — 6 Real Projects + Alternating Break Strips */}
+      {/* 3. FEATURED PROJECTS */}
       <ShowcaseProjectList projects={projects} />
 
-      {/* Organic Wavy Divider */}
       <WavyDivider index={2} />
 
-      {/* 5. OUR TEAM & CLIENT TESTIMONIALS — #EE82FB Card + Rotating Carousel */}
+      {/* 4. CRAFT MEETS DIRECTION */}
       <OurTeamPartnersSection />
 
-      {/* Organic Wavy Divider */}
       <WavyDivider index={3} />
 
-      {/* 6. OUR SERVICES — 5-Column Capability Strip */}
+      {/* 5. OUR SERVICES — Capability Strip */}
       <OurServicesStrip />
 
-      {/* Organic Wavy Divider */}
       <WavyDivider index={4} />
 
-      {/* 7. SERVICES FLOW BANNER — 4-Step Production Flow */}
+      {/* 6. PROCESS — 4-Step Workflow */}
       <ProcessStrip />
 
-      {/* Organic Wavy Divider */}
       <WavyDivider index={5} />
 
-      {/* 8. OUR STUDIO — Signature #EE82FB Studio Section */}
+      {/* 7. OUR STUDIO */}
       <OurStudioSection />
 
-      {/* Organic Wavy Divider */}
       <WavyDivider index={6} />
 
-      {/* 9. TRUSTED BY FORWARD-THINKING BRANDS */}
+      {/* 8. TRUSTED BY MODERN BRANDS */}
       <BrandsBar />
 
-      {/* Organic Wavy Divider */}
       <WavyDivider index={7} />
 
-      {/* 10. FAQ ACCORDION — 4 Questions (Timeline, Client Needs, Revisions, Formats) */}
+      {/* 9. FAQ ACCORDION */}
       <FaqSection />
 
-      {/* Organic Wavy Divider */}
       <WavyDivider index={8} />
 
-      {/* 11. FINAL CTA BANNER */}
+      {/* 10. FINAL CTA BANNER */}
       <ClosingCTA
-        headline="Have a Product Worth Showing?"
-        supportingCopy="Tell us what you're building. We'll help you explore the right approach to product films, 3D animation or commercial video production."
+        headline="Ready to Build Your Brand Online?"
+        supportingCopy="Share what you're building or growing. We'll help you shape the right plan across social media management, creative content, video and CGI, or brand strategy."
         primaryLabel="Start Your Project"
         primaryHref="/contact"
       />

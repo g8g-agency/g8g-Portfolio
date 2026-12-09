@@ -15,21 +15,21 @@ export default function GlobalError({
 
   return (
     <html lang="en">
-      <body className="bg-[#0A0D08] text-[#F3F4F6] min-h-screen flex items-center justify-center p-6 font-sans">
+      <body className="bg-white text-[#111111] min-h-screen flex items-center justify-center p-6 font-sans">
         <div className="max-w-md text-center space-y-4">
-          <span className="font-mono text-xs text-[#C5FF62] uppercase tracking-widest px-2.5 py-1 rounded bg-[#C5FF62]/10 border border-[#C5FF62]/20">
-            SYSTEM HOLD
+          <span className="inline-block text-xs font-semibold text-[#FF2E79] uppercase tracking-widest px-3 py-1 rounded-full bg-[#FF2E79]/10 border border-[#FF2E79]/20">
+            Error
           </span>
-          <h1 className="text-3xl font-bold tracking-tight text-white">System Interruption</h1>
-          <p className="text-sm text-gray-400">
-            A critical application error occurred. Please refresh or retry.
+          <h1 className="text-3xl font-bold tracking-tight text-[#111111]">Something Went Wrong</h1>
+          <p className="text-sm text-[#62616A]">
+            A critical application error occurred. Please refresh or try again.
           </p>
           <div className="pt-2">
             <button
               onClick={() => reset()}
-              className="px-6 py-2.5 rounded bg-[#C5FF62] text-black font-semibold text-sm hover:opacity-90 transition-opacity"
+              className="px-6 py-2.5 rounded-full bg-[#111111] text-white font-semibold text-sm hover:bg-[#242429] transition-colors"
             >
-              Retry Sequence
+              Try Again
             </button>
           </div>
         </div>

@@ -17,22 +17,22 @@ export default function ErrorPage({
   }, [error])
 
   return (
-    <main id="main-content" className="pt-32 pb-24 min-h-[70vh] flex items-center">
+    <main id="main-content" className="pt-32 pb-24 min-h-[70vh] flex items-center bg-white">
       <PageContainer>
         <div className="max-w-xl mx-auto text-center flex flex-col items-center gap-6">
-          <span className="font-mono text-xs text-accent uppercase tracking-widest px-2.5 py-1 rounded bg-accent/10 border border-accent/20">
-            ERROR 500 · PRODUCTION INTERRUPTED
+          <span className="font-body text-xs font-semibold text-accent uppercase tracking-widest px-3 py-1 rounded-full bg-accent/10 border border-accent/20">
+            Error 500 · Something Went Wrong
           </span>
           <h1 className="font-display text-4xl md:text-5xl font-bold text-text-primary tracking-tight">
-            Unexpected Sequence Halt
+            Unable to Load Page
           </h1>
           <p className="text-base text-text-muted leading-relaxed">
-            An unexpected error occurred while rendering this sequence. Our engineering pipeline has been notified.
+            An unexpected error occurred while loading this page. Please try again or return to the homepage.
           </p>
           <div className="pt-4 flex flex-wrap gap-4 justify-center">
             <Button onClick={() => reset()} variant="primary" size="md" className="gap-2">
               <RotateCcw size={16} />
-              <span>Retry Scene</span>
+              <span>Try Again</span>
             </Button>
             <Button as="a" href="/" variant="secondary" size="md">
               Return to Homepage

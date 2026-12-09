@@ -24,20 +24,20 @@ export function OurStudioSection() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-14 items-center max-w-[1300px] ml-auto">
             {/* Left Column: Text & CTA (5 cols) */}
             <div className="lg:col-span-5 flex flex-col items-start relative z-10">
-              {/* Eyebrow: dark dash + THE PHILOSOPHY */}
+              {/* Eyebrow: dark dash + THE STUDIO */}
               <div className="flex items-center gap-2 font-display text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#111111]/80 mb-3">
                 <span className="w-4 h-[2px] bg-[#111111]" />
                 <span>THE STUDIO</span>
               </div>
 
               {/* Headline */}
-              <h2 className="font-display text-2xl sm:text-3xl lg:text-[2.35rem] font-extrabold text-[#111111] leading-[1.08] tracking-tight mb-4">
+              <h2 className="font-display text-2xl sm:text-3xl lg:text-[2.35rem] font-bold text-[#111111] leading-[1.08] tracking-tight mb-4">
                 We Make Ideas Visible.
               </h2>
 
               {/* Body paragraph */}
               <p className="text-[#111111]/85 text-xs sm:text-sm md:text-[14px] leading-relaxed mb-6 font-normal max-w-md">
-                As the creative media division of G8G Agency, G8G Media pairs cinematic production with digital brand growth—helping companies across hospitality, real estate, food and beverage, travel, retail, and technology communicate clearly.
+                G8G Media is a creative media and digital brand growth company—part of G8G Agency—helping brands across hospitality, real estate, food and beverage, travel, retail, and technology grow online.
               </p>
 
               {/* Pill Button */}

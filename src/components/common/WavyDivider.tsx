@@ -1,6 +1,6 @@
 'use client'
 
-import React from 'react'
+import React, { useId } from 'react'
 import { PageContainer } from '../layout/PageContainer'
 
 interface WavyDividerProps {
@@ -22,7 +22,8 @@ export function WavyDivider({
   color = '#EE82FB',
   contained = true,
 }: WavyDividerProps) {
-  const patternId = `wavy-divider-pat-${index}`
+  const uid = useId().replace(/:/g, '')
+  const patternId = `wavy-divider-pat-${index}-${uid}`
 
   // 3 hand-drawn, slightly uneven wave variations
   const wavePaths = [

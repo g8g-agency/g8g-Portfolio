@@ -42,8 +42,8 @@ export function OurServicesStrip() {
   return (
     <section
       id="services"
-      className="py-12 sm:py-16 md:py-[72px] bg-white border-y border-[#E9E6EB]/60"
-      aria-label="Our Production Capabilities"
+      className="py-12 sm:py-16 md:py-[72px] bg-white border-y border-border-subtle/70"
+      aria-label="Our Creative and Growth Capabilities"
     >
       <PageContainer>
         {/* Eyebrow & Header */}
@@ -55,8 +55,8 @@ export function OurServicesStrip() {
                 CAPABILITIES
               </p>
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-[#111111] tracking-tight leading-[1.1]">
-              Three Connected Capabilities.
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-bold text-text-primary tracking-tight leading-[1.1]">
+              Connected Creative &amp; Growth Capabilities.
             </h2>
           </div>
 
@@ -77,21 +77,21 @@ export function OurServicesStrip() {
               <Link
                 key={service.title}
                 href={service.href}
-                className="flex flex-col items-start p-5 sm:p-6 rounded-2xl bg-[#FAFAF8] hover:bg-white border border-neutral-200/70 hover:border-[#FF5CE1]/40 shadow-2xs hover:shadow-md transition-all duration-300 hover:-translate-y-1 group"
+                className="flex flex-col items-start p-5 sm:p-6 rounded-2xl bg-bg-subtle hover:bg-white border border-border-subtle hover:border-accent/40 shadow-sm hover:shadow-card transition-all duration-300 hover:-translate-y-1 group"
               >
-                <div className="w-10 h-10 rounded-xl bg-white group-hover:bg-[#FF2E79] text-[#111111] group-hover:text-white flex items-center justify-center mb-4 transition-colors shadow-2xs">
+                <div className="w-10 h-10 rounded-xl bg-white group-hover:bg-accent text-text-primary group-hover:text-white flex items-center justify-center mb-4 transition-colors shadow-sm">
                   <Icon size={20} strokeWidth={1.8} />
                 </div>
 
-                <span className="font-mono text-[10px] text-[#FF2E79] font-bold mb-1">
+                <span className="font-body text-[11px] text-accent font-semibold mb-1">
                   0{idx + 1}
                 </span>
 
-                <h3 className="font-display text-base font-extrabold text-[#111111] group-hover:text-[#FF2E79] transition-colors mb-2 leading-snug">
+                <h3 className="font-display text-base font-bold text-text-primary group-hover:text-accent transition-colors mb-2 leading-snug">
                   {service.title}
                 </h3>
 
-                <p className="text-[14px] leading-relaxed text-[#52525B] font-normal">
+                <p className="font-body text-[14px] leading-relaxed text-text-muted font-normal">
                   {service.description}
                 </p>
               </Link>

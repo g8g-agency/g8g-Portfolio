@@ -40,8 +40,8 @@ export function ShowcaseHero() {
               className="flex items-center gap-2 mb-3 sm:mb-3.5"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-[#FF2E79] animate-pulse" />
-              <p className="font-display text-[11px] font-bold uppercase tracking-[0.18em] text-[#FF2E79]">
-                VIDEO PRODUCTION · CGI &amp; AI VISUALS · BRAND GROWTH
+              <p className="font-display text-[11px] font-bold uppercase tracking-[0.18em] text-accent">
+                SOCIAL MEDIA · CREATIVE CONTENT · BRAND GROWTH
               </p>
             </motion.div>
 
@@ -50,7 +50,7 @@ export function ShowcaseHero() {
               initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.2, ease: [0.21, 0.47, 0.32, 0.98] }}
-              className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-[62px] xl:text-[72px] font-extrabold text-[#111111] leading-[1.05] tracking-tight mb-5"
+              className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-[62px] xl:text-[72px] font-bold text-text-primary leading-[1.05] tracking-tight mb-5"
             >
               We Make Brands<br className="hidden sm:inline" /> Impossible to Ignore.
             </motion.h1>
@@ -60,9 +60,9 @@ export function ShowcaseHero() {
               initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.32 }}
-              className="text-[15px] sm:text-[16px] md:text-[17px] leading-[1.58] text-[#52525B] max-w-lg mb-7 font-normal"
+              className="text-[15px] sm:text-[16px] md:text-[17px] leading-[1.58] text-text-muted max-w-lg mb-7 font-normal"
             >
-              G8G Media combines creative video production, CGI and AI-assisted visual creation, and digital content strategy—including Instagram and LinkedIn management—to help modern brands stand out and grow.
+              G8G Media is a creative media and digital brand growth company uniting social media management (Instagram &amp; LinkedIn), creative content, video production, 3D CGI, AI-assisted visuals, and brand strategy.
             </motion.p>
 
             {/* Interactive Actions: Primary Black Pill + Watch Showreel */}
