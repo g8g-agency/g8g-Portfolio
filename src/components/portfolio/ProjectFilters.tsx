@@ -1,18 +1,20 @@
 'use client'
 
 import React from 'react'
-import { filterCategories, ProjectCategory, projects } from '../../data/projects'
+import { filterCategories, Project, ProjectCategory, projects as defaultProjects } from '../../data/projects'
 import clsx from 'clsx'
 
 interface ProjectFiltersProps {
   activeCategory: 'all' | ProjectCategory
   onSelectCategory: (category: 'all' | ProjectCategory) => void
+  projects?: Project[]
   className?: string
 }
 
 export function ProjectFilters({
   activeCategory,
   onSelectCategory,
+  projects = defaultProjects,
   className,
 }: ProjectFiltersProps) {
   return (

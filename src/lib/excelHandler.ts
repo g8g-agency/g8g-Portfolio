@@ -1,58 +1,25 @@
 import * as XLSX from 'xlsx'
 import fs from 'fs'
 import path from 'path'
-import type { ContactFormInputs } from '@/schemas/contact'
+import {
+  BUDGET_LABEL_MAP,
+  SERVICE_LABEL_MAP,
+  type ContactFormData,
+} from '@/schemas/contact'
 
 export interface RecordedInquiryRow {
   'Reference ID': string
   'Submission Date (UTC)': string
   'Submission Date (Local)': string
   'Client Name': string
-  'Work Email': string
-  'Company': string
-  'Website': string
-  'Service Requested': string
+  'Email': string
+  'Phone / WhatsApp': string
+  'Services Requested': string
+  'Currency': string
   'Budget Tier': string
-  'Timeline': string
-  'Preferred Contact Method': string
-  'Region': string
   'Project Context': string
-  'Project Overview': string
+  'Project Notes': string
   'Status': string
-}
-
-const SERVICE_LABELS: Record<string, string> = {
-  'product-demo-video': '3D Product Animation',
-  'promotional-advertising': 'Commercial Film',
-  'brand-film': 'Brand Anthem',
-  'explainer-video': 'Explainer / Demo',
-  'marketing-campaign-creative': 'Full Suite',
-  'product-launch-video': 'Product Launch Film',
-  'other-services': 'Custom Scope',
-}
-
-const BUDGET_LABELS: Record<string, string> = {
-  '10k-25k': '$10k – $25k',
-  '25k-50k': '$25k – $50k',
-  '50k-100k-plus': '$50k – $100k+',
-  '10000-plus': '$10,000+',
-  '5000-10000': '$5,000 – $10,000',
-  '1000-5000': '$1,000 – $5,000',
-  'under-1000': 'Under $1,000',
-  'not-decided': 'Not decided yet',
-}
-
-const TIMELINE_LABELS: Record<string, string> = {
-  'asap': 'As soon as possible',
-  '2-4-weeks': 'Within 2-4 weeks',
-  '1-3-months': 'Within 1-3 months',
-  'flexible': 'Flexible / exploring options',
-}
-
-const CONTACT_METHOD_LABELS: Record<string, string> = {
-  'email': 'Email',
-  'phone': 'Phone call',
-  'video-call': 'Video consultation',
 }
 
 const COLUMN_WIDTHS = [
@@ -60,16 +27,13 @@ const COLUMN_WIDTHS = [
   { wch: 22 }, // Submission Date (UTC)
   { wch: 24 }, // Submission Date (Local)
   { wch: 24 }, // Client Name
-  { wch: 28 }, // Work Email
-  { wch: 24 }, // Company
-  { wch: 28 }, // Website
-  { wch: 26 }, // Service Requested
-  { wch: 18 }, // Budget Tier
-  { wch: 22 }, // Timeline
-  { wch: 22 }, // Preferred Contact Method
-  { wch: 18 }, // Region
+  { wch: 28 }, // Email
+  { wch: 22 }, // Phone / WhatsApp
+  { wch: 42 }, // Services Requested
+  { wch: 10 }, // Currency
+  { wch: 24 }, // Budget Tier
   { wch: 20 }, // Project Context
-  { wch: 50 }, // Project Overview
+  { wch: 50 }, // Project Notes
   { wch: 16 }, // Status
 ]
 
@@ -100,11 +64,14 @@ export function getCsvFilePath(): string {
  * Converts form data and metadata into a clean, formatted Excel row
  */
 export function formatInquiryRow(
-  data: ContactFormInputs,
+  data: ContactFormData,
   referenceId: string,
   timestamp?: string,
 ): RecordedInquiryRow {
   const dateObj = timestamp ? new Date(timestamp) : new Date()
+  const servicesFormatted = data.services
+    .map((s) => SERVICE_LABEL_MAP[s] || s)
+    .join(', ')
 
   return {
     'Reference ID': referenceId,
@@ -114,17 +81,13 @@ export function formatInquiryRow(
       timeStyle: 'medium',
     }),
     'Client Name': data.fullName || '',
-    'Work Email': data.email || '',
-    'Company': data.companyName || '',
-    'Website': data.websiteUrl || '',
-    'Service Requested': SERVICE_LABELS[data.service] || data.service,
-    'Budget Tier': BUDGET_LABELS[data.budget || 'not-decided'] || data.budget || 'Not decided yet',
-    'Timeline': TIMELINE_LABELS[data.timeline || 'flexible'] || data.timeline || 'Flexible',
-    'Preferred Contact Method':
-      CONTACT_METHOD_LABELS[data.contactMethod || 'email'] || data.contactMethod || 'Email',
-    'Region': data.region || '',
+    'Email': data.email || '',
+    'Phone / WhatsApp': data.phone || '',
+    'Services Requested': servicesFormatted,
+    'Currency': data.currency || 'INR',
+    'Budget Tier': BUDGET_LABEL_MAP[data.budget || 'not-decided'] || data.budget || 'Not decided yet',
     'Project Context': data.projectContext || 'Direct Inquiry',
-    'Project Overview': data.projectOverview || '',
+    'Project Notes': data.projectOverview || '',
     'Status': 'NEW / UNREAD',
   }
 }
@@ -134,7 +97,7 @@ export function formatInquiryRow(
  */
 export async function dispatchWebhookSync(
   row: RecordedInquiryRow,
-  rawPayload: ContactFormInputs,
+  rawPayload: ContactFormData,
 ): Promise<{ dispatched: boolean; note?: string }> {
   const webhookUrl =
     process.env.GOOGLE_SHEETS_WEBHOOK_URL ||
@@ -185,7 +148,7 @@ export async function dispatchWebhookSync(
  * Automates recording inquiry into the Excel spreadsheet (and CSV backup) on disk
  */
 export async function recordInquiryToExcel(
-  data: ContactFormInputs,
+  data: ContactFormData,
   referenceId: string,
   timestamp?: string,
 ): Promise<{ success: boolean; filePath: string; totalRecords: number; error?: string }> {

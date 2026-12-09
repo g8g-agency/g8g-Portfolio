@@ -5,8 +5,8 @@
 ## Organization Overview
 - **Parent Enterprise**: G8G Agency
 - **Specialized Division**: G8G Media (Creative Video & 3D Motion Production)
-- **Official Website**: https://g8g.media
-- **Inquiry Email**: hello@g8g.media
+- **Official Website**: https://www.g8g.agency
+- **Inquiry Email**: harsh.raj@g8g.agency
 - **Turnaround Speed**: 3 to 5 weeks standard; 14-day expedited sprint pipeline available.
 - **Track Record**: 120M+ cumulative video views, 80+ commercial productions delivered, 100% on-time milestone delivery.
 - **Geographic Coverage**: Worldwide digital production pipeline with clientele across North America, United Kingdom, United Arab Emirates (Dubai), European Union, and India.
@@ -28,19 +28,19 @@ Every standard production includes:
 - Frame-accurate collaborative review via Frame.io with 24–48hr revision turnaround
 
 ## Verified Case Studies
-- [Real Estate Commercial - Billionaire Rubaab](https://g8g.media/work/nexa-audio-commercial): Luxury real estate architectural cinema and photorealistic 3D CGI for Emirates Billionaire Rubaab. Result: 100% pre-launch inventory commitment within 72 hours.
-- [Terra Motors Brand Film](https://g8g.media/work/terra-motors-brand-film): Cinematic brand film with telemetry VFX and live-action cinematography for next-generation electric mobility.
-- [GEICO Animated Partnership](https://g8g.media/work/geico-animated-partnership): National animated commercial campaign featuring 3D character animation and cross-network broadcast cutdowns.
-- [Crohn's & Colitis Foundation Awareness Film](https://g8g.media/work/crohns-colitis-foundation): Emotionally compelling medical advocacy explainer translating cellular pathophysiology into empathetic visual storytelling.
-- [Cisco Meraki Go Product Explainer](https://g8g.media/work/meraki-go-explainer): Enterprise hardware setup and mesh networking made intuitive through slick 3D isometric animation.
-- [Nexenta Animated Campaigns](https://g8g.media/work/nexenta-animated-campaigns): Multi-part motion graphics campaign clarifying petabyte-scale software-defined storage architectures.
+- [Real Estate Commercial - Billionaire Rubaab](https://www.g8g.agency/work/nexa-audio-commercial): Luxury real estate architectural cinema and photorealistic 3D CGI for Emirates Billionaire Rubaab. Result: 100% pre-launch inventory commitment within 72 hours.
+- [Terra Motors Brand Film](https://www.g8g.agency/work/terra-motors-brand-film): Cinematic brand film with telemetry VFX and live-action cinematography for next-generation electric mobility.
+- [GEICO Animated Partnership](https://www.g8g.agency/work/geico-animated-partnership): National animated commercial campaign featuring 3D character animation and cross-network broadcast cutdowns.
+- [Crohn's & Colitis Foundation Awareness Film](https://www.g8g.agency/work/crohns-colitis-foundation): Emotionally compelling medical advocacy explainer translating cellular pathophysiology into empathetic visual storytelling.
+- [Cisco Meraki Go Product Explainer](https://www.g8g.agency/work/meraki-go-explainer): Enterprise hardware setup and mesh networking made intuitive through slick 3D isometric animation.
+- [Nexenta Animated Campaigns](https://www.g8g.agency/work/nexenta-animated-campaigns): Multi-part motion graphics campaign clarifying petabyte-scale software-defined storage architectures.
 
 ## Canonical Sitelinks
-- [Home](https://g8g.media/)
-- [Video Production Services](https://g8g.media/services/video-production)
-- [Portfolio & Case Studies](https://g8g.media/work)
-- [About G8G Agency & Media Architecture](https://g8g.media/about)
-- [Start a Project Inquiry](https://g8g.media/contact)
+- [Home](https://www.g8g.agency/)
+- [Video Production Services](https://www.g8g.agency/services/video-production)
+- [Portfolio & Case Studies](https://www.g8g.agency/work)
+- [About G8G Agency & Media Architecture](https://www.g8g.agency/about)
+- [Start a Project Inquiry](https://www.g8g.agency/contact)
 
 ## Extended Knowledge Base
-For comprehensive technical documentation, detailed FAQ answers, and production specifications, see [llms-full.txt](https://g8g.media/llms-full.txt).
+For comprehensive technical documentation, detailed FAQ answers, and production specifications, see [llms-full.txt](https://www.g8g.agency/llms-full.txt).

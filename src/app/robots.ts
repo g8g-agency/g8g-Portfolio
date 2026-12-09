@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next'
+import { SITE_URL } from '@/lib/siteConfig'
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -6,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/tests/'],
+        disallow: ['/admin', '/admin/', '/api/', '/tests/'],
       },
       {
         userAgent: [
@@ -20,10 +21,10 @@ export default function robots(): MetadataRoute.Robots {
           'cohere-ai',
         ],
         allow: '/',
-        disallow: ['/api/', '/tests/'],
+        disallow: ['/admin', '/admin/', '/api/', '/tests/'],
       },
     ],
-    sitemap: 'https://g8g.media/sitemap.xml',
-    host: 'https://g8g.media',
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   }
 }

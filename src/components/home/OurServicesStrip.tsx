@@ -7,34 +7,34 @@ import { PageContainer } from '../layout/PageContainer'
 
 const services = [
   {
-    title: 'Product Films',
-    description: 'Cinematic hardware & software launches that drive conversions.',
+    title: 'Video Production & Filmmaking',
+    description: 'Brand films, commercials, product videos, explainers, and short-form reels directed from concept to master.',
     icon: Camera,
-    href: '/services/video-production#product-demos',
+    href: '/services/video-production#production',
   },
   {
-    title: 'CGI & 3D Animation',
-    description: 'Exploded CAD views and photoreal simulations made to stop the scroll.',
+    title: 'CGI, Animation & AI Visuals',
+    description: '3D CGI visualization, motion graphics, hybrid VFX, and client-facing AI video creation.',
     icon: Box,
-    href: '/services/video-production#motion-graphics',
+    href: '/services/video-production#cgi-ai',
   },
   {
-    title: 'Commercials & Ads',
-    description: 'High-impact broadcast and digital campaign spots built for recall.',
+    title: 'Creative Direction & Scripting',
+    description: 'Concepts, treatments, scripts, and storyboards that align every visual frame with your message.',
     icon: Clapperboard,
-    href: '/services/video-production#commercials',
+    href: '/services/video-production#creative-direction',
   },
   {
-    title: 'Explainer Videos',
-    description: 'Translating complex platforms into clear, engaging visual guides.',
+    title: 'Content Strategy',
+    description: 'Campaign architecture and multi-format content planning built for digital brand growth.',
     icon: Layers,
-    href: '/services/video-production#explainers',
+    href: '/services/video-production#strategy-social',
   },
   {
-    title: 'Brand Content',
-    description: 'Authentic founder narratives and anthem films that build lasting trust.',
+    title: 'Instagram & LinkedIn Management',
+    description: 'Ongoing content calendars, publishing, and visual channel growth tailored for Instagram and LinkedIn.',
     icon: Diamond,
-    href: '/services/video-production#brand-films',
+    href: '/services/video-production#social-management',
   },
 ]
 
@@ -42,8 +42,8 @@ export function OurServicesStrip() {
   return (
     <section
       id="services"
-      className="py-12 sm:py-16 md:py-[72px] bg-white border-y border-[#E9E6EB]/60"
-      aria-label="Our Production Capabilities"
+      className="py-12 sm:py-16 md:py-[72px] bg-white border-y border-border-subtle/70"
+      aria-label="Our Creative and Growth Capabilities"
     >
       <PageContainer>
         {/* Eyebrow & Header */}
@@ -52,11 +52,11 @@ export function OurServicesStrip() {
             <div className="flex items-center gap-2 mb-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#FF2E79]" />
               <p className="font-display text-[11px] font-bold uppercase tracking-[0.18em] text-[#FF2E79]">
-                CAPABILITIES & FORMATS
+                CAPABILITIES
               </p>
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-[#111111] tracking-tight leading-[1.1]">
-              Our services
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-[44px] font-bold text-text-primary tracking-tight leading-[1.1]">
+              Connected Creative &amp; Growth Capabilities.
             </h2>
           </div>
 
@@ -64,7 +64,7 @@ export function OurServicesStrip() {
             href="/services/video-production"
             className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-display font-semibold text-[#111111] hover:text-[#FF2E79] transition-colors group self-start sm:self-auto cursor-pointer"
           >
-            <span>Explore All Capabilities</span>
+            <span>Explore All Services</span>
             <ArrowRight size={14} className="transition-transform duration-200 group-hover:translate-x-1" />
           </Link>
         </div>
@@ -77,21 +77,21 @@ export function OurServicesStrip() {
               <Link
                 key={service.title}
                 href={service.href}
-                className="flex flex-col items-start p-5 sm:p-6 rounded-2xl bg-[#FAFAF8] hover:bg-white border border-neutral-200/70 hover:border-[#FF5CE1]/40 shadow-2xs hover:shadow-md transition-all duration-300 hover:-translate-y-1 group"
+                className="flex flex-col items-start p-5 sm:p-6 rounded-2xl bg-bg-subtle hover:bg-white border border-border-subtle hover:border-accent/40 shadow-sm hover:shadow-card transition-all duration-300 hover:-translate-y-1 group"
               >
-                <div className="w-10 h-10 rounded-xl bg-white group-hover:bg-[#FF2E79] text-[#111111] group-hover:text-white flex items-center justify-center mb-4 transition-colors shadow-2xs">
+                <div className="w-10 h-10 rounded-xl bg-white group-hover:bg-accent text-text-primary group-hover:text-white flex items-center justify-center mb-4 transition-colors shadow-sm">
                   <Icon size={20} strokeWidth={1.8} />
                 </div>
 
-                <span className="font-mono text-[10px] text-[#FF2E79] font-bold mb-1">
+                <span className="font-body text-[11px] text-accent font-semibold mb-1">
                   0{idx + 1}
                 </span>
 
-                <h3 className="font-display text-base font-extrabold text-[#111111] group-hover:text-[#FF2E79] transition-colors mb-2 leading-snug">
+                <h3 className="font-display text-base font-bold text-text-primary group-hover:text-accent transition-colors mb-2 leading-snug">
                   {service.title}
                 </h3>
 
-                <p className="text-[14px] leading-relaxed text-[#52525B] font-normal">
+                <p className="font-body text-[14px] leading-relaxed text-text-muted font-normal">
                   {service.description}
                 </p>
               </Link>

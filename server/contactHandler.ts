@@ -1,5 +1,11 @@
 import type { IncomingMessage, ServerResponse } from 'http'
-import { contactFormSchema, type ContactFormInputs } from '../src/schemas/contact'
+import {
+  BUDGET_LABEL_MAP,
+  contactFormSchema,
+  normalizeContactPayload,
+  SERVICE_LABEL_MAP,
+  type ContactFormData,
+} from '../src/schemas/contact'
 import { recordInquiryToExcel } from '../src/lib/excelHandler'
 
 /** In-memory rate limiting store (IP -> array of timestamps) */
@@ -56,14 +62,16 @@ export function getClientIp(req: IncomingMessage): string {
 }
 
 /** Server-side Email Dispatcher */
-export async function dispatchInquiryEmail(data: ContactFormInputs, referenceId: string): Promise<{
+export async function dispatchInquiryEmail(data: ContactFormData, referenceId: string): Promise<{
   delivered: boolean
   provider: string
   note: string
 }> {
   const apiKey = process.env.EMAIL_PROVIDER_API_KEY || process.env.RESEND_API_KEY
-  const toEmail = process.env.CONTACT_EMAIL_TO || 'hello@g8g.media'
-  const fromEmail = process.env.CONTACT_EMAIL_FROM || 'inquiries@g8g.media'
+  const toEmail = process.env.CONTACT_EMAIL_TO || 'harsh.raj@g8g.agency'
+  const fromEmail = process.env.CONTACT_EMAIL_FROM || 'harsh.raj@g8g.agency'
+  const servicesText = data.services.map((s) => SERVICE_LABEL_MAP[s] || s).join(', ')
+  const budgetLabel = BUDGET_LABEL_MAP[data.budget] || data.budget
 
   if (!apiKey) {
     // Documented unconfigured state: Validated and logged, but no live credentials
@@ -76,7 +84,7 @@ export async function dispatchInquiryEmail(data: ContactFormInputs, referenceId:
   }
 
   try {
-    // Example: Dispatch using Resend REST API
+    // Dispatch using Resend REST API
     const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
@@ -86,32 +94,32 @@ export async function dispatchInquiryEmail(data: ContactFormInputs, referenceId:
       body: JSON.stringify({
         from: fromEmail,
         to: [toEmail],
-        reply_to: data.email,
-        subject: `[New Inquiry ${referenceId}] ${data.fullName} - ${data.service}`,
+        ...(data.email ? { reply_to: data.email } : {}),
+        subject: `[New Enquiry ${referenceId}] ${data.fullName} — ${servicesText}`,
         html: `
-          <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #101116; color: #F1F0E9; padding: 24px; border-radius: 8px;">
-            <div style="border-bottom: 2px solid #C5FF62; padding-bottom: 12px; margin-bottom: 20px;">
-              <h2 style="color: #C5FF62; margin: 0;">G8G Media · New Project Inquiry</h2>
-              <p style="color: #8A8A8E; font-size: 13px; margin: 4px 0 0 0;">Reference ID: <strong>${referenceId}</strong></p>
+          <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #FFFFFF; color: #111111; padding: 24px; border-radius: 12px; border: 1px solid #E9E6EB;">
+            <div style="border-bottom: 2px solid #FF2E79; padding-bottom: 12px; margin-bottom: 20px;">
+              <h2 style="color: #111111; margin: 0;">G8G Media · New Project Enquiry</h2>
+              <p style="color: #62616A; font-size: 13px; margin: 4px 0 0 0;">Reference ID: <strong>${referenceId}</strong></p>
             </div>
             <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
-              <tr><td style="padding: 6px 0; color: #8A8A8E;">Client Name:</td><td style="color: #FFF; font-weight: bold;">${escapeHtml(data.fullName)}</td></tr>
-              <tr><td style="padding: 6px 0; color: #8A8A8E;">Work Email:</td><td style="color: #FFF;"><a href="mailto:${escapeHtml(data.email)}" style="color: #C5FF62;">${escapeHtml(data.email)}</a></td></tr>
-              ${data.companyName ? `<tr><td style="padding: 6px 0; color: #8A8A8E;">Company:</td><td style="color: #FFF;">${escapeHtml(data.companyName)}</td></tr>` : ''}
-              ${data.websiteUrl ? `<tr><td style="padding: 6px 0; color: #8A8A8E;">Website:</td><td style="color: #FFF;"><a href="${escapeHtml(data.websiteUrl)}" style="color: #C5FF62;">${escapeHtml(data.websiteUrl)}</a></td></tr>` : ''}
-              ${data.region ? `<tr><td style="padding: 6px 0; color: #8A8A8E;">Region:</td><td style="color: #FFF;">${escapeHtml(data.region)}</td></tr>` : ''}
-              <tr><td style="padding: 6px 0; color: #8A8A8E;">Service:</td><td style="color: #C5FF62; font-weight: bold;">${escapeHtml(data.service)}</td></tr>
-              <tr><td style="padding: 6px 0; color: #8A8A8E;">Budget Tier:</td><td style="color: #FFF;">${escapeHtml(data.budget || 'not-decided')}</td></tr>
-              <tr><td style="padding: 6px 0; color: #8A8A8E;">Timeline:</td><td style="color: #FFF;">${escapeHtml(data.timeline || 'flexible')}</td></tr>
-              <tr><td style="padding: 6px 0; color: #8A8A8E;">Preferred Contact:</td><td style="color: #FFF;">${escapeHtml(data.contactMethod || 'email')}</td></tr>
-              ${data.projectContext ? `<tr><td style="padding: 6px 0; color: #8A8A8E;">Project Context:</td><td style="color: #FFF;">${escapeHtml(data.projectContext)}</td></tr>` : ''}
+              <tr><td style="padding: 6px 0; color: #62616A;">Name:</td><td style="color: #111111; font-weight: bold;">${escapeHtml(data.fullName)}</td></tr>
+              ${data.email ? `<tr><td style="padding: 6px 0; color: #62616A;">Email:</td><td style="color: #111111;"><a href="mailto:${escapeHtml(data.email)}" style="color: #FF2E79;">${escapeHtml(data.email)}</a></td></tr>` : ''}
+              ${data.phone ? `<tr><td style="padding: 6px 0; color: #62616A;">Phone / WhatsApp:</td><td style="color: #111111;">${escapeHtml(data.phone)}</td></tr>` : ''}
+              <tr><td style="padding: 6px 0; color: #62616A;">Selected Services:</td><td style="color: #FF2E79; font-weight: bold;">${escapeHtml(servicesText)}</td></tr>
+              <tr><td style="padding: 6px 0; color: #62616A;">Budget (${escapeHtml(data.currency)}):</td><td style="color: #111111;">${escapeHtml(budgetLabel)}</td></tr>
+              ${data.projectContext ? `<tr><td style="padding: 6px 0; color: #62616A;">Project Context:</td><td style="color: #111111;">${escapeHtml(data.projectContext)}</td></tr>` : ''}
             </table>
-            <div style="margin-top: 20px; padding: 16px; background: #191A20; border-radius: 4px; border-left: 3px solid #C5FF62;">
-              <h4 style="margin: 0 0 8px 0; color: #C5FF62; font-size: 13px; text-transform: uppercase;">Project Overview:</h4>
-              <p style="margin: 0; line-height: 1.6; color: #F1F0E9; white-space: pre-wrap;">${escapeHtml(data.projectOverview)}</p>
-            </div>
-            <p style="font-size: 11px; color: #8A8A8E; margin-top: 24px; text-align: center;">
-              This transmission was securely handled by G8G Agency Server Endpoint · Reference ${referenceId}
+            ${
+              data.projectOverview
+                ? `<div style="margin-top: 20px; padding: 16px; background: #FDF2FA; border-radius: 8px; border-left: 3px solid #FF2E79;">
+                    <h4 style="margin: 0 0 8px 0; color: #FF2E79; font-size: 12px; text-transform: uppercase;">Project Notes:</h4>
+                    <p style="margin: 0; line-height: 1.6; color: #111111; white-space: pre-wrap;">${escapeHtml(data.projectOverview)}</p>
+                  </div>`
+                : ''
+            }
+            <p style="font-size: 11px; color: #62616A; margin-top: 24px; text-align: center;">
+              Handled by G8G Media Enquiry Endpoint · Reference ${referenceId}
             </p>
           </div>
         `,
@@ -239,12 +247,7 @@ export async function handleContactRequest(
 
   // 5. Schema Validation with Zod
   const rawPayload = typeof parsedJson === 'object' && parsedJson !== null ? (parsedJson as Record<string, unknown>) : {}
-  const payloadToValidate = {
-    budget: 'not-decided',
-    timeline: 'flexible',
-    contactMethod: 'email',
-    ...rawPayload,
-  }
+  const payloadToValidate = normalizeContactPayload(rawPayload)
 
   const validationResult = contactFormSchema.safeParse(payloadToValidate)
   if (!validationResult.success) {

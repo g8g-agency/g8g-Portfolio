@@ -5,13 +5,11 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react'
 import { Menu, X, ArrowRight } from 'lucide-react'
-import { PageContainer } from './PageContainer'
 
 const navLinks = [
   { label: 'Work', to: '/work' },
-  { label: 'Capabilities', to: '/services' },
-  { label: 'Pipeline', to: '/#pipeline' },
-  { label: 'Studio', to: '/#studio' },
+  { label: 'Services', to: '/services/video-production' },
+  { label: 'Blog', to: '/blog' },
   { label: 'About', to: '/about' },
 ]
 
@@ -20,7 +18,7 @@ const navLinks = [
  * - Floats centered with curved pill shape (rounded-full)
  * - Transparent sheer glass: bg-[#EE82FB]/20 backdrop-blur-md, crisp glass border & subtle tinted shadow
  * - Left: g8gMEDIA logo
- * - Center: Work | Services | Studio | About links
+ * - Center: Work | Services | Blog | About links
  * - Right: Black pill "Start a Project →" button
  */
 export function Navbar() {
@@ -118,8 +116,8 @@ export function Navbar() {
                       href={link.to}
                       className={`font-display text-[13.5px] sm:text-[14px] tracking-wide transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] rounded-sm px-1.5 py-0.5 ${
                         isActive
-                          ? 'text-[#18181B] font-bold'
-                          : 'text-[#52525B] hover:text-[#18181B] font-bold'
+                          ? 'text-text-primary font-bold'
+                          : 'text-text-muted hover:text-text-primary font-semibold'
                       }`}
                     >
                       {link.label}
@@ -133,7 +131,7 @@ export function Navbar() {
             <div className="hidden md:flex items-center">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-1.5 bg-[#111111] text-white font-body text-xs font-semibold px-4 py-2 rounded-full hover:bg-neutral-800 active:scale-95 transition-all duration-200 shadow-sm group"
+                className="inline-flex items-center gap-1.5 bg-dark-pill text-white font-display text-xs font-semibold px-4 py-2 rounded-full hover:bg-[#242429] active:scale-95 transition-all duration-200 shadow-sm group"
               >
                 <span>Start a Project</span>
                 <ArrowRight
@@ -168,7 +166,7 @@ export function Navbar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setMenuOpen(false)}
-              className="absolute inset-0 bg-black/25 backdrop-blur-xs"
+              className="absolute inset-0 bg-black/25 backdrop-blur-sm"
             />
 
             {/* Floating Mobile Card without harsh outlines */}
@@ -192,8 +190,8 @@ export function Navbar() {
                       key={link.label}
                       href={link.to}
                       onClick={() => setMenuOpen(false)}
-                      className={`font-display text-lg tracking-wide py-2.5 border-b border-[#EE82FB]/20 font-bold ${
-                        isActive ? 'text-[#18181B] font-extrabold' : 'text-[#52525B] hover:text-[#18181B]'
+                      className={`font-display text-lg tracking-wide py-2.5 border-b border-[#EE82FB]/20 ${
+                        isActive ? 'text-text-primary font-bold' : 'text-text-muted hover:text-text-primary font-semibold'
                       }`}
                     >
                       {link.label}
@@ -211,8 +209,8 @@ export function Navbar() {
                   <span>Start a Project</span>
                   <ArrowRight size={14} />
                 </Link>
-                <p className="text-[11px] text-[#111111]/70 text-center font-mono">
-                  G8G Media · Creative Production Division
+                <p className="text-[11px] text-[#111111]/70 text-center font-body">
+                  G8G Media · Creative Media &amp; Digital Brand Growth
                 </p>
               </div>
             </motion.div>

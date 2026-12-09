@@ -46,6 +46,8 @@ export interface Project {
   previewStartTimes?: [number, number]
   clientName?: string
   year?: number
+  createdAt?: string
+  updatedAt?: string
   challenge: string
   solution: string
   deliverables: string[]
@@ -110,7 +112,7 @@ export const projects: Project[] = [
     solution:
       'We combined hyper-detailed architectural CAD asset building, volumetric golden-hour lighting, cinematic drone-style simulations, and a bespoke Dolby Atmos spatial score.',
     deliverables: [
-      'Global Launch Anthem Film (45s)',
+      'Global Launch Anthem Film (38s)',
       '3D Architectural Flythroughs',
       'VIP Investor Showcase Reel',
       'Multi-Channel 9:16 & 16:9 Cutdowns',

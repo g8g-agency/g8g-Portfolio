@@ -1,22 +1,14 @@
 export interface ServiceItem {
   id: string
   slug: string
+  anchorId: string
+  track: 'production' | 'strategy'
   number: string
   title: string
   headline: string
   shortDesc: string
-  fullDesc: string
   deliverables: string[]
-  idealFor: string
   iconName: 'Film' | 'Lightbulb' | 'Megaphone' | 'Rocket' | 'Video' | 'Clapperboard'
-}
-
-export interface ProductionFormat {
-  id: string
-  name: string
-  summary: string
-  strengths: string[]
-  statusBadge: string
 }
 
 export interface ProcessStep {
@@ -24,7 +16,6 @@ export interface ProcessStep {
   title: string
   subtitle: string
   description: string
-  milestone: string
 }
 
 export interface FAQItem {
@@ -33,171 +24,142 @@ export interface FAQItem {
   answer: string
 }
 
-export interface PositioningPillar {
-  number: string
-  title: string
-  description: string
-}
-
 export const mediaServices: ServiceItem[] = [
   {
-    id: 'product-demos',
-    slug: 'product-demos',
-    number: '01',
-    title: 'Product Demo Videos',
-    headline: 'Showcase physical and digital products in their clearest light.',
-    shortDesc:
-      'Cinematic walkthroughs and feature spotlights that make user experiences and hardware craft tangible.',
-    fullDesc:
-      'We translate hardware engineering or digital software workflows into captivating, crystal-clear demonstrations. Rather than dry screencasts, we construct dynamic visual sequences that emphasize ergonomics, utility, and user delight.',
-    deliverables: [
-      'Comprehensive product walkthrough (60–90s)',
-      'Individual feature spotlight vignettes (15s)',
-      'High-resolution interface looping animations',
-    ],
-    idealFor: 'SaaS platforms, consumer electronics, hardware startups, and physical tools.',
-    iconName: 'Film',
-  },
-  {
-    id: 'explainers',
-    slug: 'explainers',
-    number: '02',
-    title: 'Explainer Videos',
-    headline: 'Turn complex architectures and ideas into digestible stories.',
-    shortDesc:
-      'Clear, narrative-driven storytelling that breaks down intricate concepts without losing technical fidelity.',
-    fullDesc:
-      'When your product solves a deep, multi-layered problem, standard copy falls short. We distill technical workflows, cryptographic systems, or enterprise workflows into structured visual stories that convert prospects within seconds.',
-    deliverables: [
-      'Narrative explainer video (60–120s)',
-      'Modular chapters for sales pitch decks',
-      'Script & storyboard source documentation',
-    ],
-    idealFor: 'Fintech, deep tech, cloud infrastructure, AI platforms, and B2B software.',
-    iconName: 'Lightbulb',
-  },
-  {
-    id: 'commercials',
-    slug: 'commercials',
-    number: '03',
-    title: 'Commercials & Advertising',
-    headline: 'High-energy commercial creatives built for performance.',
-    shortDesc:
-      'Targeted commercial spots and high-impact advertising assets designed to hook attention in competitive feeds.',
-    fullDesc:
-      'Modern advertising requires immediate retention. We engineer commercials with strong 3-second visual hooks, rhythmic pacing, and clear direct-action messaging optimized across aspect ratios for YouTube, social feeds, and digital broadcast.',
-    deliverables: [
-      'Primary commercial cut (30s & 15s)',
-      'Vertical 9:16 mobile variations',
-      'Alternative hook variations for A/B testing',
-    ],
-    idealFor: 'Direct-to-consumer brands, product launches, brand awareness campaigns.',
-    iconName: 'Megaphone',
-  },
-  {
-    id: 'product-launches',
-    slug: 'product-launches',
-    number: '04',
-    title: 'Product Launch Videos',
-    headline: 'Generate momentum for landmark releases and keynote moments.',
-    shortDesc:
-      'High-impact reveal sequences built for keynote events, investor presentations, and major digital unveilings.',
-    fullDesc:
-      'A launch happens once. We create cinematic reveal films that build anticipation, celebrate craftsmanship, and deliver a triumphant visual payoff for product keynotes, press releases, and global digital drops.',
-    deliverables: [
-      'Cinematic launch film / keynote reveal',
-      'Teaser clips for social anticipation campaign',
-      'Press kit video loops and hero website video',
-    ],
-    idealFor: 'Series launches, flagship product updates, conference keynotes.',
-    iconName: 'Rocket',
-  },
-  {
-    id: 'brand-films',
+    id: 'brand-films-commercials',
     slug: 'brand-films',
-    number: '05',
-    title: 'Brand Films',
-    headline: 'Communicate company ethos, culture, and long-term vision.',
+    anchorId: 'production',
+    track: 'production',
+    number: '01',
+    title: 'Brand Films & Commercials',
+    headline: 'Narrative films and campaign spots built for attention and recall.',
     shortDesc:
-      'Emotionally resonant films that define your brand identity and establish authentic connections with audiences.',
-    fullDesc:
-      'Brand films transcend feature lists. We delve into founder origins, engineering conviction, and organizational philosophy, creating a timeless film asset that aligns teams, customers, and industry partners.',
+      'From hospitality sanctuaries and architectural landmarks to product-led commercial concepts, we direct and edit films that communicate positioning with cinematic restraint.',
     deliverables: [
-      'Master brand anthem film (90–180s)',
-      'Recruitment & culture cutdown',
-      'Website ambient header cut',
+      'Master brand film or commercial cut',
+      'Campaign hook variations',
+      'Aspect-ratio adaptations for web and social',
     ],
-    idealFor: 'Company milestones, funding announcements, brand repositioning.',
     iconName: 'Video',
   },
   {
-    id: 'marketing-creatives',
-    slug: 'marketing-creatives',
-    number: '06',
-    title: 'Creative Campaign Content',
-    headline: 'Modular content packages built for multi-channel distribution.',
+    id: 'product-videos-explainers',
+    slug: 'product-demos',
+    anchorId: 'product-demos',
+    track: 'production',
+    number: '02',
+    title: 'Product Videos & Explainers',
+    headline: 'Make physical craft and digital workflows clear at a glance.',
     shortDesc:
-      'Consistent, campaign-ready visual assets engineered for social channels, paid acquisition, and content marketing.',
-    fullDesc:
-      'Instead of a single video, we produce cohesive content suites. We establish visual guidelines, repeatable motion templates, and multi-format video assets that keep your brand consistently visible across every digital touchpoint.',
+      'We pair studio framing, macro detail, motion UI overlays, and concise scripting to show how a product looks, feels, and works—without dry walkthroughs.',
     deliverables: [
-      'Multi-format content pack (16:9, 1:1, 9:16)',
-      'Kinetic motion design templates',
-      'Digital display & looping web assets',
+      'Product showcase or explainer cut',
+      'Feature spotlight clips',
+      'Script and storyboard alignment',
     ],
-    idealFor: 'Growth teams, ongoing marketing campaigns, content-led product distribution.',
+    iconName: 'Film',
+  },
+  {
+    id: 'cgi-animation',
+    slug: 'motion-graphics',
+    anchorId: 'cgi-ai',
+    track: 'production',
+    number: '03',
+    title: '3D CGI, Animation & Motion Graphics',
+    headline: 'Visualize what cameras alone cannot capture.',
+    shortDesc:
+      'Photorealistic 3D CGI, architectural visualization, and kinetic motion graphics bring unbuilt spaces, internal product mechanics, and abstract systems to life.',
+    deliverables: [
+      '3D CGI sequences',
+      'Motion graphics & UI overlays',
+      'Web hero loops',
+    ],
+    iconName: 'Lightbulb',
+  },
+  {
+    id: 'ai-video-hybrid',
+    slug: 'ai-video',
+    anchorId: 'ai-video',
+    track: 'production',
+    number: '04',
+    title: 'AI Video Creation & Hybrid Visuals',
+    headline: 'AI-assisted visual generation guided by creative direction.',
+    shortDesc:
+      'We offer AI video creation as a client-facing capability—combining generative video tools with human art direction, editing, sound, and VFX compositing to explore ambitious concepts efficiently.',
+    deliverables: [
+      'AI-generated concept films',
+      'Hybrid live-action + AI/VFX sequences',
+      'Rapid campaign pre-visualization',
+    ],
+    iconName: 'Rocket',
+  },
+  {
+    id: 'short-form-reels',
+    slug: 'short-form',
+    anchorId: 'short-form',
+    track: 'production',
+    number: '05',
+    title: 'Short-Form Video & Social Reels',
+    headline: 'Vertical storytelling engineered for mobile feeds.',
+    shortDesc:
+      'We produce 9:16 reels, presenter-led features, and campaign cutdowns built around strong visual openings and clean pacing.',
+    deliverables: [
+      '9:16 vertical reels',
+      'Caption-ready social masters',
+      'Multi-hook edit variations',
+    ],
+    iconName: 'Megaphone',
+  },
+  {
+    id: 'creative-direction',
+    slug: 'creative-direction',
+    anchorId: 'creative-direction',
+    track: 'strategy',
+    number: '01',
+    title: 'Creative Direction & Scripting',
+    headline: 'Clear narrative structure before production begins.',
+    shortDesc:
+      'We develop campaign concepts, creative treatments, scripts, and visual storyboards so every shoot, render, or edit serves a defined brand objective.',
+    deliverables: [
+      'Creative treatments',
+      'Scripting & storyboarding',
+      'Visual identity alignment',
+    ],
     iconName: 'Clapperboard',
   },
-]
-
-export const productionFormats: ProductionFormat[] = [
   {
-    id: 'fmt-motion',
-    name: 'Animation & Motion Graphics',
-    summary:
-      'From sleek 2D vector animation to complex 3D kinetic typography and interface choreography.',
-    strengths: [
-      'Abstract concept visualization',
-      'Pixel-perfect software UI reproduction',
-      'Complete art-direction flexibility without physical staging limits',
+    id: 'content-strategy',
+    slug: 'content-strategy',
+    anchorId: 'strategy-social',
+    track: 'strategy',
+    number: '02',
+    title: 'Digital Content Strategy',
+    headline: 'Cohesive content planning across formats and channels.',
+    shortDesc:
+      'Rather than isolated one-off assets, we help structure content pillars, campaign calendars, and multi-format rollouts that build compounding brand presence.',
+    deliverables: [
+      'Content pillars & messaging',
+      'Campaign rollout planning',
+      'Format & distribution mapping',
     ],
-    statusBadge: 'Core Studio Specialization',
+    iconName: 'Lightbulb',
   },
   {
-    id: 'fmt-live',
-    name: 'Live-Action Production',
-    summary:
-      'Studio cinematography, macro product photography, and intentional human interaction.',
-    strengths: [
-      'Tactile physical product representation',
-      'Authentic human connection and documentary realism',
-      'High-end cinema optics, lighting, and sound capture',
+    id: 'social-management',
+    slug: 'social-management',
+    anchorId: 'social-management',
+    track: 'strategy',
+    number: '03',
+    title: 'Social Media Management (Instagram & LinkedIn)',
+    headline: 'Consistent execution and brand growth on Instagram and LinkedIn.',
+    shortDesc:
+      'We manage brand presence across Instagram and LinkedIn—turning video assets, reels, carousels, and brand narratives into a steady, cohesive publishing cadence.',
+    deliverables: [
+      'Instagram & LinkedIn content calendars',
+      'Publishing & visual feed curation',
+      'Performance-informed creative iteration',
     ],
-    statusBadge: 'Confirmed via Studio Brief',
-  },
-  {
-    id: 'fmt-mixed',
-    name: 'Mixed-Media Production',
-    summary:
-      'Blending authentic live-action photography with graphic motion overlays, annotations, and 3D accents.',
-    strengths: [
-      'Balances real-world trust with digital clarity',
-      'Highlights internal mechanisms over real devices',
-      'Modern, highly editorial studio aesthetic',
-    ],
-    statusBadge: 'Core Studio Specialization',
-  },
-  {
-    id: 'fmt-shortform',
-    name: 'Short-Form Marketing Creatives',
-    summary:
-      'Vertical-first (9:16) video designed with swift hook mechanics, rhythmic captions, and high energy.',
-    strengths: [
-      'Optimized for mobile viewing contexts',
-      'Fast turnaround iterations for performance testing',
-      'Designed to capture attention in the first 3 seconds',
-    ],
-    statusBadge: 'Core Studio Specialization',
+    iconName: 'Megaphone',
   },
 ]
 
@@ -205,107 +167,62 @@ export const processSteps: ProcessStep[] = [
   {
     number: '01',
     title: 'Discover',
-    subtitle: 'Objectives, Audience & Message',
+    subtitle: 'Objectives, Audience & Context',
     description:
-      'We thoroughly dissect your product, market context, key value proposition, and communication hurdles. We agree on the exact message and measure of success before creative work starts.',
-    milestone: 'Creative Brief & Strategic Alignment Document',
+      'Align on objectives, audience, brand context, and channel requirements.',
   },
   {
     number: '02',
-    title: 'Concept',
-    subtitle: 'Direction, Script & Storyboard',
+    title: 'Develop',
+    subtitle: 'Treatment, Script & Storyboard',
     description:
-      'We craft treatment scripts, moodboards, and visual storyboards. You see and approve the narrative flow, visual style, and pacing before a single frame of final footage or animation is created.',
-    milestone: 'Approved Script & Visual Storyboard',
+      'Prepare the creative treatment, script, and visual storyboard for sign-off.',
   },
   {
     number: '03',
     title: 'Produce',
-    subtitle: 'Production & Animation',
+    subtitle: 'Filming, CGI, AI & Post',
     description:
-      'We execute the confirmed visual direction through precision motion design, 3D asset generation, live filming, or mixed media workflows. Voiceover recording and initial sound pass are integrated.',
-    milestone: 'First-Cut Work-in-Progress Review (v1)',
+      'Execute filming, 3D CGI, AI-assisted visual creation, editing, color, and sound.',
   },
   {
     number: '04',
-    title: 'Refine',
-    subtitle: 'Feedback & Polish',
-    description:
-      'We gather consolidated, structured feedback from your team. We fine-tune transitions, color grade, typography timing, and sound design to achieve uncompromising studio polish.',
-    milestone: 'Locked Cut & Final Color/Audio Approval',
-  },
-  {
-    number: '05',
     title: 'Deliver',
-    subtitle: 'Multi-Format Export & Archival',
+    subtitle: 'Mastering & Distribution',
     description:
-      'We render and master the final approved videos in all agreed resolutions, codecs, and aspect ratios (16:9, 9:16, 1:1, 4:5), ready for deployment across web, social, and broadcast.',
-    milestone: 'Master Deliverable Package & Cloud Archive Access',
-  },
-]
-
-export const positioningPillars: PositioningPillar[] = [
-  {
-    number: '01',
-    title: 'Clear communication of complex products',
-    description:
-      'We eliminate ambiguity. Whether explaining distributed ledger mechanics or intricate industrial hardware, we make value instantly understandable.',
-  },
-  {
-    number: '02',
-    title: 'Visual storytelling tailored to the brand',
-    description:
-      'No copy-paste agency formulas. Every color tone, kinetic transition, and sound cue is customized to reflect your distinct brand architecture.',
-  },
-  {
-    number: '03',
-    title: 'Audience-grounded creative thinking',
-    description:
-      'We balance artistic ambition with audience psychology — crafting visual hooks that resonate with developers, executives, or consumer buyers.',
-  },
-  {
-    number: '04',
-    title: 'Structured, collaborative production process',
-    description:
-      'Clear milestones, transparent feedback rounds, and fixed deliverables. You always know where the project stands and what comes next.',
-  },
-  {
-    number: '05',
-    title: 'Multi-platform deliverable packages',
-    description:
-      'Every project includes the required cutdowns, vertical versions, and web-ready formats so your investment works across all digital channels.',
+      'Master and export approved deliverables in the agreed formats for launch or ongoing social publishing.',
   },
 ]
 
 export const serviceFAQs: FAQItem[] = [
   {
     id: 'faq-types',
-    question: 'What types of videos can G8G Media create?',
+    question: 'What types of visual content can G8G Media produce?',
     answer:
-      'G8G Media produces product demo videos, explainer videos, commercials & advertising creatives, product launch reveal films, brand origin films, and multi-format campaign content. We work primarily in motion graphics, 2D/3D animation, and mixed-media production, with live-action capabilities scoped per confirmed brief.',
+      'We produce brand films, commercials, product videos, explainers, 3D CGI animations, AI-assisted concept and campaign videos, and vertical 9:16 social reels, supported by creative direction and scripting.',
   },
   {
-    id: 'faq-info',
-    question: 'What information should I provide before starting?',
+    id: 'faq-social',
+    question: 'Do you manage social media channels on an ongoing basis?',
     answer:
-      'To kick off an initial consultation, the most helpful details are: an overview of the product or idea, your primary communication objective (e.g. launch announcement, conversion lift, or concept education), your target audience, any existing brand guidelines, and your target timeline. If you don’t have a full brief yet, we will help you define it during discovery.',
+      'Yes. Alongside scoped video production deliverables, G8G Media offers digital content strategy and social media management for Instagram and LinkedIn.',
   },
   {
-    id: 'faq-launch',
-    question: 'Can you create videos for product launches?',
+    id: 'faq-formats',
+    question: 'How do you decide between live-action, 3D CGI, and AI-assisted video?',
     answer:
-      'Yes. Product launch films are a core focus. We create complete launch suites including teaser clips, keynote-ready reveal films, high-resolution website hero loops, and social cutdowns synchronized with your launch date.',
+      'We recommend the approach that serves the story and brief best. Live action suits hospitality, food, and human connection; 3D CGI excels for unbuilt architecture and product internals; AI-assisted workflows help visualize ambitious concepts rapidly under creative direction.',
   },
   {
-    id: 'faq-scope',
-    question: 'How is a production project scoped?',
+    id: 'faq-milestones',
+    question: 'How are review milestones handled?',
     answer:
-      'Every project is scoped individually based on narrative duration, production style (e.g. 2D vector vs. custom 3D CGI vs. live-action), the number of required aspect ratio deliverables (16:9, 9:16, etc.), and the production schedule. We provide a transparent scope of work with milestone sign-offs before production begins.',
+      'Every production follows four stages—Discover, Develop, Produce, and Deliver—with structured feedback checkpoints before moving from script and storyboard into final mastering.',
   },
   {
-    id: 'faq-discuss',
-    question: 'How can I discuss a project with G8G Media?',
+    id: 'faq-brief',
+    question: 'What should we share when requesting a project brief?',
     answer:
-      'You can reach out directly via our Start a Project enquiry form or email hello@g8g.media. We will review your preliminary details, schedule a brief discovery conversation, and prepare a tailored creative outline and scope.',
+      'Share an overview of your brand or product, your primary goal, target channels (such as website, ads, Instagram, or LinkedIn), any brand guidelines, and your target launch window.',
   },
 ]

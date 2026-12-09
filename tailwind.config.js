@@ -1,5 +1,5 @@
 /** @type {import('tailwindcss').Config} */
-module.exports = {
+export default {
   content: [
     './src/app/**/*.{js,ts,jsx,tsx,mdx}',
     './src/components/**/*.{js,ts,jsx,tsx,mdx}',
@@ -12,8 +12,12 @@ module.exports = {
         'bg-primary': '#FFFFFF',
         'bg-secondary': '#FFFFFF',
         'bg-card': '#FFFFFF',
+        'bg-subtle': '#FAFAFA',
+        'bg-tint': '#FDF2FA',
         'accent': '#FF2E79',
         'accent-hover': '#FF1464',
+        'lavender': '#EE82FB',
+        'coral': '#FF8A7A',
         'text-primary': '#111111',
         'text-muted': '#62616A',
         'border-subtle': '#E9E6EB',

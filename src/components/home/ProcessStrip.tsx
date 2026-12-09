@@ -9,58 +9,57 @@ const flowSteps = [
     step: '01',
     name: 'Discover',
     icon: Compass,
-    description: 'Define the audience, goals and creative direction.',
+    description: 'Align on audience, goals, industry context, and creative direction.',
   },
   {
     step: '02',
     name: 'Develop',
     icon: FileText,
-    description: 'Shape the concept, script and storyboard.',
+    description: 'Shape the concept, script, visual references, and storyboard.',
   },
   {
     step: '03',
     name: 'Produce',
     icon: Film,
-    description: 'Film, animate, edit and refine the visuals.',
+    description: 'Film, animate, generate, edit, grade, and refine the visual story.',
   },
   {
     step: '04',
     name: 'Deliver',
     icon: Share2,
-    description: 'Prepare approved assets in the agreed formats.',
+    description: 'Export approved assets in the agreed formats for web, ads, and social.',
   },
 ]
 
 /**
  * ProcessStrip – Services Flow Banner:
- * - Heading: "From Brief to Final Cut."
- * - Supporting copy: "A collaborative process that keeps every project focused on the message, the visuals and the intended audience."
+ * - Heading: "From Brief to Brand Growth."
  * - 4 concise stages: Discover, Develop, Produce, Deliver
  */
 export function ProcessStrip() {
   return (
     <section
       id="pipeline"
-      aria-label="Production Pipeline Blueprint"
+      aria-label="Our Creative and Growth Process"
       className="py-10 sm:py-14 md:py-16 bg-white overflow-hidden scroll-mt-24"
     >
       <PageContainer>
-        {/* Banner Card Container with soft gradient & rounded-3xl */}
-        <div className="relative rounded-2xl sm:rounded-3xl p-6 sm:p-10 md:p-12 bg-neutral-50 border border-neutral-200/80 shadow-xs">
+        {/* Banner Card Container with soft surface & rounded-3xl */}
+        <div className="relative rounded-2xl sm:rounded-3xl p-6 sm:p-10 md:p-12 bg-bg-subtle border border-border-subtle shadow-sm">
           {/* Eyebrow & Headline */}
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10 pb-6 border-b border-neutral-200/70">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10 pb-6 border-b border-border-subtle">
             <div>
-              <div className="flex items-center gap-2 font-display text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#111111]/75 mb-2">
-                <span className="w-3.5 h-[2px] bg-[#111111]" />
+              <div className="flex items-center gap-2 font-display text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-text-primary/75 mb-2">
+                <span className="w-3.5 h-[2px] bg-text-primary" />
                 <span>THE PROCESS</span>
               </div>
-              <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#111111] tracking-tight leading-tight">
-                From Brief to Final Cut.
+              <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-text-primary tracking-tight leading-tight">
+                From Brief to Brand Growth.
               </h2>
             </div>
 
-            <p className="text-xs sm:text-sm text-[#52525B] max-w-sm leading-relaxed">
-              A collaborative process that keeps every project focused on the message, the visuals and the intended audience.
+            <p className="text-xs sm:text-sm text-text-muted max-w-sm leading-relaxed">
+              A focused four-stage workflow that keeps every project aligned on strategy, creative craft, and intended channels.
             </p>
           </div>
 
@@ -73,7 +72,7 @@ export function ProcessStrip() {
               return (
                 <div
                   key={item.step}
-                  className="relative p-5 sm:p-6 rounded-xl sm:rounded-2xl bg-white border border-neutral-200 shadow-2xs hover:shadow-sm hover:border-[#D659E8]/50 transition-all duration-200 flex flex-col justify-between group"
+                  className="relative p-5 sm:p-6 rounded-xl sm:rounded-2xl bg-white border border-neutral-200 shadow-sm hover:shadow-md hover:border-[#D659E8]/50 transition-all duration-200 flex flex-col justify-between group"
                 >
                   <div>
                     {/* Step number badge & icon */}
@@ -101,7 +100,7 @@ export function ProcessStrip() {
                   {/* Flow arrow for desktop */}
                   {!isLast && (
                     <div
-                      className="hidden lg:flex absolute -right-3 top-1/2 -translate-y-1/2 z-10 w-6 h-6 rounded-full bg-white border border-neutral-200 items-center justify-center text-neutral-400 shadow-2xs pointer-events-none"
+                      className="hidden lg:flex absolute -right-3 top-1/2 -translate-y-1/2 z-10 w-6 h-6 rounded-full bg-white border border-neutral-200 items-center justify-center text-neutral-400 shadow-sm pointer-events-none"
                       aria-hidden="true"
                     >
                       <ArrowRight size={11} />

@@ -1,11 +1,16 @@
-const path = require('path')
+import path from 'path'
+import { fileURLToPath } from 'url'
+import { withPayload } from '@payloadcms/next/withPayload'
+
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
   devIndicators: false,
   transpilePackages: ['motion'],
-  outputFileTracingRoot: path.join(__dirname),
+  outputFileTracingRoot: __dirname,
   images: {
     remotePatterns: [
       {
@@ -15,6 +20,10 @@ const nextConfig = {
       {
         protocol: 'https',
         hostname: 'image.mux.com',
+      },
+      {
+        protocol: 'https',
+        hostname: '*.public.blob.vercel-storage.com',
       },
     ],
   },
@@ -42,4 +51,4 @@ const nextConfig = {
   },
 }
 
-module.exports = nextConfig
+export default withPayload(nextConfig)

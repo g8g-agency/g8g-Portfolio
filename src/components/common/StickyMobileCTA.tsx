@@ -39,17 +39,17 @@ export function StickyMobileCTA() {
         >
           <div className="flex items-center justify-between gap-3 max-w-md mx-auto">
             <div>
-              <p className="font-display text-xs font-bold text-[#111111] leading-tight">
-                Ready to make a video?
+              <p className="font-display text-xs font-bold text-text-primary leading-tight">
+                Ready to grow your brand?
               </p>
-              <p className="text-[11px] text-[#52525B]">
-                Tell us about your project
+              <p className="text-[11px] text-text-muted">
+                Share your goals with us
               </p>
             </div>
 
             <Link
               href="/contact"
-              className="inline-flex items-center gap-1.5 bg-[#FF2E79] text-white font-display text-xs font-bold px-4 py-2 rounded-full shadow-sm active:scale-95 transition-all group shrink-0"
+              className="inline-flex items-center gap-1.5 bg-dark-pill text-white font-display text-xs font-semibold px-4 py-2 rounded-full shadow-sm active:scale-95 transition-all group shrink-0"
             >
               <span>Start a Project</span>
               <ArrowRight

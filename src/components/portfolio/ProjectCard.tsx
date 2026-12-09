@@ -35,6 +35,7 @@ export function ProjectCard({ project, onSelect, priority = false, className }: 
           <VideoPlayer
             src={videoSource}
             playbackId={project.playbackId}
+            videoId={project.id}
             poster={project.thumbnail}
             title={project.title}
             aspect="16/9"
@@ -60,10 +61,12 @@ export function ProjectCard({ project, onSelect, priority = false, className }: 
           <span className="px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-md text-[#111215] font-semibold border border-border-subtle shadow-sm pointer-events-auto">
             {project.categoryLabel}
           </span>
-          <span className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md text-white pointer-events-auto">
-            <Clock size={11} aria-hidden="true" />
-            <span>{project.duration}</span>
-          </span>
+          {project.duration && (
+            <span className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md text-white pointer-events-auto">
+              <Clock size={11} aria-hidden="true" />
+              <span>{project.duration}</span>
+            </span>
+          )}
         </div>
       </div>
 

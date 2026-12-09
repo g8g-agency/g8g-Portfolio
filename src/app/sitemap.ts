@@ -1,55 +1,71 @@
 import { MetadataRoute } from 'next'
-import { getAllProjectSlugs } from '@/sanity/service'
+import { getPublishedProjectSitemapEntries } from '@/lib/cms/projects'
+import { getPublishedPostSitemapEntries } from '@/lib/cms/blog'
+import { SITE_URL } from '@/lib/siteConfig'
+
+const STATIC_LAST_MODIFIED = new Date('2026-12-07T00:00:00.000Z')
+
+export const dynamic = 'force-dynamic'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = 'https://g8g.media'
-  const slugs = await getAllProjectSlugs()
+  const baseUrl = SITE_URL
+  const [projectEntries, blogEntries] = await Promise.all([
+    getPublishedProjectSitemapEntries(),
+    getPublishedPostSitemapEntries(),
+  ])
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: `${baseUrl}/`,
-      lastModified: new Date(),
+      lastModified: STATIC_LAST_MODIFIED,
       changeFrequency: 'weekly',
       priority: 1.0,
     },
     {
-      url: `${baseUrl}/services`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
       url: `${baseUrl}/services/video-production`,
-      lastModified: new Date(),
+      lastModified: STATIC_LAST_MODIFIED,
       changeFrequency: 'monthly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/work`,
-      lastModified: new Date(),
+      lastModified: STATIC_LAST_MODIFIED,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
+      url: `${baseUrl}/blog`,
+      lastModified: STATIC_LAST_MODIFIED,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
       url: `${baseUrl}/about`,
-      lastModified: new Date(),
+      lastModified: STATIC_LAST_MODIFIED,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: `${baseUrl}/contact`,
-      lastModified: new Date(),
+      lastModified: STATIC_LAST_MODIFIED,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
   ]
 
-  const projectRoutes: MetadataRoute.Sitemap = slugs.map((slug) => ({
-    url: `${baseUrl}/work/${slug}`,
-    lastModified: new Date(),
+  const projectRoutes: MetadataRoute.Sitemap = projectEntries.map((entry) => ({
+    url: `${baseUrl}/work/${entry.slug}`,
+    lastModified: entry.updatedAt ? new Date(entry.updatedAt) : STATIC_LAST_MODIFIED,
     changeFrequency: 'monthly',
     priority: 0.85,
   }))
 
-  return [...staticRoutes, ...projectRoutes]
+  const blogRoutes: MetadataRoute.Sitemap = blogEntries.map((entry) => ({
+    url: `${baseUrl}/blog/${entry.slug}`,
+    lastModified: entry.updatedAt ? new Date(entry.updatedAt) : STATIC_LAST_MODIFIED,
+    changeFrequency: 'monthly',
+    priority: 0.75,
+  }))
+
+  return [...staticRoutes, ...projectRoutes, ...blogRoutes]
 }

@@ -4,6 +4,8 @@
  * Strictly adheres to verified business facts without fictitious awards, ratings, or fake reviews.
  */
 import { Project } from '../data/projects'
+import type { BlogPostItem } from './cms/blog'
+import { CONTACT_EMAIL, SITE_URL } from './siteConfig'
 
 export interface BreadcrumbItem {
   name: string
@@ -35,7 +37,7 @@ export function formatDurationISO(durationStr?: string): string {
  * Primary Organization and ProfessionalService Schema (SEO + GEO).
  * Provides clear entity identity, geographic reach, and service catalog for search and generative engines.
  */
-export function getOrganizationSchema(origin: string = 'https://g8g.media') {
+export function getOrganizationSchema(origin: string = SITE_URL) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -50,15 +52,10 @@ export function getOrganizationSchema(origin: string = 'https://g8g.media') {
       width: '1200',
       height: '630',
     },
-    slogan: 'Turning Great Ideas into Great Products.',
-    email: 'hello@g8g.media',
+    slogan: 'We Make Brands Impossible to Ignore.',
+    email: CONTACT_EMAIL,
     description:
-      'G8G Agency is a creative enterprise with G8G Media as its specialized creative production division, delivering cinematic product videos, 3D CGI commercials, luxury real estate visual showcases, and technical brand films.',
-    foundingDate: '2023',
-    founder: {
-      '@type': 'Person',
-      name: 'Adarsh Shandilya',
-    },
+      'G8G Agency is a creative enterprise with G8G Media as its creative media and digital brand growth division, delivering social media management (Instagram & LinkedIn), content creation, video production, CGI, animation, AI-assisted visuals, and brand strategy.',
     areaServed: [
       {
         '@type': 'AdministrativeArea',
@@ -85,83 +82,51 @@ export function getOrganizationSchema(origin: string = 'https://g8g.media') {
         name: 'European Union',
       },
     ],
-    address: {
-      '@type': 'PostalAddress',
-      addressCountry: 'Worldwide',
-      addressLocality: 'Global Digital Production Studio',
-      description: 'Distributed international creative studio serving clients globally.',
-    },
-    priceRange: '$$$',
-    currenciesAccepted: 'USD, EUR, GBP, AED, INR',
-    paymentAccepted: 'Bank Wire, Stripe, Credit Card',
     sameAs: [
-      'https://github.com/shandilyaAdarsh/g8g-Portfolio',
       'https://vimeo.com/g8gmedia',
       'https://www.youtube.com/@g8gmedia',
       'https://www.linkedin.com/company/g8g-media',
       'https://twitter.com/g8gmedia',
     ],
     knowsAbout: [
-      'Video Production',
-      '3D Motion Design & CGI',
-      'Luxury Real Estate Commercial Films',
-      'Automotive Brand Films',
-      'Product Demo Videos',
-      'Technical Explainer Videos',
-      'Product Launch Campaigns',
+      'Creative Video Production',
       'Commercial Advertising',
-      'DaVinci Resolve Studio Color Grading',
-      'Dolby Atmos Spatial Audio',
-      'Unreal Engine 5.4 Cinematics',
-      'Frame.io Review Pipeline',
+      'Brand Films',
+      'Product Videos',
+      '3D CGI & Animation',
+      'AI-Assisted Video Creation',
+      'Digital Content Strategy',
+      'Instagram & LinkedIn Social Media Management',
     ],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'G8G Media Production Capabilities',
+      name: 'G8G Media Capabilities',
       itemListElement: [
         {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            name: '3D CGI Commercials & Architectural Films',
+            name: 'Creative Video Production & Filmmaking',
             description:
-              'Photorealistic 3D CGI, volumetric lighting, and cinema-grade commercial films for luxury real estate and physical technology.',
+              'Commercials, brand films, product videos, and narrative storytelling engineered for audience retention.',
           },
         },
         {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            name: 'Product Demo Videos',
+            name: 'CGI, 3D Animation & AI-Assisted Visual Creation',
             description:
-              'Interface-accurate, cinematic demonstration videos communicating the core utility of enterprise SaaS and hardware products.',
+              'Photorealistic 3D CGI, motion design, and AI-assisted video creation for modern brand campaigns.',
           },
         },
         {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            name: 'Technical Explainer Videos',
+            name: 'Digital Content Strategy & Brand Growth',
             description:
-              'Narrative-driven explanatory videos simplifying complex protocols, fintech mechanisms, and cloud architectures.',
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Cinematic Brand Films',
-            description:
-              'High-concept brand anthems establishing visionary positioning, founder legacy, and market authority.',
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Product Launch Keynote Videos',
-            description:
-              'High-impact reveal films engineered for global press conferences, social drops, and keynote reveals.',
+              'Content planning, campaign structure, and ongoing social media management for Instagram and LinkedIn.',
           },
         },
       ],
@@ -172,7 +137,7 @@ export function getOrganizationSchema(origin: string = 'https://g8g.media') {
 /**
  * WebSite Schema for Search Sitelinks and Generative Search Indexing
  */
-export function getWebsiteSchema(origin: string = 'https://g8g.media') {
+export function getWebsiteSchema(origin: string = SITE_URL) {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
@@ -184,7 +149,7 @@ export function getWebsiteSchema(origin: string = 'https://g8g.media') {
       '@id': `${origin}/#organization`,
     },
     description:
-      'G8G Media creates product videos, 3D CGI commercials, technical explainers, and brand films that turn complex stories into scroll-stopping video content.',
+      'We make brands impossible to ignore. G8G Media delivers video production, CGI, animation, AI-assisted visual creation, content strategy, and Instagram & LinkedIn growth.',
     inLanguage: 'en-US',
   }
 }
@@ -193,7 +158,7 @@ export function getWebsiteSchema(origin: string = 'https://g8g.media') {
  * FAQPage Schema (Answer Engine Optimization - AEO).
  * Enables Google AI Overviews, Perplexity, Claude, and ChatGPT to directly cite answers.
  */
-export function getFaqSchema(faqs: FaqItem[], origin: string = 'https://g8g.media') {
+export function getFaqSchema(faqs: FaqItem[], origin: string = SITE_URL) {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -212,66 +177,48 @@ export function getFaqSchema(faqs: FaqItem[], origin: string = 'https://g8g.medi
 /**
  * Video Production Service Schema (SEO + GEO).
  */
-export function getVideoProductionServiceSchema(origin: string = 'https://g8g.media') {
+export function getVideoProductionServiceSchema(origin: string = SITE_URL) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
     '@id': `${origin}/services/video-production#service`,
-    name: 'Video Production & Creative Content',
-    serviceType: 'Video Production',
+    name: 'Video Production, CGI, AI Video & Brand Growth',
+    serviceType: 'Video Production & Digital Brand Growth',
     provider: {
       '@id': `${origin}/#organization`,
     },
     description:
-      'End-to-end video production services by G8G Media, including 3D CGI commercials, product demo videos, technical explainers, brand films, and multi-format launch campaigns.',
+      'End-to-end creative services by G8G Media, uniting commercial video production, 3D CGI, animation, AI-assisted video creation, content strategy, and Instagram & LinkedIn social media management.',
     areaServed: 'Worldwide',
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'G8G Media Production Capabilities',
+      name: 'G8G Media Service Capabilities',
       itemListElement: [
         {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            name: 'Product Demo Videos',
+            name: 'Commercial Video Production & Brand Films',
             description:
-              'Cinematic, interface-accurate demonstration videos for digital software and physical tech products.',
+              'Commercials, brand films, and product videos built for clarity, visual craft, and audience retention.',
           },
         },
         {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            name: 'Explainer Videos',
+            name: 'CGI, 3D Animation & AI-Assisted Video Creation',
             description:
-              'Narrative-driven explanatory videos clarifying complex business architectures and mechanisms.',
+              'Photorealistic 3D CGI, motion design, and AI-assisted visual production for product and brand campaigns.',
           },
         },
         {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            name: 'Brand Films',
+            name: 'Digital Content Strategy & Social Media Management',
             description:
-              'High-concept cinematic narratives establishing vision, mission, and long-term brand equity.',
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Product Launch Videos',
-            description:
-              'High-impact cinematic launch films engineered for keynotes, social drops, and press releases.',
-          },
-        },
-        {
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: 'Promotional & Advertising Videos',
-            description:
-              'Paced, performance-tested commercial creatives for paid media and social campaigns.',
+              'Ongoing content planning, creative direction, and social media management for Instagram and LinkedIn.',
           },
         },
       ],
@@ -283,38 +230,38 @@ export function getVideoProductionServiceSchema(origin: string = 'https://g8g.me
  * HowTo Schema for Production Workflow (AEO).
  * Structures the 4-step production workflow for AI reasoning engines.
  */
-export function getProductionProcessSchema(origin: string = 'https://g8g.media') {
+export function getProductionProcessSchema(origin: string = SITE_URL) {
   return {
     '@context': 'https://schema.org',
     '@type': 'HowTo',
     '@id': `${origin}/#process`,
-    name: 'G8G Media Production Process: From Brief to Final Cut',
+    name: 'G8G Media Creative & Brand Growth Process: From Brief to Brand Growth',
     description:
-      'A collaborative process that keeps every project focused on the message, the visuals and the intended audience, spanning 4 concise stages.',
+      'A collaborative four-stage workflow that keeps every project aligned on brand strategy, creative craft, and audience channels.',
     step: [
       {
         '@type': 'HowToStep',
         position: 1,
         name: 'Discover',
-        text: 'Define the audience, goals and creative direction.',
+        text: 'Define the audience, brand goals, channels, and creative direction.',
       },
       {
         '@type': 'HowToStep',
         position: 2,
         name: 'Develop',
-        text: 'Shape the concept, script and storyboard.',
+        text: 'Shape the content strategy, concept, script, and visual references.',
       },
       {
         '@type': 'HowToStep',
         position: 3,
         name: 'Produce',
-        text: 'Film, animate, edit and refine the visuals.',
+        text: 'Create, film, animate, edit, and refine the visual assets.',
       },
       {
         '@type': 'HowToStep',
         position: 4,
         name: 'Deliver',
-        text: 'Prepare approved assets in the agreed formats.',
+        text: 'Publish and deliver approved assets formatted for web, campaigns, and social platforms.',
       },
     ],
   }
@@ -323,7 +270,7 @@ export function getProductionProcessSchema(origin: string = 'https://g8g.media')
 /**
  * VideoObject Schema for Case Studies and Portfolio Commercials (AEO + SEO Video Rich Results).
  */
-export function getVideoObjectSchema(project: Project, origin: string = 'https://g8g.media') {
+export function getVideoObjectSchema(project: Project, origin: string = SITE_URL) {
   const thumbnailUrl = project.thumbnail
     ? project.thumbnail.startsWith('http')
       ? project.thumbnail
@@ -337,7 +284,7 @@ export function getVideoObjectSchema(project: Project, origin: string = 'https:/
     name: project.title,
     description: project.description,
     thumbnailUrl: [thumbnailUrl],
-    uploadDate: `${project.year || 2025}-01-01T00:00:00Z`,
+    uploadDate: project.createdAt || project.updatedAt || `${project.year || 2025}-01-01T00:00:00Z`,
     contentUrl: project.videoUrl || undefined,
     embedUrl: project.videoUrl || undefined,
     duration: formatDurationISO(project.duration),
@@ -354,7 +301,7 @@ export function getVideoObjectSchema(project: Project, origin: string = 'https:/
 /**
  * BreadcrumbList Schema for Navigation Hierarchy
  */
-export function getBreadcrumbSchema(items: BreadcrumbItem[], origin: string = 'https://g8g.media') {
+export function getBreadcrumbSchema(items: BreadcrumbItem[], origin: string = SITE_URL) {
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -370,18 +317,19 @@ export function getBreadcrumbSchema(items: BreadcrumbItem[], origin: string = 'h
 /**
  * ContactPage Schema for Contact Portal (SEO + GEO Local Entity)
  */
-export function getContactPageSchema(origin: string = 'https://g8g.media') {
+export function getContactPageSchema(origin: string = SITE_URL) {
   return {
     '@context': 'https://schema.org',
     '@type': 'ContactPage',
     '@id': `${origin}/contact#contactpage`,
     url: `${origin}/contact`,
-    name: 'Contact G8G Media Studio',
-    description: 'Direct inquiry and production brief intake portal for G8G Media.',
+    name: 'Contact G8G Media',
+    description:
+      'Direct project inquiry portal for G8G Media across social media management, content creation, video production, CGI, and brand strategy.',
     mainEntity: {
       '@type': 'ContactPoint',
-      contactType: 'Production Inquiries & Sales',
-      email: 'hello@g8g.media',
+      contactType: 'Project Inquiries & Partnerships',
+      email: CONTACT_EMAIL,
       availableLanguage: ['English'],
       areaServed: 'Worldwide',
     },
@@ -391,7 +339,7 @@ export function getContactPageSchema(origin: string = 'https://g8g.media') {
 /**
  * Portfolio ItemList Schema for /work (SEO + AEO List Citation)
  */
-export function getPortfolioCollectionSchema(projects: Project[], origin: string = 'https://g8g.media') {
+export function getPortfolioCollectionSchema(projects: Project[], origin: string = SITE_URL) {
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
@@ -410,22 +358,105 @@ export function getPortfolioCollectionSchema(projects: Project[], origin: string
 /**
  * CaseStudy CreativeWork Schema
  */
-export function getCaseStudySchema(project: Project, origin: string = 'https://g8g.media') {
+export function getCaseStudySchema(
+  project: Project,
+  origin: string = SITE_URL,
+  options?: { location?: string; descriptionOverride?: string; headlineOverride?: string },
+) {
+  const hasVideo = Boolean(project.videoUrl || project.playbackId)
+
   return {
     '@context': 'https://schema.org',
     '@type': 'CreativeWork',
     '@id': `${origin}/work/${project.slug}#work`,
-    headline: project.title,
+    url: `${origin}/work/${project.slug}`,
+    headline: options?.headlineOverride || project.title,
     name: project.title,
-    description: project.description,
+    description: options?.descriptionOverride || project.description,
     creator: {
       '@id': `${origin}/#organization`,
     },
+    publisher: {
+      '@id': `${origin}/#organization`,
+    },
+    ...(options?.location
+      ? {
+          contentLocation: {
+            '@type': 'Place',
+            name: options.location,
+          },
+        }
+      : {}),
     genre: project.categoryLabel,
     keywords: [project.categoryLabel, ...project.deliverables, ...project.technologies],
     inLanguage: 'en-US',
     aspectRatio: project.aspect,
     duration: project.duration,
-    video: getVideoObjectSchema(project, origin),
+    ...(hasVideo
+      ? {
+          video: getVideoObjectSchema(project, origin),
+        }
+      : {}),
+  }
+}
+
+/**
+ * BlogPosting Schema for Editorial Articles (SEO + AEO + GEO)
+ */
+export function getBlogPostingSchema(post: BlogPostItem, origin: string = SITE_URL) {
+  const rawImage = post.ogImagePath || post.featuredImagePath || '/g8g-media-logo.png'
+  const imageUrl = rawImage.startsWith('http') ? rawImage : `${origin}${rawImage}`
+  const articleUrl = post.canonicalUrl || `${origin}/blog/${post.slug}`
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    '@id': `${articleUrl}#article`,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': articleUrl,
+    },
+    headline: post.title,
+    description: post.seoDescription || post.excerpt,
+    image: [imageUrl],
+    datePublished: post.publishedAt || post.createdAt || undefined,
+    dateModified: post.updatedAt || post.publishedAt || post.createdAt || undefined,
+    author: {
+      '@type': 'Person',
+      name: post.authorName || 'Harsh Raj',
+    },
+    publisher: {
+      '@id': `${origin}/#organization`,
+    },
+    articleSection: post.category?.name || undefined,
+    keywords: post.tags.length > 0 ? post.tags : undefined,
+    inLanguage: 'en-US',
+  }
+}
+
+/**
+ * Blog CollectionPage Schema for /blog (SEO + AEO)
+ */
+export function getBlogCollectionSchema(posts: BlogPostItem[], origin: string = SITE_URL) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${origin}/blog#collection`,
+    url: `${origin}/blog`,
+    name: 'G8G Media Blog & Editorial Insights',
+    description:
+      'Editorial insights on social media management, content creation, brand strategy, video production, 3D CGI, and digital brand growth.',
+    publisher: {
+      '@id': `${origin}/#organization`,
+    },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: posts.map((post, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        url: `${origin}/blog/${post.slug}`,
+        name: post.title,
+      })),
+    },
   }
 }
