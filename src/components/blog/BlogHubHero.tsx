@@ -2,14 +2,45 @@
 
 import React, { useRef, useState } from 'react'
 import Link from 'next/link'
+import { motion } from 'motion/react'
 import { Play, Pause } from 'lucide-react'
 
-const TRUSTED_PORTFOLIO_NAMES = [
-  'Giordano',
-  'Welcome Hotel by ITC',
-  'The Shawarma Factory',
-  'Make Your Trip',
-  'Billionaire Rubaab',
+const RIBBON_LOGOS = [
+  {
+    name: 'Giordano',
+    src: '/images/logos/giordano.png',
+    invertOnLight: true,
+  },
+  {
+    name: 'Welcome Hotel by ITC',
+    src: '/images/logos/welcome-hotel-itc.png',
+    invertOnLight: false,
+  },
+  {
+    name: 'The Shawarma Factory',
+    src: '/images/logos/the-shawarma-factory.png',
+    invertOnLight: false,
+  },
+  {
+    name: 'Make Your Trip',
+    src: '/images/logos/make-your-trip.png',
+    invertOnLight: false,
+  },
+  {
+    name: 'Billionaire Rubaab',
+    src: '/images/logos/billionaire-rubaab.png',
+    invertOnLight: false,
+  },
+  {
+    name: 'MyNaksh',
+    src: '/images/logos/mynaksh.png',
+    invertOnLight: false,
+  },
+  {
+    name: 'Project Set',
+    src: '/images/logos/projectset.png',
+    invertOnLight: false,
+  },
 ]
 
 export function BlogHubHero() {
@@ -61,7 +92,7 @@ export function BlogHubHero() {
           <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-black">
             <video
               ref={videoRef}
-              src="/videos/showcase/Portfolio.mp4"
+              src="/videos/showcase/loop-03.mp4"
               muted
               loop
               playsInline
@@ -77,22 +108,53 @@ export function BlogHubHero() {
               aria-label={playing ? 'Pause showreel' : 'Play showreel'}
               className="absolute inset-0 flex items-center justify-center bg-black/20 hover:bg-black/10 transition-colors"
             >
-              <span className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#2563EB] text-white shadow-lg">
+              <span className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-accent text-white shadow-lg">
                 {playing ? <Pause size={18} /> : <Play size={18} className="ml-0.5" />}
               </span>
             </button>
           </div>
         </div>
 
-        {/* Trust Strip */}
-        <div className="mt-4 mx-auto max-w-[760px] rounded-xl bg-white border border-[#E5E7EB] px-4 py-3.5">
-          <p className="text-[11px] font-medium text-[#62616A] mb-2">
+        {/* Floating Logo Ribbon */}
+        <div className="mt-4 mx-auto max-w-[760px] rounded-xl bg-white border border-[#E5E7EB] py-3.5 px-4 overflow-hidden relative">
+          <p className="text-[11px] font-medium text-[#62616A] mb-3">
             Selected productions &amp; brand concepts
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-display font-semibold text-[#111111]/80">
-            {TRUSTED_PORTFOLIO_NAMES.map((name) => (
-              <span key={name}>{name}</span>
-            ))}
+
+          <div className="relative overflow-hidden">
+            <div
+              className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-white to-transparent z-10"
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-white to-transparent z-10"
+              aria-hidden="true"
+            />
+
+            <motion.div
+              className="flex w-max items-center"
+              animate={{ x: ['0%', '-50%'] }}
+              transition={{ duration: 22, ease: 'linear', repeat: Infinity }}
+            >
+              {[0, 1].map((dupIdx) => (
+                <div key={dupIdx} className="flex items-center gap-8 sm:gap-10 pr-8 sm:pr-10 shrink-0" aria-hidden={dupIdx > 0}>
+                  {RIBBON_LOGOS.map((logo) => (
+                    <div
+                      key={`${dupIdx}-${logo.name}`}
+                      className="flex items-center justify-center h-9 sm:h-10 shrink-0 opacity-85 hover:opacity-100 transition-opacity"
+                    >
+                      <img
+                        src={logo.src}
+                        alt={dupIdx === 0 ? logo.name : ''}
+                        className={`h-7 sm:h-8 w-auto max-w-[120px] object-contain ${
+                          logo.invertOnLight ? 'brightness-0' : ''
+                        }`}
+                      />
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </motion.div>
           </div>
         </div>
       </div>

@@ -85,10 +85,26 @@ export function mapPayloadPostToFrontend(
       : undefined
   const videoUrl = playbackId ? `https://stream.mux.com/${playbackId}.m3u8` : undefined
 
+  const mediaDoc =
+    doc.featuredImage && typeof doc.featuredImage === 'object'
+      ? (doc.featuredImage as {
+          url?: string | null
+          alt?: string | null
+          width?: number | null
+          height?: number | null
+          sizes?: {
+            card?: { url?: string | null; width?: number | null; height?: number | null }
+            og?: { url?: string | null }
+          }
+        })
+      : null
+  const mediaCardUrl = mediaDoc?.sizes?.card?.url || mediaDoc?.url || undefined
+  const mediaOgUrl = mediaDoc?.sizes?.og?.url || mediaDoc?.url || undefined
+
   const rawFeaturedPath =
     typeof doc.featuredImagePath === 'string' && isValidBlogImagePath(doc.featuredImagePath)
       ? doc.featuredImagePath.trim()
-      : undefined
+      : mediaCardUrl
   const rawAvatarPath =
     typeof doc.authorAvatarPath === 'string' && isValidBlogImagePath(doc.authorAvatarPath)
       ? doc.authorAvatarPath.trim()
@@ -96,7 +112,7 @@ export function mapPayloadPostToFrontend(
   const rawOgPath =
     typeof seo.ogImagePath === 'string' && isValidBlogImagePath(seo.ogImagePath)
       ? seo.ogImagePath.trim()
-      : undefined
+      : mediaOgUrl
 
   const tags = Array.isArray(doc.tags)
     ? doc.tags
@@ -136,15 +152,17 @@ export function mapPayloadPostToFrontend(
     featuredImageAlt:
       typeof doc.featuredImageAlt === 'string' && doc.featuredImageAlt.trim().length > 0
         ? doc.featuredImageAlt.trim()
-        : String(doc.title ?? 'G8G Media Blog Article'),
+        : typeof mediaDoc?.alt === 'string' && mediaDoc.alt.trim().length > 0
+          ? mediaDoc.alt.trim()
+          : String(doc.title ?? 'G8G Media Blog Article'),
     featuredImageWidth:
       typeof doc.featuredImageWidth === 'number' && doc.featuredImageWidth > 0
         ? doc.featuredImageWidth
-        : 1200,
+        : mediaDoc?.sizes?.card?.width || mediaDoc?.width || 1200,
     featuredImageHeight:
       typeof doc.featuredImageHeight === 'number' && doc.featuredImageHeight > 0
         ? doc.featuredImageHeight
-        : 750,
+        : mediaDoc?.sizes?.card?.height || mediaDoc?.height || 750,
     playbackId,
     videoUrl,
     readingTimeMinutes: calculateReadingTimeFromLexical(doc.content, manualReadingTime),
@@ -185,6 +203,7 @@ export async function getBlogCategories(): Promise<BlogCategoryItem[]> {
 
 export async function getPublishedPosts(options?: {
   categorySlug?: string
+  searchQuery?: string
   page?: number
   limit?: number
 }): Promise<PaginatedBlogPosts> {
@@ -235,6 +254,16 @@ export async function getPublishedPosts(options?: {
         category: {
           equals: catId,
         },
+      })
+    }
+
+    if (options?.searchQuery && options.searchQuery.trim().length > 0) {
+      const q = options.searchQuery.trim()
+      conditions.push({
+        or: [
+          { title: { like: q } },
+          { excerpt: { like: q } },
+        ],
       })
     }
 

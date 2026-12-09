@@ -1,10 +1,14 @@
 const LOCAL_BLOG_IMAGE_RE = /^\/images\/blog\/[a-zA-Z0-9/_-]+\.(webp|png|jpe?g|avif)$/i
+const PAYLOAD_MEDIA_FILE_RE = /^\/api\/media\/file\/[a-zA-Z0-9._~%+-]+$/i
+const VERCEL_BLOB_URL_RE =
+  /^https:\/\/[a-z0-9-]+\.public\.blob\.vercel-storage\.com\/[a-zA-Z0-9/_.-]+\.(webp|png|jpe?g|avif)$/i
 const MUX_IMAGE_URL_RE =
   /^https:\/\/image\.mux\.com\/[A-Za-z0-9_-]+\/(thumbnail|animated)\.(webp|jpe?g|png|gif)(\?[A-Za-z0-9_=&%.-]+)?$/i
 
 /**
- * Validates that a blog image path is either a safe repo-hosted `/images/blog/...`
- * asset or a valid Mux image URL (`https://image.mux.com/<playbackId>/thumbnail.webp...`).
+ * Validates that a blog image path is a safe repo-hosted `/images/blog/...` asset,
+ * a Payload Media upload (`/api/media/file/...` or Vercel Blob URL),
+ * or a valid Mux image URL (`https://image.mux.com/<playbackId>/thumbnail.webp...`).
  * Rejects arbitrary external URLs, protocol-relative URLs, and path traversal.
  */
 export function isValidBlogImagePath(value: unknown): boolean {
@@ -12,7 +16,12 @@ export function isValidBlogImagePath(value: unknown): boolean {
   const trimmed = value.trim()
   if (!trimmed || trimmed.includes('..') || trimmed.includes('\\')) return false
   if (trimmed.startsWith('//')) return false
-  return LOCAL_BLOG_IMAGE_RE.test(trimmed) || MUX_IMAGE_URL_RE.test(trimmed)
+  return (
+    LOCAL_BLOG_IMAGE_RE.test(trimmed) ||
+    PAYLOAD_MEDIA_FILE_RE.test(trimmed) ||
+    VERCEL_BLOB_URL_RE.test(trimmed) ||
+    MUX_IMAGE_URL_RE.test(trimmed)
+  )
 }
 
 function collectLexicalText(node: unknown, out: string[]): void {

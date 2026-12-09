@@ -29,7 +29,12 @@ export const Posts: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'category', 'authorName', 'status', 'publishedAt', 'updatedAt'],
     description:
-      'Manage G8G Media editorial articles. Store static images in public/images/blog/ or reuse Mux thumbnails.',
+      'Manage G8G Journal articles. Upload featured/inline images to Media, use /images/blog/ paths, or reuse Mux thumbnails.',
+    preview: (doc) => {
+      const slug = typeof doc?.slug === 'string' ? doc.slug : ''
+      if (!slug) return null
+      return `/api/preview?redirect=${encodeURIComponent(`/blog/${slug}`)}`
+    },
   },
   timestamps: true,
   access: {
@@ -57,8 +62,16 @@ export const Posts: CollectionConfig = {
         }
 
         const nextStatus = data.status ?? originalDoc?.status ?? 'draft'
+        const featuredImage = data.featuredImage ?? originalDoc?.featuredImage
         const featuredImagePath = data.featuredImagePath ?? originalDoc?.featuredImagePath
-        const featuredImageAlt = data.featuredImageAlt ?? originalDoc?.featuredImageAlt
+        const mediaAlt =
+          featuredImage && typeof featuredImage === 'object' && typeof (featuredImage as { alt?: unknown }).alt === 'string'
+            ? ((featuredImage as { alt: string }).alt).trim()
+            : undefined
+        const featuredImageAlt = data.featuredImageAlt ?? originalDoc?.featuredImageAlt ?? mediaAlt
+        if (!data.featuredImageAlt && mediaAlt) {
+          data.featuredImageAlt = mediaAlt
+        }
 
         if (featuredImagePath && !isValidBlogImagePath(featuredImagePath)) {
           throw new Error(
@@ -85,8 +98,10 @@ export const Posts: CollectionConfig = {
         }
 
         if (nextStatus === 'published') {
-          if (!featuredImagePath || typeof featuredImagePath !== 'string') {
-            throw new Error('Published posts require a valid featuredImagePath.')
+          const hasMediaUpload = Boolean(featuredImage)
+          const hasValidPath = typeof featuredImagePath === 'string' && featuredImagePath.trim().length > 0
+          if (!hasMediaUpload && !hasValidPath) {
+            throw new Error('Published posts require a featuredImage upload or a valid featuredImagePath.')
           }
           if (!featuredImageAlt || typeof featuredImageAlt !== 'string' || !featuredImageAlt.trim()) {
             throw new Error('Published posts require descriptive featuredImageAlt text.')
@@ -183,11 +198,20 @@ export const Posts: CollectionConfig = {
       },
     },
     {
+      name: 'featuredImage',
+      type: 'upload',
+      relationTo: 'media',
+      admin: {
+        description:
+          'Upload or select a featured image from Payload Media (recommended). Automatically provides responsive card and OG sizes.',
+      },
+    },
+    {
       name: 'featuredImagePath',
       type: 'text',
       admin: {
         description:
-          'Repo-hosted image path (/images/blog/...) or Mux thumbnail URL (https://image.mux.com/...).',
+          'Optional fallback path (/images/blog/...) or Mux thumbnail URL (https://image.mux.com/...) when not using a Media upload.',
       },
     },
     {

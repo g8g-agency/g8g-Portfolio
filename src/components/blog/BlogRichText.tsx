@@ -1,4 +1,9 @@
 import React from 'react'
+import {
+  BlogEditorialBlock,
+  LexicalUploadFigure,
+  type MediaAssetLike,
+} from './BlogEditorialBlocks'
 
 interface LexicalNode {
   type?: string
@@ -7,7 +12,15 @@ interface LexicalNode {
   format?: number
   listType?: 'bullet' | 'number' | 'check'
   url?: string
-  fields?: { url?: string; newTab?: boolean }
+  value?: MediaAssetLike | null
+  headerState?: number
+  fields?: {
+    url?: string
+    newTab?: boolean
+    caption?: string | null
+    blockType?: string
+    [key: string]: unknown
+  }
   children?: LexicalNode[]
 }
 
@@ -127,6 +140,53 @@ export function BlogRichText({ content }: { content: unknown }) {
 
         if (node.type === 'horizontalrule') {
           return <hr key={key} className="border-t border-[#E5E7EB] my-8" />
+        }
+
+        if (node.type === 'upload') {
+          return <LexicalUploadFigure key={key} value={node.value} fields={node.fields} />
+        }
+
+        if (node.type === 'block') {
+          return <BlogEditorialBlock key={key} fields={node.fields} />
+        }
+
+        if (node.type === 'table') {
+          const rows = Array.isArray(node.children) ? node.children : []
+          return (
+            <div
+              key={key}
+              className="my-7 overflow-x-auto rounded-2xl border border-[#E9E6EB] bg-white"
+            >
+              <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                <tbody className="divide-y divide-[#E9E6EB]">
+                  {rows.map((row, rIdx) => {
+                    const cells = Array.isArray(row.children) ? row.children : []
+                    const isHeaderRow = rIdx === 0 && cells.some((c) => (c.headerState ?? 0) > 0)
+                    return (
+                      <tr key={`${key}-r-${rIdx}`} className={isHeaderRow ? 'bg-[#FAFAFA]' : ''}>
+                        {cells.map((cell, cIdx) => {
+                          const isHeader = (cell.headerState ?? 0) > 0
+                          const CellTag = isHeader ? 'th' : 'td'
+                          return (
+                            <CellTag
+                              key={`${key}-r-${rIdx}-c-${cIdx}`}
+                              className={`py-2.5 px-3.5 align-top ${
+                                isHeader
+                                  ? 'font-display font-semibold text-[#111111]'
+                                  : 'text-[#4A4A52]'
+                              }`}
+                            >
+                              {renderInlineChildren(cell.children, `${key}-${rIdx}-${cIdx}`)}
+                            </CellTag>
+                          )
+                        })}
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )
         }
 
         return <p key={key}>{renderInlineChildren(node.children, key)}</p>

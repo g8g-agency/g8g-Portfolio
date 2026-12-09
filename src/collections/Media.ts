@@ -1,10 +1,14 @@
 import type { CollectionConfig } from 'payload'
 
+const MAX_MEDIA_FILE_BYTES = 8 * 1024 * 1024 // 8 MB
+
 export const Media: CollectionConfig = {
   slug: 'media',
   admin: {
     useAsTitle: 'alt',
     defaultColumns: ['filename', 'alt', 'mimeType', 'updatedAt'],
+    description:
+      'Upload editorial images (JPEG, PNG, WebP, AVIF up to 8 MB). Provide descriptive alt text for accessibility and SEO.',
   },
   access: {
     read: () => true,
@@ -12,9 +16,22 @@ export const Media: CollectionConfig = {
     update: ({ req: { user } }) => Boolean(user),
     delete: ({ req: { user } }) => Boolean(user),
   },
+  hooks: {
+    beforeValidate: [
+      ({ data, req }) => {
+        const fileSize = req?.file?.size ?? (data?.filesize as number | undefined)
+        if (typeof fileSize === 'number' && fileSize > MAX_MEDIA_FILE_BYTES) {
+          throw new Error(
+            'Uploaded image exceeds the 8 MB limit. Please compress or resize the image before uploading.',
+          )
+        }
+        return data
+      },
+    ],
+  },
   upload: {
     staticDir: 'media',
-    mimeTypes: ['image/*'],
+    mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/avif'],
     adminThumbnail: 'thumbnail',
     imageSizes: [
       {

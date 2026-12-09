@@ -154,6 +154,8 @@ export interface User {
   collection: 'users';
 }
 /**
+ * Upload editorial images (JPEG, PNG, WebP, AVIF up to 8 MB). Provide descriptive alt text for accessibility and SEO.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
@@ -372,7 +374,7 @@ export interface BlogCategory {
   createdAt: string;
 }
 /**
- * Manage G8G Media editorial articles. Store static images in public/images/blog/ or reuse Mux thumbnails.
+ * Manage G8G Journal articles. Upload featured/inline images to Media, use /images/blog/ paths, or reuse Mux thumbnails.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "posts".
@@ -414,7 +416,11 @@ export interface Post {
    */
   authorAvatarPath?: string | null;
   /**
-   * Repo-hosted image path (/images/blog/...) or Mux thumbnail URL (https://image.mux.com/...).
+   * Upload or select a featured image from Payload Media (recommended). Automatically provides responsive card and OG sizes.
+   */
+  featuredImage?: (number | null) | Media;
+  /**
+   * Optional fallback path (/images/blog/...) or Mux thumbnail URL (https://image.mux.com/...) when not using a Media upload.
    */
   featuredImagePath?: string | null;
   /**
@@ -759,6 +765,7 @@ export interface PostsSelect<T extends boolean = true> {
   authorName?: T;
   authorRole?: T;
   authorAvatarPath?: T;
+  featuredImage?: T;
   featuredImagePath?: T;
   featuredImageAlt?: T;
   featuredImageWidth?: T;
