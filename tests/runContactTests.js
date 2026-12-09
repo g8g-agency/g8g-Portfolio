@@ -1,15 +1,17 @@
 /**
- * Automated Test Suite for G8G Media Contact & Lead Conversion System (Phase 4)
- * Validates Section 11 requirements:
- * 1. Valid form submission.
- * 2. Missing required fields.
- * 3. Invalid email format.
- * 4. Invalid service values.
- * 5. Oversized request body (>50 KB).
- * 6. Invalid website URL format.
- * 7. Honeypot spam trap rejection.
- * 8. Rate limiting enforcement.
- * 9. Contact context query parameter mapping.
+ * Automated Test Suite for G8G Media Three-Step Enquiry System
+ * Validates:
+ * 1. Valid multi-service submission (INR & USD, optional projectOverview).
+ * 2. Email-only submission (no phone).
+ * 3. Phone-only submission (no email).
+ * 4. Optional budget ('not-decided', 'open-to-recommendations').
+ * 5. Missing required name & missing both email and phone -> 422.
+ * 6. Invalid email & invalid phone format -> 422.
+ * 7. Invalid service selection -> 422.
+ * 8. Oversized request body (>50 KB) -> 413.
+ * 9. Honeypot spam trap rejection -> 400.
+ * 10. Rate limiting enforcement -> 429.
+ * 11. Contact context query parameter mapping.
  */
 
 import { EventEmitter } from 'events'
@@ -26,7 +28,6 @@ const originalExcelPath = process.env.EXCEL_INQUIRIES_PATH
 const tempTestDir = fs.mkdtempSync(path.join(os.tmpdir(), 'g8g-contact-test-'))
 process.env.EXCEL_INQUIRIES_PATH = path.join(tempTestDir, 'inquiries.xlsx')
 
-// Helper to simulate Node.js IncomingMessage
 function createMockRequest({
   method = 'POST',
   url = '/api/contact',
@@ -44,7 +45,6 @@ function createMockRequest({
     ...headers,
   }
 
-  // Stream data asynchronously
   process.nextTick(() => {
     const payload = rawBody !== null ? rawBody : JSON.stringify(body)
     req.emit('data', Buffer.from(payload))
@@ -54,7 +54,6 @@ function createMockRequest({
   return req
 }
 
-// Helper to simulate Node.js ServerResponse
 function createMockResponse() {
   const res = {
     statusCode: 200,
@@ -84,7 +83,7 @@ function createMockResponse() {
 
 async function runTests() {
   console.log('\n======================================================')
-  console.log('   G8G MEDIA PHASE 4 — AUTOMATED TEST SUITE')
+  console.log('   G8G MEDIA — 3-STEP ENQUIRY TEST SUITE')
   console.log('======================================================\n')
 
   let passed = 0
@@ -100,105 +99,144 @@ async function runTests() {
     }
   }
 
-  // Reset rate limits before testing
   resetRateLimitStore()
 
-  // 1. Valid Form Submission
+  // 1. Valid Multi-Service Submission (with optional projectOverview omitted)
   {
     const req = createMockRequest({
       ip: '10.0.0.1',
       body: {
-        fullName: 'Alexander Vance',
-        email: 'alex@lumina.design',
-        service: 'product-demo-video',
-        projectOverview: 'We require a 60-second spatial product film for our upcoming hardware release.',
-        companyName: 'Lumina Design Lab',
-        websiteUrl: 'https://lumina.design',
-        region: 'North America',
-        budget: '10000-plus',
-        timeline: '1-3-months',
-        contactMethod: 'email',
+        services: ['social-media-management', 'instagram-growth', 'video-production'],
+        projectOverview: '',
+        currency: 'INR',
+        budget: 'inr-1-5l-3l',
+        fullName: 'Aarav Mehta',
+        email: 'aarav@brandstudio.in',
+        phone: '+91 98765 43210',
       },
     })
     const res = createMockResponse()
     await handleContactRequest(req, res)
     const data = res.getJson()
 
-    assert(res.statusCode === 200, 'Test 1.1: Valid submission returns HTTP 200')
+    assert(res.statusCode === 200, 'Test 1.1: Valid multi-service submission returns HTTP 200')
     assert(data?.success === true, 'Test 1.2: Valid submission returns success=true')
     assert(data?.referenceId?.startsWith('G8G-INQ-'), 'Test 1.3: Safe reference ID generated')
     assert(data?.status === 'accepted' || data?.status === 'delivered', 'Test 1.4: Legitimate status returned')
   }
 
-  // 2. Missing Required Fields
+  // 2. Email-Only Submission (no phone, open-to-recommendations USD budget)
   {
     const req = createMockRequest({
       ip: '10.0.0.2',
       body: {
-        fullName: '',
-        email: '',
-        service: 'invalid-service',
-        projectOverview: 'Short',
+        services: ['brand-strategy', 'linkedin-management'],
+        projectOverview: 'Looking to grow executive presence and B2B inbound on LinkedIn.',
+        currency: 'USD',
+        budget: 'open-to-recommendations',
+        fullName: 'Claire Bennett',
+        email: 'claire@northstar.co',
+        phone: '',
       },
     })
     const res = createMockResponse()
     await handleContactRequest(req, res)
     const data = res.getJson()
 
-    assert(res.statusCode === 422, 'Test 2.1: Missing required fields returns HTTP 422')
-    assert(data?.success === false, 'Test 2.2: Returns success=false')
-    assert(!!data?.fieldErrors?.fullName, 'Test 2.3: Flags fullName error')
-    assert(!!data?.fieldErrors?.email, 'Test 2.4: Flags email error')
-    assert(!!data?.fieldErrors?.projectOverview, 'Test 2.5: Flags projectOverview error')
+    assert(res.statusCode === 200, 'Test 2.1: Email-only submission returns HTTP 200')
+    assert(data?.success === true, 'Test 2.2: Email-only submission succeeds')
   }
 
-  // 3. Invalid Email Format
+  // 3. Phone-Only Submission (no email, optional budget omitted -> defaults to not-decided)
   {
     const req = createMockRequest({
       ip: '10.0.0.3',
       body: {
-        fullName: 'Jordan Bell',
-        email: 'not-an-email-address',
-        service: 'explainer-video',
-        projectOverview: 'A technical explainer video for our distributed consensus architecture.',
+        services: ['cgi-3d-animation', 'ai-video-creation'],
+        fullName: 'Rohan Kapoor',
+        email: '',
+        phone: '+91 99887 76655',
       },
     })
     const res = createMockResponse()
     await handleContactRequest(req, res)
     const data = res.getJson()
 
-    assert(res.statusCode === 422, 'Test 3.1: Invalid email returns HTTP 422')
-    assert(!!data?.fieldErrors?.email, 'Test 3.2: Rejects malformed email string')
+    assert(res.statusCode === 200, 'Test 3.1: Phone-only submission returns HTTP 200')
+    assert(data?.success === true, 'Test 3.2: Phone-only submission succeeds without email or budget')
   }
 
-  // 4. Invalid Service Value
+  // 4. Empty Required Name & Missing Both Email and Phone -> HTTP 422
   {
     const req = createMockRequest({
       ip: '10.0.0.4',
       body: {
-        fullName: 'Elena Rostova',
-        email: 'elena@brand.com',
-        service: 'unsupported-service-category',
-        projectOverview: 'Looking for general creative production services.',
+        services: ['content-creation'],
+        fullName: '',
+        email: '',
+        phone: '',
       },
     })
     const res = createMockResponse()
     await handleContactRequest(req, res)
     const data = res.getJson()
 
-    assert(res.statusCode === 422, 'Test 4.1: Unknown service option returns HTTP 422')
-    assert(!!data?.fieldErrors?.service, 'Test 4.2: Flags invalid service field error')
+    assert(res.statusCode === 422, 'Test 4.1: Empty name & missing contact method returns HTTP 422')
+    assert(data?.success === false, 'Test 4.2: Returns success=false')
+    assert(!!data?.fieldErrors?.fullName, 'Test 4.3: Flags missing fullName error')
+    assert(!!data?.fieldErrors?.email, 'Test 4.4: Flags missing contact method error')
   }
 
-  // 5. Oversized Request Body (>50 KB)
+  // 5. Invalid Email & Invalid Phone Format -> HTTP 422
   {
-    const giantString = 'A'.repeat(60 * 1024) // 60 KB
     const req = createMockRequest({
       ip: '10.0.0.5',
+      body: {
+        services: ['digital-campaigns'],
+        fullName: 'Jordan Bell',
+        email: 'not-an-email-address',
+        phone: '123',
+      },
+    })
+    const res = createMockResponse()
+    await handleContactRequest(req, res)
+    const data = res.getJson()
+
+    assert(res.statusCode === 422, 'Test 5.1: Invalid email and phone return HTTP 422')
+    assert(!!data?.fieldErrors?.email, 'Test 5.2: Rejects malformed email string')
+    assert(!!data?.fieldErrors?.phone, 'Test 5.3: Rejects invalid phone number')
+  }
+
+  // 6. Empty or Invalid Service Selection -> HTTP 422
+  {
+    const req = createMockRequest({
+      ip: '10.0.0.6',
+      body: {
+        services: ['unsupported-service-category'],
+        fullName: 'Elena Rostova',
+        email: 'elena@brand.com',
+      },
+    })
+    const res = createMockResponse()
+    await handleContactRequest(req, res)
+    const data = res.getJson()
+
+    assert(res.statusCode === 422, 'Test 6.1: Unknown service option returns HTTP 422')
+    assert(
+      Object.keys(data?.fieldErrors || {}).some((k) => k.startsWith('services')),
+      'Test 6.2: Flags invalid services field error',
+    )
+  }
+
+  // 7. Oversized Request Body (>50 KB)
+  {
+    const giantString = 'A'.repeat(60 * 1024)
+    const req = createMockRequest({
+      ip: '10.0.0.7',
       rawBody: JSON.stringify({
+        services: ['video-production'],
         fullName: 'Bot User',
         email: 'bot@spam.com',
-        service: 'product-demo-video',
         projectOverview: giantString,
       }),
     })
@@ -206,39 +244,18 @@ async function runTests() {
     await handleContactRequest(req, res)
     const data = res.getJson()
 
-    assert(res.statusCode === 413, 'Test 5.1: Request exceeding 50 KB returns HTTP 413 Payload Too Large')
-    assert(data?.error?.includes('too large'), 'Test 5.2: Returns explicit size rejection error')
+    assert(res.statusCode === 413, 'Test 7.1: Request exceeding 50 KB returns HTTP 413 Payload Too Large')
+    assert(data?.error?.includes('too large'), 'Test 7.2: Returns explicit size rejection error')
   }
 
-  // 6. Invalid Website URL
+  // 8. Honeypot Spam Trap
   {
     const req = createMockRequest({
-      ip: '10.0.0.6',
+      ip: '10.0.0.8',
       body: {
-        fullName: 'Marcus Shaw',
-        email: 'marcus@corp.com',
-        service: 'brand-film',
-        websiteUrl: 'not_a_valid_url_at_all',
-        projectOverview: 'A brand film celebrating our 10-year company founding milestone.',
-      },
-    })
-    const res = createMockResponse()
-    await handleContactRequest(req, res)
-    const data = res.getJson()
-
-    assert(res.statusCode === 422, 'Test 6.1: Invalid website URL returns HTTP 422')
-    assert(!!data?.fieldErrors?.websiteUrl, 'Test 6.2: Flags websiteUrl format error')
-  }
-
-  // 7. Honeypot Spam Trap
-  {
-    const req = createMockRequest({
-      ip: '10.0.0.7',
-      body: {
+        services: ['other-services'],
         fullName: 'Spam Bot 3000',
         email: 'spammer@botnet.xyz',
-        service: 'commercials',
-        projectOverview: 'Buy our fake products right now.',
         honeypot: 'Automated spam payload filling hidden field',
       },
     })
@@ -246,11 +263,11 @@ async function runTests() {
     await handleContactRequest(req, res)
     const data = res.getJson()
 
-    assert(res.statusCode === 400, 'Test 7.1: Honeypot trap triggers HTTP 400 rejection')
-    assert(data?.error?.includes('spam'), 'Test 7.2: Rejection message cites spam filter')
+    assert(res.statusCode === 400, 'Test 8.1: Honeypot trap triggers HTTP 400 rejection')
+    assert(data?.error?.includes('spam'), 'Test 8.2: Rejection message cites spam filter')
   }
 
-  // 8. Rate Limiting Enforcement (Max 5 requests per 15 mins)
+  // 9. Rate Limiting Enforcement (Max 5 requests per 15 mins)
   {
     const testIp = '192.168.100.99'
     let rateLimited = false
@@ -259,10 +276,9 @@ async function runTests() {
       const req = createMockRequest({
         ip: testIp,
         body: {
+          services: ['social-media-management'],
           fullName: `Requester ${i}`,
           email: `requester${i}@example.com`,
-          service: 'product-demo-video',
-          projectOverview: 'Rapid sequential submissions to test rate limiter.',
         },
       })
       const res = createMockResponse()
@@ -273,19 +289,21 @@ async function runTests() {
       }
     }
 
-    assert(rateLimited, 'Test 8.1: Rate limiting triggers HTTP 429 after 5 requests from same IP')
+    assert(rateLimited, 'Test 9.1: Rate limiting triggers HTTP 429 after 5 requests from same IP')
   }
 
-  // 9. Contact Context Query Parameter Mapping
+  // 10. Contact Context Query Parameter Mapping
   {
-    assert(mapQueryToService('product-demo-video') === 'product-demo-video', 'Test 9.1: Maps product-demo-video')
-    assert(mapQueryToService('product-demos') === 'product-demo-video', 'Test 9.2: Maps product-demos alias')
-    assert(mapQueryToService('explainers') === 'explainer-video', 'Test 9.3: Maps explainers alias')
-    assert(mapQueryToService('commercials') === 'promotional-advertising', 'Test 9.4: Maps commercials alias')
-    assert(mapQueryToService('advertising') === 'promotional-advertising', 'Test 9.5: Maps advertising alias')
-    assert(mapQueryToService('product-launch') === 'product-launch-video', 'Test 9.6: Maps product-launch alias')
-    assert(mapQueryToService('brand-films') === 'brand-film', 'Test 9.7: Maps brand-films alias')
-    assert(mapQueryToService('unknown-random-query') === undefined, 'Test 9.8: Rejects unknown query string')
+    assert(mapQueryToService('social-management') === 'social-media-management', 'Test 10.1: Maps social-management')
+    assert(mapQueryToService('instagram-growth') === 'instagram-growth', 'Test 10.2: Maps instagram-growth')
+    assert(mapQueryToService('linkedin-management') === 'linkedin-management', 'Test 10.3: Maps linkedin-management')
+    assert(mapQueryToService('content-creation') === 'content-creation', 'Test 10.4: Maps content-creation')
+    assert(mapQueryToService('video-production') === 'video-production', 'Test 10.5: Maps video-production')
+    assert(mapQueryToService('cgi') === 'cgi-3d-animation', 'Test 10.6: Maps cgi alias')
+    assert(mapQueryToService('ai-video') === 'ai-video-creation', 'Test 10.7: Maps ai-video alias')
+    assert(mapQueryToService('brand-strategy') === 'brand-strategy', 'Test 10.8: Maps brand-strategy')
+    assert(mapQueryToService('digital-campaigns') === 'digital-campaigns', 'Test 10.9: Maps digital-campaigns')
+    assert(mapQueryToService('unknown-random-query') === undefined, 'Test 10.10: Rejects unknown query string')
   }
 
   console.log('\n------------------------------------------------------')

@@ -4,7 +4,7 @@ import {
   generateReferenceId,
   dispatchInquiryEmail,
 } from '../../../../server/contactHandler'
-import { contactFormSchema } from '@/schemas/contact'
+import { contactFormSchema, normalizeContactPayload } from '@/schemas/contact'
 import { recordInquiryToExcel } from '@/lib/excelHandler'
 
 const MAX_PAYLOAD_SIZE = 50 * 1024 // 50 KB
@@ -78,12 +78,7 @@ export async function POST(req: NextRequest) {
       ? (parsedJson as Record<string, unknown>)
       : {}
 
-  const payloadToValidate = {
-    budget: 'not-decided',
-    timeline: 'flexible',
-    contactMethod: 'email',
-    ...rawPayload,
-  }
+  const payloadToValidate = normalizeContactPayload(rawPayload)
 
   const validationResult = contactFormSchema.safeParse(payloadToValidate)
   if (!validationResult.success) {
