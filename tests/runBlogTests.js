@@ -194,6 +194,22 @@ assert(
   'Payload importMap includes BlocksFeatureClient, TableFeatureClient, and FixedToolbarFeatureClient',
 )
 
+const tocField = Posts.fields.find((f) => 'name' in f && f.name === 'showTableOfContents')
+assert(
+  Boolean(tocField && tocField.type === 'checkbox' && tocField.defaultValue === false),
+  'Posts defines showTableOfContents checkbox defaulting to false',
+)
+assert(mapped.showTableOfContents === false, 'mapPayloadPostToFrontend defaults showTableOfContents to false')
+assert(
+  mapPayloadPostToFrontend({
+    id: 10,
+    title: 'Editorial Test',
+    slug: 'editorial-test',
+    showTableOfContents: true,
+  }).showTableOfContents === true,
+  'mapPayloadPostToFrontend preserves showTableOfContents=true when enabled',
+)
+
 console.log('\n------------------------------------------------------')
 console.log(`Results: ${passed} passed, ${failed} failed`)
 console.log('======================================================\n')

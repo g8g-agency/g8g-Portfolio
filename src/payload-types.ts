@@ -437,6 +437,10 @@ export interface Post {
    * Auto-calculated from content (~200 wpm) unless manually overridden.
    */
   readingTimeMinutes?: number | null;
+  /**
+   * Optional. When checked, displays an automatic Table of Contents from H2 and H3 headings.
+   */
+  showTableOfContents?: boolean | null;
   relatedPosts?: (number | Post)[] | null;
   seo?: {
     title?: string | null;
@@ -772,6 +776,7 @@ export interface PostsSelect<T extends boolean = true> {
   featuredImageHeight?: T;
   featuredVideo?: T;
   readingTimeMinutes?: T;
+  showTableOfContents?: T;
   relatedPosts?: T;
   seo?:
     | T

@@ -96,8 +96,9 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
     SITE_URL,
   )
 
-  const toc = extractTocFromLexical(post.content)
-  const hasToc = toc.headings.length > 0
+  const showToc = Boolean(post.showTableOfContents)
+  const toc = showToc ? extractTocFromLexical(post.content) : null
+  const hasToc = Boolean(toc && toc.headings.length > 0)
 
   return (
     <main id="main-content" className="pt-20 bg-white flex-1 py-6 sm:py-10">
@@ -118,7 +119,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
         <article className="min-w-0">
           <BlogArticleHeader post={post} />
 
-          {hasToc && (
+          {hasToc && toc && (
             <BlogTableOfContents
               headings={toc.headings}
               sections={toc.sections}
@@ -183,7 +184,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
           <BlogRelatedPosts posts={post.relatedPosts} />
         </article>
 
-        {hasToc && (
+        {hasToc && toc && (
           <BlogTableOfContents
             headings={toc.headings}
             sections={toc.sections}
