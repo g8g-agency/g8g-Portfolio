@@ -1,4 +1,5 @@
 import React from 'react'
+import { extractTocFromLexical } from '@/lib/cms/blogToc'
 import {
   BlogEditorialBlock,
   LexicalUploadFigure,
@@ -81,12 +82,15 @@ export function BlogRichText({ content }: { content: unknown }) {
   const blocks = Array.isArray(root?.children) ? root.children : []
   if (blocks.length === 0) return null
 
+  const { headingIdByBlockIndex } = extractTocFromLexical(content)
+
   return (
     <div className="mt-8 space-y-5 text-[15px] sm:text-base leading-[1.7] text-[#4A4A52]">
       {blocks.map((node, idx) => {
         const key = `block-${idx}`
 
         if (node.type === 'heading') {
+          const headingId = headingIdByBlockIndex[idx]
           const Tag =
             node.tag === 'h3' || node.tag === 'h4'
               ? node.tag
@@ -95,7 +99,8 @@ export function BlogRichText({ content }: { content: unknown }) {
             return (
               <h2
                 key={key}
-                className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] leading-[1.25] text-[#111111] pt-4"
+                id={headingId}
+                className="font-display text-xl sm:text-2xl font-semibold tracking-[-0.02em] leading-[1.25] text-[#111111] pt-4 scroll-mt-24 sm:scroll-mt-28"
               >
                 {renderInlineChildren(node.children, key)}
               </h2>
@@ -104,7 +109,8 @@ export function BlogRichText({ content }: { content: unknown }) {
           return (
             <h3
               key={key}
-              className="font-display text-lg font-semibold tracking-[-0.015em] leading-[1.3] text-[#111111] pt-3"
+              id={headingId}
+              className="font-display text-lg font-semibold tracking-[-0.015em] leading-[1.3] text-[#111111] pt-3 scroll-mt-24 sm:scroll-mt-28"
             >
               {renderInlineChildren(node.children, key)}
             </h3>

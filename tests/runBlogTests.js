@@ -10,6 +10,7 @@ import {
   normalizeBlogSlug,
 } from '../src/lib/cms/blogValidation.ts'
 import { mapPayloadPostToFrontend } from '../src/lib/cms/blog.ts'
+import { extractTocFromLexical, slugifyHeading } from '../src/lib/cms/blogToc.ts'
 import { Posts } from '../src/collections/Posts.ts'
 import { BlogCategories } from '../src/collections/BlogCategories.ts'
 import { getBlogPostingSchema, getBlogCollectionSchema } from '../src/lib/structuredData.ts'
@@ -145,6 +146,53 @@ assert(colSchema['@type'] === 'CollectionPage', 'Generates CollectionPage schema
 
 const sitemapEntries = await sitemap()
 assert(sitemapEntries.some((e) => e.url === 'https://www.g8g.agency/blog'), 'Sitemap includes /blog')
+
+// 7. Automatic Table of Contents & Lexical ImportMap
+console.log('\n--- 7. Automatic Table of Contents & Lexical ImportMap ---')
+assert(slugifyHeading('1. AI & CGI: Guide (2027)!') === '1-ai-cgi-guide-2027', 'Generates URL-safe heading anchors')
+
+const tocLexical = {
+  root: {
+    children: [
+      { type: 'paragraph', children: [{ type: 'text', text: 'Intro text' }] },
+      { type: 'heading', tag: 'h2', children: [{ type: 'text', text: 'Overview' }] },
+      { type: 'heading', tag: 'h3', children: [{ type: 'text', text: 'Core Setup' }] },
+      { type: 'heading', tag: 'h2', children: [{ type: 'text', text: 'Overview' }] },
+      { type: 'heading', tag: 'h4', children: [{ type: 'text', text: 'Ignored H4' }] },
+    ],
+  },
+}
+const tocResult = extractTocFromLexical(tocLexical)
+assert(tocResult.headings.length === 3, 'Extracts only H2 and H3 headings (3 total)')
+assert(
+  tocResult.sections.length === 2 &&
+    tocResult.sections[0].children.length === 1 &&
+    tocResult.sections[0].children[0].id === 'core-setup',
+  'Nests H3 headings under preceding H2',
+)
+assert(
+  tocResult.headings[0].id === 'overview' && tocResult.headings[2].id === 'overview-2',
+  'Deduplicates identical heading IDs deterministically',
+)
+assert(
+  tocResult.headingIdByBlockIndex[1] === 'overview' &&
+    tocResult.headingIdByBlockIndex[2] === 'core-setup',
+  'Maps heading IDs by block index for BlogRichText',
+)
+
+const emptyToc = extractTocFromLexical({ root: { children: [{ type: 'paragraph', children: [] }] } })
+assert(emptyToc.headings.length === 0 && emptyToc.sections.length === 0, 'Handles empty heading sets cleanly')
+
+const importMapSrc = fs.readFileSync(
+  path.join(ROOT_DIR, 'src', 'app', '(payload)', 'admin', 'importMap.js'),
+  'utf-8',
+)
+assert(
+  importMapSrc.includes('BlocksFeatureClient') &&
+    importMapSrc.includes('TableFeatureClient') &&
+    importMapSrc.includes('FixedToolbarFeatureClient'),
+  'Payload importMap includes BlocksFeatureClient, TableFeatureClient, and FixedToolbarFeatureClient',
+)
 
 console.log('\n------------------------------------------------------')
 console.log(`Results: ${passed} passed, ${failed} failed`)
