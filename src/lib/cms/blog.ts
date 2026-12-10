@@ -29,6 +29,7 @@ export interface BlogPostItem {
   playbackId?: string
   videoUrl?: string
   readingTimeMinutes: number
+  showTableOfContents: boolean
   relatedPosts: BlogPostItem[]
   seoTitle?: string
   seoDescription?: string
@@ -166,6 +167,7 @@ export function mapPayloadPostToFrontend(
     playbackId,
     videoUrl,
     readingTimeMinutes: calculateReadingTimeFromLexical(doc.content, manualReadingTime),
+    showTableOfContents: Boolean(doc.showTableOfContents),
     relatedPosts,
     seoTitle: typeof seo.title === 'string' && seo.title ? seo.title : undefined,
     seoDescription:

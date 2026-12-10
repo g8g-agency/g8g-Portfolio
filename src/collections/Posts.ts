@@ -248,6 +248,16 @@ export const Posts: CollectionConfig = {
       },
     },
     {
+      name: 'showTableOfContents',
+      type: 'checkbox',
+      label: 'Show Table of Contents',
+      defaultValue: false,
+      admin: {
+        description: 'Optional. When checked, displays an automatic Table of Contents from H2 and H3 headings.',
+        position: 'sidebar',
+      },
+    },
+    {
       name: 'relatedPosts',
       type: 'relationship',
       relationTo: 'posts',
