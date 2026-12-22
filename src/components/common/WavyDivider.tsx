@@ -19,7 +19,7 @@ interface WavyDividerProps {
 export function WavyDivider({
   index = 0,
   className = '',
-  color = '#EE82FB',
+  color = 'var(--color-brand-orange)',
   contained = true,
 }: WavyDividerProps) {
   const uid = useId().replace(/:/g, '')

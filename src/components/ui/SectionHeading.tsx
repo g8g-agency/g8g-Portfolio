@@ -33,7 +33,7 @@ export function SectionHeading({
     <Tag
       id={id}
       className={clsx(
-        'font-display font-bold text-text-primary',
+        'font-display font-bold text-ink',
         sizes[size],
         className,
       )}

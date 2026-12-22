@@ -1,111 +1,181 @@
 'use client'
 
 import React from 'react'
-import { ArrowRight, Compass, FileText, Film, Share2 } from 'lucide-react'
+import { Compass, FileText, Film, Share2 } from 'lucide-react'
 import { PageContainer } from '../layout/PageContainer'
+import { BlurReveal } from '../motion/BlurReveal'
+import { TextReveal } from '../motion/TextReveal'
+import { MaskReveal } from '../motion/MaskReveal'
 
-const flowSteps = [
+interface ProcessStep {
+  step: string
+  name: string
+  description: string
+  image: string
+  imageAlt: string
+  icon: React.ComponentType<{ size?: number; className?: string }>
+}
+
+const PROCESS_STEPS: ProcessStep[] = [
   {
     step: '01',
-    name: 'Discover',
+    name: 'Discover & Brand Audit',
+    description:
+      'We study your audience, category competitors, Instagram and LinkedIn positioning, and commercial goals to establish a clear creative brief.',
+    image: '/images/showcase/studio-team-full.png',
+    imageAlt: 'G8G Media team collaborating on brand strategy and creative research',
     icon: Compass,
-    description: 'Align on audience, goals, industry context, and creative direction.',
   },
   {
     step: '02',
-    name: 'Develop',
+    name: 'Creative Direction & Scripting',
+    description:
+      'We shape the narrative concept, shot lists, scripts, visual references, and storyboards so every frame aligns with your brand identity.',
+    image: '/images/showcase/services-hero-camera.png',
+    imageAlt: 'Cinema camera rig prepared for G8G Media creative direction and filming',
     icon: FileText,
-    description: 'Shape the concept, script, visual references, and storyboard.',
   },
   {
     step: '03',
-    name: 'Produce',
+    name: 'Production, 3D CGI & AI Visuals',
+    description:
+      'From live-action brand films and product commercials to 3D CGI animation and AI-assisted visuals, we direct, shoot, edit, and grade in-house.',
+    image: '/images/showcase/hero-studio-orange.jpg',
+    imageAlt: 'G8G Media orange-lit creative production studio',
     icon: Film,
-    description: 'Film, animate, generate, edit, grade, and refine the visual story.',
   },
   {
     step: '04',
-    name: 'Deliver',
+    name: 'Deliver & Channel Growth',
+    description:
+      'We export platform-ready masters for web, paid campaigns, Instagram Reels, and LinkedIn, supporting consistent publishing and brand growth.',
+    image: '/images/showcase/studio-team-animated.jpg',
+    imageAlt: 'G8G Media creative production and social media delivery workflow',
     icon: Share2,
-    description: 'Export approved assets in the agreed formats for web, ads, and social.',
   },
 ]
 
 /**
- * ProcessStrip – Services Flow Banner:
- * - Heading: "From Brief to Brand Growth."
- * - 4 concise stages: Discover, Develop, Produce, Deliver
+ * ProcessStrip – Vertical timeline with alternating Info Card + Studio Image Card
+ * styled in the G8G Media warm cream, soft white, ink, and brand-orange system.
  */
 export function ProcessStrip() {
   return (
     <section
       id="pipeline"
-      aria-label="Our Creative and Growth Process"
-      className="py-10 sm:py-14 md:py-16 bg-white overflow-hidden scroll-mt-24"
+      aria-labelledby="process-heading"
+      className="py-16 sm:py-24 bg-soft-white overflow-hidden scroll-mt-24"
     >
       <PageContainer>
-        {/* Banner Card Container with soft surface & rounded-3xl */}
-        <div className="relative rounded-2xl sm:rounded-3xl p-6 sm:p-10 md:p-12 bg-bg-subtle border border-border-subtle shadow-sm">
-          {/* Eyebrow & Headline */}
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-10 pb-6 border-b border-border-subtle">
-            <div>
-              <div className="flex items-center gap-2 font-display text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-text-primary/75 mb-2">
-                <span className="w-3.5 h-[2px] bg-text-primary" />
-                <span>THE PROCESS</span>
-              </div>
-              <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-text-primary tracking-tight leading-tight">
-                From Brief to Brand Growth.
-              </h2>
-            </div>
+        {/* Centered Section Intro */}
+        <div className="mx-auto max-w-2xl text-center mb-12 sm:mb-16">
+          <BlurReveal y={14} blur={6}>
+            <span className="inline-flex items-center gap-2 rounded-full border border-border-warm bg-cream px-4 py-1.5 font-body text-label font-bold uppercase tracking-[0.16em] text-brand-burnt">
+              <span className="h-1.5 w-1.5 rounded-full bg-brand-orange" aria-hidden="true" />
+              Our Process
+            </span>
+          </BlurReveal>
 
-            <p className="text-xs sm:text-sm text-text-muted max-w-sm leading-relaxed">
-              A focused four-stage workflow that keeps every project aligned on strategy, creative craft, and intended channels.
+          <TextReveal
+            id="process-heading"
+            as="h2"
+            segments={[
+              { text: 'Brief To' },
+              { text: 'Growth', className: 'text-brand-orange' },
+            ]}
+            className="mt-4 font-display text-display-xl font-bold tracking-[-0.02em] text-ink leading-[0.98]"
+          />
+
+          <BlurReveal delay={0.14} y={16} blur={6}>
+            <p className="mt-3.5 font-body text-sm sm:text-base text-warm-grey leading-relaxed">
+              A structured four-stage creative production and social media workflow designed
+              for clarity, visual craft, and consistent brand presence.
             </p>
-          </div>
+          </BlurReveal>
+        </div>
 
-          {/* 4 Connected Flow Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 relative">
-            {flowSteps.map((item, index) => {
+        {/* Vertical Timeline */}
+        <div className="relative mx-auto max-w-5xl">
+          {/* Center vertical timeline rail (desktop) */}
+          <div
+            className="hidden md:block absolute left-1/2 top-8 bottom-8 w-[2px] -translate-x-1/2 bg-border-warm"
+            aria-hidden="true"
+          />
+
+          <div className="flex flex-col gap-10 sm:gap-12 md:gap-14">
+            {PROCESS_STEPS.map((item, idx) => {
               const Icon = item.icon
-              const isLast = index === flowSteps.length - 1
+              const infoFirstOnDesktop = idx % 2 === 0
+
+              const infoCard = (
+                <BlurReveal delay={0.04} y={24} blur={8}>
+                  <div className="relative overflow-hidden rounded-2xl border border-border-warm bg-white p-6 sm:p-8 shadow-card transition-shadow duration-300 hover:shadow-card-hover">
+                    {/* Subtle oversized step number */}
+                    <span
+                      className="pointer-events-none select-none absolute top-3 right-5 font-metric text-6xl sm:text-7xl font-extrabold text-cream leading-none"
+                      aria-hidden="true"
+                    >
+                      {item.step}
+                    </span>
+
+                    <div className="relative z-10">
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-orange text-white shadow-sm">
+                          <Icon size={20} aria-hidden="true" />
+                        </div>
+                        <span className="md:hidden font-body text-xs font-bold uppercase tracking-[0.14em] text-brand-burnt">
+                          Step {item.step}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-5 font-display text-2xl sm:text-[28px] font-bold text-ink leading-[1.06] tracking-[-0.015em]">
+                        {item.name}
+                      </h3>
+
+                      <p className="mt-2.5 font-body text-sm sm:text-[15px] text-warm-grey leading-relaxed">
+                        {item.description}
+                      </p>
+                    </div>
+                  </div>
+                </BlurReveal>
+              )
+
+              const imageCard = (
+                <MaskReveal delay={0.1}>
+                  <div className="group overflow-hidden rounded-2xl border border-border-warm bg-cream shadow-card aspect-[16/10]">
+                    <img
+                      src={item.image}
+                      alt={item.imageAlt}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    />
+                  </div>
+                </MaskReveal>
+              )
 
               return (
                 <div
                   key={item.step}
-                  className="relative p-5 sm:p-6 rounded-xl sm:rounded-2xl bg-white border border-neutral-200 shadow-sm hover:shadow-md hover:border-[#D659E8]/50 transition-all duration-200 flex flex-col justify-between group"
+                  className="relative grid grid-cols-1 md:grid-cols-[1fr_48px_1fr] items-center gap-5 md:gap-6"
                 >
-                  <div>
-                    {/* Step number badge & icon */}
-                    <div className="flex items-center justify-between mb-4">
-                      <span className="inline-flex items-center justify-center font-display text-xs font-bold px-2.5 py-1 rounded-full bg-[#EE82FB]/30 text-[#111111] border border-[#EE82FB]">
-                        Stage {item.step}
-                      </span>
-
-                      <div className="w-8 h-8 rounded-full bg-neutral-100 flex items-center justify-center text-[#111111] group-hover:bg-[#EE82FB] transition-colors">
-                        <Icon size={15} />
-                      </div>
-                    </div>
-
-                    {/* Step Title */}
-                    <h3 className="font-display text-base sm:text-lg font-bold text-[#111111] mb-2 leading-snug">
-                      {item.name}
-                    </h3>
-
-                    {/* Description */}
-                    <p className="text-xs sm:text-[13px] leading-relaxed text-[#52525B] font-normal">
-                      {item.description}
-                    </p>
+                  {/* Left Slot */}
+                  <div className={infoFirstOnDesktop ? 'md:order-1' : 'md:order-3'}>
+                    {infoCard}
                   </div>
 
-                  {/* Flow arrow for desktop */}
-                  {!isLast && (
-                    <div
-                      className="hidden lg:flex absolute -right-3 top-1/2 -translate-y-1/2 z-10 w-6 h-6 rounded-full bg-white border border-neutral-200 items-center justify-center text-neutral-400 shadow-sm pointer-events-none"
-                      aria-hidden="true"
-                    >
-                      <ArrowRight size={11} />
-                    </div>
-                  )}
+                  {/* Center Timeline Node */}
+                  <div
+                    className="hidden md:flex md:order-2 items-center justify-center relative z-10"
+                    aria-hidden="true"
+                  >
+                    <span className="h-4 w-4 rounded-full bg-brand-orange ring-4 ring-soft-white shadow-[0_0_0_4px_rgba(241,90,10,0.18)]" />
+                  </div>
+
+                  {/* Right Slot */}
+                  <div className={infoFirstOnDesktop ? 'md:order-3' : 'md:order-1'}>
+                    {imageCard}
+                  </div>
                 </div>
               )
             })}

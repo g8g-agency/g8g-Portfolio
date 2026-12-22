@@ -4,6 +4,8 @@ import React from 'react'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { PageContainer } from '../layout/PageContainer'
+import { BlurReveal } from '../motion/BlurReveal'
+import { TextReveal } from '../motion/TextReveal'
 import { CONTACT_EMAIL } from '@/lib/siteConfig'
 
 interface ClosingCTAProps {
@@ -27,60 +29,60 @@ export function ClosingCTA({
   secondaryHref,
 }: ClosingCTAProps) {
   return (
-    <section className="py-12 md:py-16 bg-white relative overflow-hidden" aria-labelledby="cta-heading">
+    <section className="py-12 md:py-16 bg-soft-white relative overflow-hidden" aria-labelledby="cta-heading">
       <PageContainer>
-        {/* Main Gradient Card */}
-        <div
-          className="relative rounded-[28px] border border-lavender/25 overflow-hidden p-7 sm:p-10 md:p-12 shadow-card flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8"
-          style={{
-            background:
-              'linear-gradient(135deg, #FCE5F3 0%, #F5DDFB 50%, #FFE8E4 100%)',
-          }}
-        >
-          {/* Left: Headline + Body */}
-          <div className="flex flex-col items-start text-left relative z-10 max-w-2xl">
-            <h2
-              id="cta-heading"
-              className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-text-primary tracking-tight leading-[1.12] mb-3"
-            >
-              {headline}
-            </h2>
-
-            <p className="font-body text-text-muted text-sm md:text-[15px] leading-relaxed max-w-xl">
-              {supportingCopy}
-            </p>
-          </div>
-
-          {/* Right: Primary Button + Optional Secondary or Email Link */}
-          <div className="flex flex-col sm:flex-row lg:flex-col items-start lg:items-end gap-3.5 shrink-0 relative z-10 w-full sm:w-auto">
-            <Link
-              href={primaryHref}
-              className="inline-flex items-center justify-center gap-2 bg-dark-pill text-white font-display text-sm font-semibold px-7 py-3.5 rounded-full hover:bg-[#242429] active:scale-95 transition-all shadow-sm group w-full sm:w-auto"
-            >
-              <span>{primaryLabel}</span>
-              <ArrowRight
-                size={15}
-                className="transition-transform duration-200 group-hover:translate-x-1"
+        {/* Main Brand Gradient Banner */}
+        <BlurReveal y={24} blur={8}>
+          <div
+            className="relative rounded-[28px] border border-brand-burnt/20 bg-brand-hero overflow-hidden p-7 sm:p-10 md:p-12 shadow-card flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8"
+          >
+            {/* Left: Headline + Body */}
+            <div className="flex flex-col items-start text-left relative z-10 max-w-2xl">
+              <TextReveal
+                id="cta-heading"
+                as="h2"
+                segments={[{ text: headline }]}
+                className="font-display text-display-xl font-bold text-soft-white tracking-[-0.02em] leading-[0.98] mb-3"
               />
-            </Link>
 
-            {secondaryLabel && secondaryHref ? (
+              <BlurReveal delay={0.12} y={14} blur={6}>
+                <p className="font-body text-cream/90 text-sm md:text-base leading-relaxed max-w-xl">
+                  {supportingCopy}
+                </p>
+              </BlurReveal>
+            </div>
+
+            {/* Right: Primary Button + Optional Secondary or Email Link */}
+            <BlurReveal delay={0.18} y={14} blur={6} className="flex flex-col sm:flex-row lg:flex-col items-start lg:items-end gap-3.5 shrink-0 relative z-10 w-full sm:w-auto">
               <Link
-                href={secondaryHref}
-                className="font-body text-xs text-text-primary/80 hover:text-text-primary font-medium transition-colors underline decoration-black/25 underline-offset-4"
+                href={primaryHref}
+                className="inline-flex items-center justify-center gap-2 bg-ink text-soft-white font-body text-sm font-semibold px-7 py-3.5 rounded-full hover:bg-[#2A201B] active:scale-95 transition-all shadow-sm group w-full sm:w-auto"
               >
-                {secondaryLabel}
+                <span>{primaryLabel}</span>
+                <ArrowRight
+                  size={15}
+                  className="transition-transform duration-200 group-hover:translate-x-1"
+                />
               </Link>
-            ) : (
-              <a
-                href={`mailto:${CONTACT_EMAIL}`}
-                className="font-body text-xs text-text-muted hover:text-text-primary font-medium transition-colors underline decoration-black/25 underline-offset-4"
-              >
-                {CONTACT_EMAIL}
-              </a>
-            )}
+
+              {secondaryLabel && secondaryHref ? (
+                <Link
+                  href={secondaryHref}
+                  className="font-body text-xs text-cream/90 hover:text-white font-medium transition-colors underline decoration-cream/40 underline-offset-4"
+                >
+                  {secondaryLabel}
+                </Link>
+              ) : (
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="font-body text-xs text-cream/90 hover:text-white font-medium transition-colors underline decoration-cream/40 underline-offset-4"
+                >
+                  {CONTACT_EMAIL}
+                </a>
+              )}
+            </BlurReveal>
           </div>
-        </div>
+        </BlurReveal>
       </PageContainer>
     </section>
   )

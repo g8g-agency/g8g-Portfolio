@@ -1,9 +1,5 @@
-import React from 'react'
 import type { Metadata } from 'next'
-import { draftMode } from 'next/headers'
-import { WorkLandingView } from '@/components/portfolio/WorkLandingView'
-import { getProjectsForView } from '@/lib/cms/projects'
-import { getBreadcrumbSchema, getPortfolioCollectionSchema } from '@/lib/structuredData'
+import { redirect } from 'next/navigation'
 import { SITE_URL } from '@/lib/siteConfig'
 
 export const revalidate = 60
@@ -39,29 +35,6 @@ export const metadata: Metadata = {
   },
 }
 
-export default async function WorkPage() {
-  const origin = SITE_URL
-  const { isEnabled: isDraftPreview } = await draftMode()
-  const projects = await getProjectsForView({ includeDrafts: isDraftPreview })
-
-  const portfolioSchema = getPortfolioCollectionSchema(projects, origin)
-  const breadcrumbs = getBreadcrumbSchema(
-    [
-      { name: 'Home', path: '/' },
-      { name: 'Work', path: '/work' },
-    ],
-    origin,
-  )
-
-  return (
-    <main id="main-content" className="pt-20 bg-white">
-      {/* JSON-LD Structured Data (SEO + AEO Work Collection) */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify([portfolioSchema, breadcrumbs]) }}
-      />
-
-      <WorkLandingView projects={projects} />
-    </main>
-  )
+export default function WorkPage() {
+  redirect('/#work')
 }

@@ -7,10 +7,10 @@ import { FileText, Mail } from 'lucide-react'
 import { CONTACT_EMAIL } from '@/lib/siteConfig'
 
 const footerNav = [
-  { label: 'Work', to: '/work' },
-  { label: 'Services', to: '/services/video-production' },
+  { label: 'Work', to: '/#work' },
+  { label: 'Services', to: '/#services' },
   { label: 'Blog', to: '/blog' },
-  { label: 'About', to: '/about' },
+  { label: 'About', to: '/#about' },
   { label: 'Contact', to: '/contact' },
 ]
 
@@ -21,22 +21,18 @@ export function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="bg-white py-10 sm:py-14" role="contentinfo">
+    <footer className="bg-soft-white py-10 sm:py-14" role="contentinfo">
       <PageContainer>
         <div
-          className="relative overflow-hidden rounded-[28px] border border-[#EE82FB]/25 px-6 sm:px-10 lg:px-14 pt-10 sm:pt-12 pb-8 shadow-[0_12px_40px_rgba(238,130,251,0.12)]"
-          style={{
-            background:
-              'linear-gradient(135deg, #FDF2FA 0%, #FCE6F6 45%, #F8DBFA 100%)',
-          }}
+          className="relative overflow-hidden rounded-[28px] border border-border-warm px-6 sm:px-10 lg:px-14 pt-10 sm:pt-12 pb-8 shadow-card bg-cream-surface"
         >
-          {/* Soft ambient corner blobs */}
+          {/* Soft warm ambient corner highlights */}
           <div
-            className="pointer-events-none absolute -top-24 -right-20 w-72 h-72 rounded-full bg-[#FF8AE2]/25 blur-2xl"
+            className="pointer-events-none absolute -top-24 -right-20 w-72 h-72 rounded-full bg-brand-sunlight/15 blur-2xl"
             aria-hidden="true"
           />
           <div
-            className="pointer-events-none absolute -bottom-24 -left-16 w-72 h-72 rounded-full bg-[#EE82FB]/20 blur-2xl"
+            className="pointer-events-none absolute -bottom-24 -left-16 w-72 h-72 rounded-full bg-brand-orange/10 blur-2xl"
             aria-hidden="true"
           />
 
@@ -53,29 +49,29 @@ export function Footer() {
                   loading="lazy"
                 />
               </Link>
-              <p className="font-body text-sm text-text-muted leading-relaxed">
+              <p className="font-body text-sm text-warm-grey leading-relaxed">
                 G8G Media is a creative media and digital brand growth company helping brands build,
                 manage, and grow their online presence — part of{' '}
-                <span className="text-text-primary font-semibold">G8G Agency</span>.
+                <span className="text-ink font-semibold">G8G Agency</span>.
               </p>
             </div>
 
             {/* Middle: Explore */}
             <nav aria-label="Footer navigation">
-              <p className="font-display text-xs font-bold uppercase tracking-[0.18em] text-[#111111]">
+              <p className="font-body text-label font-bold uppercase tracking-[0.18em] text-ink">
                 Explore
               </p>
-              <div className="mt-1.5 mb-4 h-[2px] w-6 rounded-full bg-[#FF2E79]" aria-hidden="true" />
+              <div className="mt-1.5 mb-4 h-[2px] w-6 rounded-full bg-brand-orange" aria-hidden="true" />
               <ul className="flex flex-col gap-3" role="list">
                 {footerNav.map((link) => (
                   <li key={link.label}>
                     <Link
                       href={link.to}
-                      className="group flex items-center justify-between max-w-[200px] font-body text-sm font-medium text-text-primary/85 hover:text-accent transition-colors duration-200"
+                      className="group flex items-center justify-between max-w-[200px] font-body text-sm font-medium text-ink/85 hover:text-brand-orange transition-colors duration-200"
                     >
                       <span>{link.label}</span>
                       <span
-                        className="text-text-muted group-hover:text-accent transition-transform duration-200 group-hover:translate-x-0.5"
+                        className="text-warm-grey group-hover:text-brand-orange transition-transform duration-200 group-hover:translate-x-0.5"
                         aria-hidden="true"
                       >
                         &rarr;
@@ -88,25 +84,25 @@ export function Footer() {
 
             {/* Right: Connect */}
             <div>
-              <p className="font-display text-xs font-bold uppercase tracking-[0.18em] text-[#111111]">
+              <p className="font-body text-label font-bold uppercase tracking-[0.18em] text-ink">
                 Connect
               </p>
-              <div className="mt-1.5 mb-4 h-[2px] w-6 rounded-full bg-[#FF2E79]" aria-hidden="true" />
+              <div className="mt-1.5 mb-4 h-[2px] w-6 rounded-full bg-brand-orange" aria-hidden="true" />
               <div className="flex flex-col gap-3 max-w-[280px]">
                 <a
                   href={`mailto:${CONTACT_EMAIL}`}
                   aria-label="Email G8G Media"
-                  className="inline-flex items-center gap-2.5 rounded-full bg-white/80 hover:bg-white border border-white/80 px-4 py-2.5 font-body text-xs sm:text-sm font-medium text-text-primary shadow-sm transition-colors"
+                  className="inline-flex items-center gap-2.5 rounded-full bg-soft-white/90 hover:bg-white border border-border-warm px-4 py-2.5 font-body text-xs sm:text-sm font-medium text-ink shadow-sm transition-colors"
                 >
-                  <Mail size={14} className="text-text-muted shrink-0" aria-hidden="true" />
+                  <Mail size={14} className="text-brand-orange shrink-0" aria-hidden="true" />
                   <span className="truncate">{CONTACT_EMAIL}</span>
                 </a>
 
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2.5 rounded-full bg-white/80 hover:bg-white border border-white/80 px-4 py-2.5 font-body text-xs sm:text-sm font-medium text-text-primary shadow-sm transition-colors"
+                  className="inline-flex items-center gap-2.5 rounded-full bg-soft-white/90 hover:bg-white border border-border-warm px-4 py-2.5 font-body text-xs sm:text-sm font-medium text-ink shadow-sm transition-colors"
                 >
-                  <FileText size={14} className="text-text-muted shrink-0" aria-hidden="true" />
+                  <FileText size={14} className="text-brand-orange shrink-0" aria-hidden="true" />
                   <span>Project Inquiry Form &rarr;</span>
                 </Link>
               </div>
@@ -114,7 +110,7 @@ export function Footer() {
           </div>
 
           {/* Bottom row */}
-          <div className="relative z-10 pt-6 border-t border-[#111111]/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-text-muted">
+          <div className="relative z-10 pt-6 border-t border-ink/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-warm-grey">
             <p>&copy; {year} G8G Agency / G8G Media. All rights reserved.</p>
 
             <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[11px] font-medium uppercase tracking-wider text-text-muted">

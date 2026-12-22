@@ -1,7 +1,5 @@
-import React from 'react'
 import type { Metadata } from 'next'
-import { AboutLandingView } from '@/components/about/AboutLandingView'
-import { getOrganizationSchema, getBreadcrumbSchema } from '@/lib/structuredData'
+import { redirect } from 'next/navigation'
 import { SITE_URL } from '@/lib/siteConfig'
 
 export const metadata: Metadata = {
@@ -38,25 +36,5 @@ export const metadata: Metadata = {
 }
 
 export default function AboutPage() {
-  const origin = SITE_URL
-  const orgSchema = getOrganizationSchema(origin)
-  const breadcrumbs = getBreadcrumbSchema(
-    [
-      { name: 'Home', path: '/' },
-      { name: 'About', path: '/about' },
-    ],
-    origin,
-  )
-
-  return (
-    <main id="main-content" className="pt-20 bg-white">
-      {/* JSON-LD Structured Data (SEO + GEO Entity Architecture) */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify([orgSchema, breadcrumbs]) }}
-      />
-
-      <AboutLandingView />
-    </main>
-  )
+  redirect('/#about')
 }

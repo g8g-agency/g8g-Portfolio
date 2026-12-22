@@ -72,7 +72,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
   )
 
   return (
-    <main id="main-content" className="pt-16 bg-white flex-1">
+    <main id="main-content" className="pt-16 bg-soft-white flex-1">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

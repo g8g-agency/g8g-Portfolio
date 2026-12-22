@@ -18,17 +18,17 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 }
 
 const base =
-  'inline-flex items-center justify-center gap-2 font-display font-medium tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary rounded-full select-none whitespace-nowrap'
+  'inline-flex items-center justify-center gap-2 font-body font-semibold tracking-tight transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary rounded-full select-none whitespace-nowrap'
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    'bg-dark-pill text-white hover:bg-[#242429] active:bg-black shadow-pill',
+    'bg-ink text-soft-white hover:bg-[#2A201B] active:bg-ink shadow-pill',
   secondary:
-    'border border-border-subtle bg-white text-text-primary hover:border-text-primary hover:bg-bg-subtle active:bg-[#F2EFF4]',
+    'border border-border-warm bg-soft-white text-ink hover:border-ink hover:bg-cream active:bg-cream',
   accent:
-    'bg-accent text-white hover:bg-accent-hover active:bg-[#E0105C] shadow-pill',
+    'bg-brand-orange text-white hover:bg-brand-burnt active:bg-brand-burnt shadow-pill',
   text:
-    'text-text-primary hover:text-accent underline-offset-4 hover:underline p-0 bg-transparent rounded-none',
+    'text-ink hover:text-brand-orange underline-offset-4 hover:underline p-0 bg-transparent rounded-none',
 }
 
 const sizes: Record<ButtonSize, string> = {
