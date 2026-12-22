@@ -71,7 +71,8 @@ export function WorkLandingView({ projects }: WorkLandingViewProps) {
                 muted
                 loop
                 playsInline
-                preload="metadata"
+                preload="none"
+                poster="/images/showcase/terra-media.png"
                 onPlay={() => setPlaying(true)}
                 onPause={() => setPlaying(false)}
                 className="w-full h-full object-cover"

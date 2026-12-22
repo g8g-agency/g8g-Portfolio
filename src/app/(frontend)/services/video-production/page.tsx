@@ -11,16 +11,16 @@ import {
 import { SITE_URL } from '@/lib/siteConfig'
 
 export const metadata: Metadata = {
-  title: 'Video Production, CGI, AI Video & Brand Growth',
+  title: 'Commercial Video Production & Brand Films',
   description:
-    "Explore G8G Media's services: commercial video production, brand films, 3D CGI, AI video creation, content strategy, and Instagram & LinkedIn management.",
+    'Commercial video production company crafting brand films, product commercials, 3D CGI animation, and motion graphics for digital campaigns.',
   alternates: {
     canonical: `${SITE_URL}/services/video-production`,
   },
   openGraph: {
-    title: 'Video Production, CGI, AI Video & Brand Growth | G8G Media',
+    title: 'Commercial Video Production & Brand Films | G8G Media',
     description:
-      "Explore G8G Media's services: commercial video production, brand films, 3D CGI, AI video creation, content strategy, and Instagram & LinkedIn management.",
+      'Commercial video production company crafting brand films, product commercials, 3D CGI animation, and motion graphics for digital campaigns.',
     url: `${SITE_URL}/services/video-production`,
     images: [
       {
@@ -28,15 +28,15 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         type: 'image/png',
-        alt: 'G8G Media — Video Production, CGI, AI Video & Brand Growth',
+        alt: 'G8G Media — Commercial Video Production & Brand Films',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Video Production, CGI, AI Video & Brand Growth | G8G Media',
+    title: 'Commercial Video Production & Brand Films | G8G Media',
     description:
-      "Explore G8G Media's services: commercial video production, brand films, 3D CGI, AI video creation, content strategy, and Instagram & LinkedIn management.",
+      'Commercial video production company crafting brand films, product commercials, 3D CGI animation, and motion graphics for digital campaigns.',
     images: ['/g8g-media-logo.png'],
   },
 }
@@ -49,7 +49,8 @@ export default function VideoProductionPage() {
   const breadcrumbSchema = getBreadcrumbSchema(
     [
       { name: 'Home', path: '/' },
-      { name: 'Video Production & Brand Growth', path: '/services/video-production' },
+      { name: 'Services', path: '/services' },
+      { name: 'Video Production', path: '/services/video-production' },
     ],
     origin,
   )

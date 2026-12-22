@@ -42,8 +42,8 @@ export function getOrganizationSchema(origin: string = SITE_URL) {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     '@id': `${origin}/#organization`,
-    name: 'G8G Agency',
-    alternateName: ['G8G Media', 'G8G Creative Studio', 'G8G Production'],
+    name: 'G8G Media',
+    alternateName: ['G8G Agency', 'G8G Creative Studio'],
     url: origin,
     logo: {
       '@type': 'ImageObject',
@@ -55,7 +55,7 @@ export function getOrganizationSchema(origin: string = SITE_URL) {
     slogan: 'We Make Brands Impossible to Ignore.',
     email: CONTACT_EMAIL,
     description:
-      'G8G Agency is a creative enterprise with G8G Media as its creative media and digital brand growth division, delivering social media management (Instagram & LinkedIn), content creation, video production, CGI, animation, AI-assisted visuals, and brand strategy.',
+      'G8G Media (a division of G8G Agency) is a creative media and digital brand growth company delivering social media management (Instagram & LinkedIn), content creation, video production, CGI, animation, AI-assisted visuals, and brand strategy.',
     areaServed: [
       {
         '@type': 'AdministrativeArea',
@@ -82,12 +82,7 @@ export function getOrganizationSchema(origin: string = SITE_URL) {
         name: 'European Union',
       },
     ],
-    sameAs: [
-      'https://vimeo.com/g8gmedia',
-      'https://www.youtube.com/@g8gmedia',
-      'https://www.linkedin.com/company/g8g-media',
-      'https://twitter.com/g8gmedia',
-    ],
+    sameAs: ['https://www.instagram.com/g8gmedia/'],
     knowsAbout: [
       'Creative Video Production',
       'Commercial Advertising',
@@ -222,6 +217,47 @@ export function getVideoProductionServiceSchema(origin: string = SITE_URL) {
           },
         },
       ],
+    },
+  }
+}
+
+export interface DedicatedServiceSchemaInput {
+  slug: string
+  name: string
+  serviceType: string
+  description: string
+  deliverables: string[]
+}
+
+/**
+ * Generates Service JSON-LD for dedicated commercial service landing pages.
+ */
+export function getDedicatedServiceSchema(
+  service: DedicatedServiceSchemaInput,
+  origin: string = SITE_URL,
+) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${origin}/services/${service.slug}#service`,
+    name: service.name,
+    serviceType: service.serviceType,
+    url: `${origin}/services/${service.slug}`,
+    provider: {
+      '@id': `${origin}/#organization`,
+    },
+    description: service.description,
+    areaServed: 'Worldwide',
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: `${service.name} Deliverables`,
+      itemListElement: service.deliverables.map((item) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: item,
+        },
+      })),
     },
   }
 }

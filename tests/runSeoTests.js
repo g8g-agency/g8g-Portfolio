@@ -85,10 +85,15 @@ const sitemapEntries = await sitemap()
 const sitemapUrls = sitemapEntries.map((e) => e.url)
 assert(Array.isArray(sitemapEntries) && sitemapEntries.length >= 10, `Dynamic sitemap returns ${sitemapEntries.length} URLs`)
 
-// Check essential static routes (excluding redirecting /services)
+// Check essential static routes including Services Hub and dedicated service pages
 const essentialRoutes = [
   'https://www.g8g.agency/',
+  'https://www.g8g.agency/services',
   'https://www.g8g.agency/services/video-production',
+  'https://www.g8g.agency/services/social-media-management',
+  'https://www.g8g.agency/services/instagram-management',
+  'https://www.g8g.agency/services/linkedin-management',
+  'https://www.g8g.agency/services/ai-video-production',
   'https://www.g8g.agency/work',
   'https://www.g8g.agency/about',
   'https://www.g8g.agency/contact',
@@ -96,7 +101,6 @@ const essentialRoutes = [
 essentialRoutes.forEach((route) => {
   assert(sitemapUrls.includes(route), `Includes canonical route: ${route}`)
 })
-assert(!sitemapUrls.includes('https://www.g8g.agency/services'), 'Excludes redirecting /services URL from sitemap')
 assert(!sitemapUrls.some((u) => u.includes('g8g.media')), 'Excludes outdated g8g.media domain from sitemap')
 
 // Check published project slugs exist in sitemap
@@ -142,13 +146,18 @@ console.log('\n--- 4. Structured Data (JSON-LD) Schemas ---')
 const org = getOrganizationSchema('https://www.g8g.agency')
 assert(org['@context'] === 'https://schema.org', 'Organization context is schema.org')
 assert(org['@type'] === 'Organization', 'Organization @type is Organization')
-assert(org.name === 'G8G Agency', 'Brand name is accurately G8G Agency')
-assert(org.alternateName.includes('G8G Media'), 'Alternate name includes G8G Media')
+assert(org.name === 'G8G Media', 'Primary brand name is accurately G8G Media')
+assert(org.alternateName.includes('G8G Agency'), 'Alternate name includes G8G Agency')
 assert(org.slogan === 'We Make Brands Impossible to Ignore.', 'Organization slogan matches approved positioning')
 assert(!('priceRange' in org) && !('currenciesAccepted' in org) && !('paymentAccepted' in org), 'Organization excludes LocalBusiness-only pricing/payment fields')
 assert(!('address' in org), 'Organization excludes invalid Worldwide address')
 assert(!('founder' in org) && !('foundingDate' in org), 'Organization excludes unverified founder/foundingDate')
-assert(Array.isArray(org.sameAs) && !org.sameAs.some((u) => u.includes('shandilyaAdarsh')), 'Organization sameAs excludes personal GitHub profile')
+assert(
+  Array.isArray(org.sameAs) &&
+    org.sameAs.includes('https://www.instagram.com/g8gmedia/') &&
+    !org.sameAs.some((u) => u.includes('shandilyaAdarsh') || u.includes('linkedin.com') || u.includes('youtube.com')),
+  'Organization sameAs includes verified Instagram and excludes unverified profiles',
+)
 assert(Array.isArray(org.knowsAbout) && org.knowsAbout.includes('AI-Assisted Video Creation') && org.knowsAbout.includes('Instagram & LinkedIn Social Media Management'), 'Organization knowsAbout includes AI video and Instagram/LinkedIn management')
 assert(Array.isArray(org.areaServed) && org.areaServed.length >= 3, 'Organization specifies international geographic reach (GEO)')
 assert(org.hasOfferCatalog && org.hasOfferCatalog['@type'] === 'OfferCatalog', 'Organization declares rich OfferCatalog')
@@ -240,6 +249,7 @@ assert(notFoundSrc.includes('absolute:') && notFoundSrc.includes('index: false')
 for (const pageRel of [
   'about/page.tsx',
   'contact/page.tsx',
+  'services/page.tsx',
   'services/video-production/page.tsx',
   'work/page.tsx',
 ]) {
@@ -247,8 +257,12 @@ for (const pageRel of [
   assert(src.includes('images:') && src.includes('twitter:'), `${pageRel} defines explicit Open Graph images and Twitter metadata`)
 }
 
-const servicesSrc = fs.readFileSync(path.join(ROOT_DIR, 'src', 'app', '(frontend)', 'services', 'video-production', 'page.tsx'), 'utf-8')
-assert(!servicesSrc.includes("path: '/services'"), 'Services breadcrumb uses canonical non-redirecting path')
+const nextConfigSrc = fs.readFileSync(path.join(ROOT_DIR, 'next.config.js'), 'utf-8')
+assert(
+  nextConfigSrc.includes("value: 'g8g.agency'") && nextConfigSrc.includes('https://www.g8g.agency/:path*'),
+  'next.config.js configures permanent apex-to-www redirect preserving paths',
+)
+assert(!nextConfigSrc.includes("source: '/services'"), 'next.config.js no longer redirects /services away from Services Hub')
 
 const explorerSrc = fs.readFileSync(path.join(ROOT_DIR, 'src', 'components', 'portfolio', 'PortfolioExplorer.tsx'), 'utf-8')
 assert(explorerSrc.includes('<h2'), 'PortfolioExplorer provides h2 before h3 project cards')

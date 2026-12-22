@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect, useCallback } from 'react'
 import Link from 'next/link'
-import Hls from 'hls.js'
+import type HlsType from 'hls.js'
 import {
   Play,
   Pause,
@@ -41,6 +41,7 @@ export interface VideoPlayerProps {
   caseStudyLabel?: string
   badgeLabel?: string
   showBadge?: boolean
+  priority?: boolean
 }
 
 /**
@@ -68,16 +69,21 @@ export function VideoPlayer({
   caseStudyLabel = 'Case Study',
   badgeLabel,
   showBadge = true,
+  priority = false,
 }: VideoPlayerProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
   const progressTrackRef = useRef<HTMLDivElement>(null)
   const hideControlsTimerRef = useRef<NodeJS.Timeout | null>(null)
-  const hlsRef = useRef<Hls | null>(null)
+  const hlsRef = useRef<HlsType | null>(null)
   const playerInitTimeRef = useRef<number>(Date.now())
   const lastMonitoredSrcRef = useRef<string | null>(null)
+  const isIntersectingRef = useRef<boolean>(priority)
 
-  const [isPlaying, setIsPlaying] = useState<boolean>(autoPlay)
+  const [shouldLoadMedia, setShouldLoadMedia] = useState<boolean>(priority)
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(false)
+  const [saveDataMode, setSaveDataMode] = useState<boolean>(false)
+  const [isPlaying, setIsPlaying] = useState<boolean>(false)
   const [isMuted, setIsMuted] = useState<boolean>(initialMuted)
   const [volume, setVolume] = useState<number>(initialMuted ? 0 : 1)
   const [currentTime, setCurrentTime] = useState<number>(0)
@@ -140,151 +146,186 @@ export function VideoPlayer({
       ? 'aspect-square'
       : ''
 
-  // ── HLS.js streaming lifecycle ──────────────────────────────────────────
+  const effectiveAutoPlay = autoPlay && !prefersReducedMotion && !saveDataMode
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const mq = window.matchMedia?.('(prefers-reduced-motion: reduce)')
+    if (mq) {
+      setPrefersReducedMotion(mq.matches)
+      const onChange = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches)
+      mq.addEventListener?.('change', onChange)
+      return () => mq.removeEventListener?.('change', onChange)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (typeof navigator === 'undefined') return
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection
+    if (conn) {
+      setSaveDataMode(Boolean(conn.saveData) || conn.effectiveType === '2g' || conn.effectiveType === 'slow-2g')
+    }
+  }, [])
+
+  // ── HLS.js streaming lifecycle (lazy-loaded on viewport/play) ───────────
   useEffect(() => {
     const video = videoRef.current
-    if (!video || !resolvedSrc || !isHls || hasError) return
+    if (!video || !resolvedSrc || !isHls || hasError || !shouldLoadMedia) return
 
+    let destroyed = false
     if (hlsRef.current) {
       hlsRef.current.destroy()
       hlsRef.current = null
     }
 
-    if (Hls.isSupported()) {
-      const hls = new Hls({
-        enableWorker: true,
-        // CRITICAL FOR QUALITY: Never cap rendition quality to CSS element dimensions!
-        // This ensures the pristine 4K/1080p master is preserved.
-        capLevelToPlayerSize: false,
-        startLevel: -1,
-        autoStartLoad: true,
-        maxMaxBufferLength: 15,
-        maxBufferSize: 15 * 1000 * 1000, // 15MB high-fidelity buffer (optimized for smooth multi-player scrolling)
-      })
+    const isCompactViewport = typeof window !== 'undefined' && window.innerWidth < 768
 
-      hlsRef.current = hls
-      hls.attachMedia(video)
+    import('hls.js')
+      .then(({ default: Hls }) => {
+        if (destroyed || !videoRef.current) return
 
-      if (lastMonitoredSrcRef.current !== resolvedSrc) {
-        const envKey = getMuxDataEnvKey()
-        attachMuxMonitor({
-          videoEl: video,
-          envKey,
-          hlsInstance: hls,
-          HlsConstructor: Hls,
-          metadata: buildMuxVideoMetadata({
-            envKey,
-            videoId,
-            playbackId,
-            title,
-            playerInitTime: playerInitTimeRef.current,
-          }),
-        })
-        lastMonitoredSrcRef.current = resolvedSrc
-      }
+        if (Hls.isSupported()) {
+          const hls = new Hls({
+            enableWorker: true,
+            capLevelToPlayerSize: isCompactViewport,
+            startLevel: -1,
+            autoStartLoad: true,
+            maxMaxBufferLength: isCompactViewport ? 8 : 12,
+            maxBufferSize: isCompactViewport ? 6 * 1000 * 1000 : 12 * 1000 * 1000,
+          })
 
-      hls.on(Hls.Events.MEDIA_ATTACHED, () => {
-        hls.loadSource(resolvedSrc)
-      })
+          hlsRef.current = hls
+          hls.attachMedia(video)
 
-      hls.on(Hls.Events.MANIFEST_PARSED, (_, data) => {
-        if (data.levels && data.levels.length > 0) {
-          const levels: QualityOption[] = [
-            { id: -1, label: 'Auto (Best Quality)' },
-            ...data.levels.map((lvl, index) => {
-              const height = lvl.height || 0
-              let label = `${height}p`
-              if (height >= 2160) label = '4K UHD (2160p)'
-              else if (height >= 1440) label = '2K QHD (1440p)'
-              else if (height >= 1080) label = '1080p Full HD'
-              else if (height >= 720) label = '720p HD'
-              return { id: index, label }
-            }),
-          ]
-          setQualityLevels(levels)
-        }
+          if (lastMonitoredSrcRef.current !== resolvedSrc) {
+            const envKey = getMuxDataEnvKey()
+            attachMuxMonitor({
+              videoEl: video,
+              envKey,
+              hlsInstance: hls,
+              HlsConstructor: Hls,
+              metadata: buildMuxVideoMetadata({
+                envKey,
+                videoId,
+                playbackId,
+                title,
+                playerInitTime: playerInitTimeRef.current,
+              }),
+            })
+            lastMonitoredSrcRef.current = resolvedSrc
+          }
 
-        if (autoPlay && !userPausedRef.current) {
-          const playPromise = video.play()
-          if (playPromise !== undefined) {
-            playPromise
-              .then(() => setIsPlaying(true))
-              .catch(() => {
-                if (!video.muted) {
-                  video.muted = true
-                  setIsMuted(true)
-                  video.play().catch(() => setIsPlaying(false))
-                } else {
-                  setIsPlaying(false)
-                }
-              })
+          hls.on(Hls.Events.MEDIA_ATTACHED, () => {
+            if (!destroyed) hls.loadSource(resolvedSrc)
+          })
+
+          hls.on(Hls.Events.MANIFEST_PARSED, (_, data) => {
+            if (destroyed) return
+            if (data.levels && data.levels.length > 0) {
+              const levels: QualityOption[] = [
+                { id: -1, label: 'Auto (Best Quality)' },
+                ...data.levels.map((lvl, index) => {
+                  const height = lvl.height || 0
+                  let label = `${height}p`
+                  if (height >= 2160) label = '4K UHD (2160p)'
+                  else if (height >= 1440) label = '2K QHD (1440p)'
+                  else if (height >= 1080) label = '1080p Full HD'
+                  else if (height >= 720) label = '720p HD'
+                  return { id: index, label }
+                }),
+              ]
+              setQualityLevels(levels)
+            }
+
+            if (effectiveAutoPlay && !userPausedRef.current && isIntersectingRef.current && !document.hidden) {
+              const playPromise = video.play()
+              if (playPromise !== undefined) {
+                playPromise
+                  .then(() => setIsPlaying(true))
+                  .catch(() => {
+                    if (!video.muted) {
+                      video.muted = true
+                      setIsMuted(true)
+                      video.play().catch(() => setIsPlaying(false))
+                    } else {
+                      setIsPlaying(false)
+                    }
+                  })
+              }
+            }
+          })
+
+          hls.on(Hls.Events.ERROR, (_, data) => {
+            if (data.fatal) {
+              switch (data.type) {
+                case Hls.ErrorTypes.NETWORK_ERROR:
+                  hls.startLoad()
+                  break
+                case Hls.ErrorTypes.MEDIA_ERROR:
+                  hls.recoverMediaError()
+                  break
+                default:
+                  hls.destroy()
+                  setHasError(true)
+                  break
+              }
+            }
+          })
+        } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+          video.src = resolvedSrc
+          if (lastMonitoredSrcRef.current !== resolvedSrc) {
+            const envKey = getMuxDataEnvKey()
+            attachMuxMonitor({
+              videoEl: video,
+              envKey,
+              metadata: buildMuxVideoMetadata({
+                envKey,
+                videoId,
+                playbackId,
+                title,
+                playerInitTime: playerInitTimeRef.current,
+              }),
+            })
+            lastMonitoredSrcRef.current = resolvedSrc
+          }
+          if (effectiveAutoPlay && !userPausedRef.current && isIntersectingRef.current && !document.hidden) {
+            const playPromise = video.play()
+            if (playPromise !== undefined) {
+              playPromise
+                .then(() => setIsPlaying(true))
+                .catch(() => {
+                  if (!video.muted) {
+                    video.muted = true
+                    setIsMuted(true)
+                    video.play().catch(() => setIsPlaying(false))
+                  } else {
+                    setIsPlaying(false)
+                  }
+                })
+            }
           }
         }
       })
-
-      hls.on(Hls.Events.ERROR, (_, data) => {
-        if (data.fatal) {
-          switch (data.type) {
-            case Hls.ErrorTypes.NETWORK_ERROR:
-              hls.startLoad()
-              break
-            case Hls.ErrorTypes.MEDIA_ERROR:
-              hls.recoverMediaError()
-              break
-            default:
-              hls.destroy()
-              setHasError(true)
-              break
-          }
+      .catch(() => {
+        if (!destroyed && video.canPlayType('application/vnd.apple.mpegurl')) {
+          video.src = resolvedSrc
         }
       })
 
-      return () => {
+    return () => {
+      destroyed = true
+      if (hlsRef.current) {
         detachMuxHls(video)
-        hls.destroy()
+        hlsRef.current.destroy()
         hlsRef.current = null
       }
-    } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-      // Native Apple HLS (Safari, iOS WebKit)
-      video.src = resolvedSrc
-      if (lastMonitoredSrcRef.current !== resolvedSrc) {
-        const envKey = getMuxDataEnvKey()
-        attachMuxMonitor({
-          videoEl: video,
-          envKey,
-          metadata: buildMuxVideoMetadata({
-            envKey,
-            videoId,
-            playbackId,
-            title,
-            playerInitTime: playerInitTimeRef.current,
-          }),
-        })
-        lastMonitoredSrcRef.current = resolvedSrc
-      }
-      if (autoPlay && !userPausedRef.current) {
-        const playPromise = video.play()
-        if (playPromise !== undefined) {
-          playPromise
-            .then(() => setIsPlaying(true))
-            .catch(() => {
-              if (!video.muted) {
-                video.muted = true
-                setIsMuted(true)
-                video.play().catch(() => setIsPlaying(false))
-              } else {
-                setIsPlaying(false)
-              }
-            })
-        }
-      }
     }
-  }, [resolvedSrc, isHls, autoPlay, hasError, videoId, playbackId, title])
+  }, [resolvedSrc, isHls, effectiveAutoPlay, hasError, shouldLoadMedia, videoId, playbackId, title])
 
   // ── Mux Data monitoring for non-HLS <video> & unmount cleanup ───────────
   useEffect(() => {
     const video = videoRef.current
-    if (!video || !isVideo || isHls || !resolvedSrc || hasError) return
+    if (!video || !isVideo || isHls || !resolvedSrc || hasError || !shouldLoadMedia) return
 
     if (lastMonitoredSrcRef.current !== resolvedSrc) {
       const envKey = getMuxDataEnvKey()
@@ -301,7 +342,7 @@ export function VideoPlayer({
       })
       lastMonitoredSrcRef.current = resolvedSrc
     }
-  }, [resolvedSrc, isVideo, isHls, hasError, videoId, playbackId, title])
+  }, [resolvedSrc, isVideo, isHls, hasError, shouldLoadMedia, videoId, playbackId, title])
 
   useEffect(() => {
     const video = videoRef.current
@@ -324,10 +365,18 @@ export function VideoPlayer({
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0]
-        if (!entry) return
+        if (!entry || !video) return
+
+        isIntersectingRef.current = entry.isIntersecting
 
         if (entry.isIntersecting) {
-          if (autoPlay && !userPausedRef.current) {
+          if (!shouldLoadMedia && effectiveAutoPlay) {
+            setShouldLoadMedia(true)
+          }
+          if (hlsRef.current) {
+            hlsRef.current.startLoad()
+          }
+          if (effectiveAutoPlay && !userPausedRef.current && !document.hidden && shouldLoadMedia) {
             const playPromise = video.play()
             if (playPromise !== undefined) {
               playPromise
@@ -344,26 +393,47 @@ export function VideoPlayer({
             }
           }
         } else {
-          // Off screen: immediately pause to free up GPU decoder threads
+          // Off screen: pause decoder & stop HLS segment buffering
           if (!video.paused) {
             video.pause()
             setIsPlaying(false)
           }
+          if (hlsRef.current) {
+            hlsRef.current.stopLoad()
+          }
         }
       },
       {
-        rootMargin: '120px 0px 120px 0px',
-        threshold: 0.1,
+        rootMargin: '250px 0px 250px 0px',
+        threshold: 0.05,
       },
     )
 
-    observer.observe(container)
-    return () => observer.disconnect()
-  }, [resolvedSrc, autoPlay, isVideo, hasError, isMuted])
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        if (!video.paused) {
+          video.pause()
+          setIsPlaying(false)
+        }
+        hlsRef.current?.stopLoad()
+      } else if (isIntersectingRef.current && effectiveAutoPlay && !userPausedRef.current && shouldLoadMedia) {
+        hlsRef.current?.startLoad()
+        video.play().catch(() => {})
+      }
+    }
 
-  // ── Track video progress & duration ─────────────────────────────────────
+    document.addEventListener('visibilitychange', handleVisibilityChange)
+    observer.observe(container)
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibilityChange)
+      observer.disconnect()
+    }
+  }, [resolvedSrc, effectiveAutoPlay, isVideo, hasError, isMuted, shouldLoadMedia])
+
+  // ── Track video progress & duration (skip re-renders while controls hidden) ──
   const handleTimeUpdate = () => {
     if (isScrubbing) return
+    if (!isHovered && !isFullscreen && !showSettingsMenu) return
     const video = videoRef.current
     if (!video) return
 
@@ -392,6 +462,15 @@ export function VideoPlayer({
       const video = videoRef.current
       if (!video || !isVideo) return
 
+      if (!shouldLoadMedia) {
+        userPausedRef.current = false
+        setShouldLoadMedia(true)
+        setIsPlaying(true)
+        setCenterAnimation('play')
+        setTimeout(() => setCenterAnimation(null), 550)
+        return
+      }
+
       if (video.paused || video.ended) {
         userPausedRef.current = false
         video
@@ -412,7 +491,7 @@ export function VideoPlayer({
         setTimeout(() => setCenterAnimation(null), 550)
       }
     },
-    [isVideo],
+    [isVideo, shouldLoadMedia],
   )
 
   // ── Mute / Unmute toggle ────────────────────────────────────────────────
@@ -672,12 +751,12 @@ export function VideoPlayer({
         {isVideo && resolvedSrc && !hasError ? (
           <video
             ref={videoRef}
-            src={!isHls ? resolvedSrc : undefined}
+            src={!isHls && shouldLoadMedia ? resolvedSrc : undefined}
             poster={resolvedPoster}
             playsInline
             loop={loop}
             muted={isMuted}
-            preload="auto"
+            preload={shouldLoadMedia ? 'metadata' : 'none'}
             onTimeUpdate={handleTimeUpdate}
             onLoadedMetadata={handleLoadedMetadata}
             onPlay={() => setIsPlaying(true)}

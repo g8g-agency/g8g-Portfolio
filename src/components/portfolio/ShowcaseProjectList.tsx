@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useRef, useEffect } from 'react'
+import React, { useRef, useEffect, useState } from 'react'
 import Link from 'next/link'
 import {
   motion,
@@ -211,18 +211,32 @@ function MuxTimedPreview({
           if (!isLoaded) {
             initHls()
           } else {
-            video.play().catch(() => {})
+            hlsInstance?.startLoad()
+            if (!document.hidden) {
+              video.play().catch(() => {})
+            }
           }
         } else {
           if (!video.paused) video.pause()
+          hlsInstance?.stopLoad()
         }
       },
-      { rootMargin: '200px 0px 200px 0px', threshold: 0.05 },
+      { rootMargin: '80px 0px 80px 0px', threshold: 0.1 },
     )
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        if (!video.paused) video.pause()
+        hlsInstance?.stopLoad()
+      }
+    }
+
+    document.addEventListener('visibilitychange', handleVisibilityChange)
     if (containerRef.current) observer.observe(containerRef.current)
 
     return () => {
       destroyed = true
+      document.removeEventListener('visibilitychange', handleVisibilityChange)
       observer.disconnect()
       video.removeEventListener('timeupdate', handleTimeUpdate)
       video.removeEventListener('ended', seekAndPlay)
@@ -240,10 +254,65 @@ function MuxTimedPreview({
         ref={videoRef}
         muted
         playsInline
-        preload="metadata"
+        preload="none"
         poster={poster}
         className={className || 'w-full h-full object-cover'}
         aria-label={alt || 'Video preview'}
+      />
+    </div>
+  )
+}
+
+function LazyLoopVideo({
+  src,
+  poster,
+  alt,
+  className,
+}: {
+  src: string
+  poster?: string
+  alt?: string
+  className?: string
+}) {
+  const containerRef = useRef<HTMLDivElement>(null)
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const [shouldLoad, setShouldLoad] = useState(false)
+
+  useEffect(() => {
+    const container = containerRef.current
+    if (!container) return
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0]
+        if (!entry) return
+        if (entry.isIntersecting) {
+          setShouldLoad(true)
+          if (videoRef.current && !document.hidden) {
+            videoRef.current.play().catch(() => {})
+          }
+        } else if (videoRef.current && !videoRef.current.paused) {
+          videoRef.current.pause()
+        }
+      },
+      { rootMargin: '80px 0px 80px 0px', threshold: 0.1 },
+    )
+    observer.observe(container)
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <div ref={containerRef} className="w-full h-full relative overflow-hidden">
+      <video
+        ref={videoRef}
+        src={shouldLoad ? src : undefined}
+        autoPlay={shouldLoad}
+        loop
+        muted
+        playsInline
+        preload="none"
+        poster={poster}
+        aria-label={alt || 'Video preview'}
+        className={className || 'w-full h-full object-cover'}
       />
     </div>
   )
@@ -267,8 +336,17 @@ function MediaPreview({
   className?: string
 }) {
   const resolvedPoster = poster || fallbackSrc
+  const [allowPreviewVideo, setAllowPreviewVideo] = useState(false)
 
-  if (playbackId) {
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+    const isDesktop = window.innerWidth >= 1024
+    setAllowPreviewVideo(isDesktop && !reducedMotion && !conn?.saveData)
+  }, [])
+
+  if (allowPreviewVideo && playbackId) {
     return (
       <MuxTimedPreview
         playbackId={playbackId}
@@ -279,17 +357,13 @@ function MediaPreview({
       />
     )
   }
-  if (videoLoop) {
+  if (allowPreviewVideo && videoLoop) {
     return (
-      <video
+      <LazyLoopVideo
         src={videoLoop}
-        autoPlay
-        loop
-        muted
-        playsInline
-        preload="auto"
         poster={resolvedPoster}
-        className={className || 'w-full h-full object-cover'}
+        alt={alt}
+        className={className}
       />
     )
   }
