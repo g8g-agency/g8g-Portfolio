@@ -118,7 +118,7 @@ export function Footer() {
               <span aria-hidden="true">&middot;</span>
               <span>Content Creation</span>
               <span aria-hidden="true">&middot;</span>
-              <span>Video &amp; CGI</span>
+              <span>Video &amp; 3D animation</span>
               <span aria-hidden="true">&middot;</span>
               <span>Brand Strategy</span>
             </div>

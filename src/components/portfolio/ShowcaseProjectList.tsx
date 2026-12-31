@@ -28,12 +28,12 @@ interface ProjectEnhancement {
 const projectEnhancements: Record<string, ProjectEnhancement> = {
   'nexa-audio-commercial': {
     elaboratedDescription:
-      'A cinematic architectural film combining photorealistic CGI, dramatic lighting and immersive visual storytelling.',
+      'A cinematic architectural film combining photorealistic 3D animation, dramatic lighting and immersive visual storytelling.',
     featurePreviewImage:
       'https://image.mux.com/MP3DuFGuhTlLI8MyK8rHEzpb9evbHHMnGQTgxgSOJcE/thumbnail.webp?time=12&width=960&height=540&fit_mode=smartcrop',
     featurePreviewLabel: 'Billionaire Rubaab Identity',
     featuresUsed: [
-      'Photoreal 3D Architectural CGI',
+      'Photoreal 3D Architectural 3D animation',
       'Anamorphic Skyline Cinematography',
       'Bespoke Orchestral Soundscape',
     ],
@@ -639,7 +639,7 @@ function ProjectRow({
             {/* Accurate Project Tags & View Case Study CTA */}
             <div className="flex flex-wrap items-center justify-between gap-3 mb-6 sm:mb-7">
               <div className="flex flex-wrap items-center gap-1.5">
-                {(project.tags || ['4K Master', 'CGI Animation', 'Sound Design']).slice(0, 3).map((tag) => (
+                {(project.tags || ['4K Master', '3D animation Animation', 'Sound Design']).slice(0, 3).map((tag) => (
                   <span
                     key={tag}
                     className="text-[10px] font-mono font-medium px-2.5 py-1 rounded-full bg-neutral-100 text-neutral-800 border border-neutral-200/70"

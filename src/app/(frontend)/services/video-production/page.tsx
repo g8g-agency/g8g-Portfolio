@@ -13,14 +13,14 @@ import { SITE_URL } from '@/lib/siteConfig'
 export const metadata: Metadata = {
   title: 'Commercial Video Production & Brand Films',
   description:
-    'Commercial video production company crafting brand films, product commercials, 3D CGI animation, and motion graphics for digital campaigns.',
+    'Commercial video production company crafting brand films, product commercials, 3D animation, and motion graphics for digital campaigns.',
   alternates: {
     canonical: `${SITE_URL}/services/video-production`,
   },
   openGraph: {
     title: 'Commercial Video Production & Brand Films | G8G Media',
     description:
-      'Commercial video production company crafting brand films, product commercials, 3D CGI animation, and motion graphics for digital campaigns.',
+      'Commercial video production company crafting brand films, product commercials, 3D animation, and motion graphics for digital campaigns.',
     url: `${SITE_URL}/services/video-production`,
     images: [
       {
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Commercial Video Production & Brand Films | G8G Media',
     description:
-      'Commercial video production company crafting brand films, product commercials, 3D CGI animation, and motion graphics for digital campaigns.',
+      'Commercial video production company crafting brand films, product commercials, 3D animation, and motion graphics for digital campaigns.',
     images: ['/g8g-media-logo.png'],
   },
 }

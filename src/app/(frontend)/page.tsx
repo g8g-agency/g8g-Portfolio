@@ -27,14 +27,14 @@ export const metadata: Metadata = {
     absolute: 'G8G Media | Creative Media & Digital Brand Growth',
   },
   description:
-    'G8G Media is a creative media and digital brand growth company helping brands build, manage, and grow their online presence through social media management, content creation, video production, CGI, and brand strategy.',
+    'G8G Media is a creative media and digital brand growth company helping brands build, manage, and grow their online presence through social media management, content creation, video production, 3D animation, and brand strategy.',
   alternates: {
     canonical: SITE_URL,
   },
   openGraph: {
     title: 'G8G Media | Creative Media & Digital Brand Growth',
     description:
-      'G8G Media is a creative media and digital brand growth company helping brands build, manage, and grow their online presence through social media management, content creation, video production, CGI, and brand strategy.',
+      'G8G Media is a creative media and digital brand growth company helping brands build, manage, and grow their online presence through social media management, content creation, video production, 3D animation, and brand strategy.',
     url: `${SITE_URL}/`,
     images: ['/g8g-media-logo.png'],
   },
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'G8G Media | Creative Media & Digital Brand Growth',
     description:
-      'G8G Media is a creative media and digital brand growth company helping brands build, manage, and grow their online presence through social media management, content creation, video production, CGI, and brand strategy.',
+      'G8G Media is a creative media and digital brand growth company helping brands build, manage, and grow their online presence through social media management, content creation, video production, 3D animation, and brand strategy.',
     images: ['/g8g-media-logo.png'],
   },
 }
@@ -91,7 +91,7 @@ export default async function HomePage() {
       {/* 9. FINAL CTA BANNER */}
       <ClosingCTA
         headline="Build Your Brand"
-        supportingCopy="Share what you're building or growing. We'll help you shape the right plan across social media management, creative content, video and CGI, or brand strategy."
+        supportingCopy="Share what you're building or growing. We'll help you shape the right plan across social media management, creative content, video and 3D animation, or brand strategy."
         primaryLabel="Start Your Project"
         primaryHref="/contact"
       />

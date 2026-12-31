@@ -137,7 +137,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
                   Work with G8G Media
                 </p>
                 <h2 className="mt-1 font-display text-lg font-bold text-[#111111]">
-                  Need video, 3D CGI, or ongoing social management?
+                  Need video, 3D Animation, or ongoing social management?
                 </h2>
                 <p className="mt-1 text-xs text-[#62616A]">
                   Explore our production and brand growth capabilities or share your project brief.

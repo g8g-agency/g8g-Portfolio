@@ -43,7 +43,7 @@ export function FaqSection() {
 
           <BlurReveal delay={0.14} y={16} blur={6}>
             <p className="font-body text-warm-grey text-center text-sm sm:text-base max-w-lg mx-auto mb-10 leading-relaxed">
-              Clear answers about G8G Media&apos;s video production, CGI and AI visuals, and social growth services.
+              Clear answers about G8G Media&apos;s video production, 3D animation and AI visuals, and social growth services.
             </p>
           </BlurReveal>
 

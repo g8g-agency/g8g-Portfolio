@@ -30,7 +30,7 @@ const PRODUCTION_VISUALS: Record<string, { src: string; alt: string }> = {
   },
   'cgi-animation': {
     src: 'https://image.mux.com/u9BqX02dLjNqoAMpiD8x00HJIgzftTI02IODOtlm4jX6wQ/thumbnail.webp?time=6&width=1200&height=750&fit_mode=smartcrop',
-    alt: '3D CGI and motion graphics showcase frame',
+    alt: '3D animation and motion graphics showcase frame',
   },
   'ai-video-hybrid': {
     src: 'https://image.mux.com/4c00EjB2F01ZXuuBzcIFIKjkgriaqq5csYEWD6m68nOp4/thumbnail.webp?time=15&width=1200&height=750&fit_mode=smartcrop',
@@ -135,7 +135,7 @@ export function ServicesLandingView() {
               </h1>
 
               <p className="mt-5 font-body text-base sm:text-lg text-text-muted leading-relaxed max-w-lg">
-                Video, CGI, AI-assisted content and digital storytelling — combined with ongoing
+                Video, 3D animation, AI-assisted content and digital storytelling — combined with ongoing
                 content strategy and Instagram &amp; LinkedIn management.
               </p>
 
@@ -602,7 +602,7 @@ export function ServicesLandingView() {
       {/* ── 8. CLOSING CTA ──────────────────────────────────── */}
       <ClosingCTA
         headline="Ready to plan your next project?"
-        supportingCopy="Share what you're building or growing. We'll help shape the right approach across social media management, creative content, video and CGI, or brand strategy."
+        supportingCopy="Share what you're building or growing. We'll help shape the right approach across social media management, creative content, video and 3D animation, or brand strategy."
         primaryLabel="Request a Project"
         primaryHref="/contact"
       />

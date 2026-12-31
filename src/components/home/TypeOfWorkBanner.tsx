@@ -17,9 +17,9 @@ interface WorkTypeCategory {
 const workTypeCategories: WorkTypeCategory[] = [
   {
     id: 'animation',
-    name: '3D CGI & Motion',
-    projectTitle: '3D CGI & Motion',
-    badgeLabel: '4K CGI BREAKDOWN',
+    name: '3D Animation & Motion',
+    projectTitle: '3D Animation & Motion',
+    badgeLabel: '4K 3D animation BREAKDOWN',
     playbackId: 'u9BqX02dLjNqoAMpiD8x00HJIgzftTI02IODOtlm4jX6wQ',
     poster:
       'https://image.mux.com/u9BqX02dLjNqoAMpiD8x00HJIgzftTI02IODOtlm4jX6wQ/thumbnail.webp?width=1920&height=1080&fit_mode=smartcrop',

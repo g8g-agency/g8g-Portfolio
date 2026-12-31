@@ -64,7 +64,7 @@ export function BlogEditorialHub({
           <TextReveal
             as="h1"
             segments={[
-              { text: 'Ideas, Insights & Trends in Video, CGI &' },
+              { text: 'Ideas, Insights & Trends in Video, 3D animation &' },
               { text: 'Digital Content.', className: 'text-brand-orange' },
             ]}
             className="font-display text-display-xl font-bold tracking-[-0.02em] text-ink leading-[0.98] max-w-3xl mx-auto"
@@ -72,7 +72,7 @@ export function BlogEditorialHub({
 
           <BlurReveal delay={0.14} y={16} blur={6}>
             <p className="mt-4 font-body text-sm sm:text-base text-warm-grey max-w-lg mx-auto leading-relaxed">
-              Practical guides, creative insights and industry trends to help brands grow with video, CGI, AI and social media.
+              Practical guides, creative insights and industry trends to help brands grow with video, 3D animation, AI and social media.
             </p>
           </BlurReveal>
         </div>
@@ -145,7 +145,7 @@ export function BlogEditorialHub({
                 <p className="mt-2.5 font-body text-xs sm:text-sm text-warm-grey leading-relaxed">
                   {activeCategorySlug || searchQuery
                     ? 'No published articles match your current filter or search.'
-                    : 'New production guides, CGI breakdowns, and social content strategies from G8G Media will appear here once published.'}
+                    : 'New production guides, 3D animation breakdowns, and social content strategies from G8G Media will appear here once published.'}
                 </p>
                 <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                   {(activeCategorySlug || searchQuery) && (
@@ -386,7 +386,7 @@ export function BlogEditorialHub({
                   href="/#services"
                   className="rounded-full bg-white border border-border-warm hover:border-brand-orange/50 px-4 py-2 font-body text-xs font-semibold text-ink transition-colors"
                 >
-                  Video, CGI &amp; Social Services
+                  Video, 3D animation &amp; Social Services
                 </Link>
                 <Link
                   href="/#work"
@@ -416,7 +416,7 @@ export function BlogEditorialHub({
               <div className="rounded-2xl bg-white border border-border-warm p-5 shadow-card h-full">
                 <h3 className="font-display text-lg font-bold text-ink">About G8G Journal</h3>
                 <p className="mt-2 font-body text-xs text-warm-grey leading-relaxed">
-                  G8G Journal is the editorial publication of G8G Media (a division of G8G Agency), sharing practical guides on commercial video, 3D CGI, AI-assisted production, and Instagram &amp; LinkedIn brand growth.
+                  G8G Journal is the editorial publication of G8G Media (a division of G8G Agency), sharing practical guides on commercial video, 3D Animation, AI-assisted production, and Instagram &amp; LinkedIn brand growth.
                 </p>
               </div>
             </StaggerItem>
@@ -456,7 +456,7 @@ export function BlogEditorialHub({
               />
               <BlurReveal delay={0.12} y={14} blur={6}>
                 <p className="mt-2 font-body text-xs sm:text-sm text-cream/90 max-w-md mx-auto">
-                  Let us create the right video, CGI or digital content for your brand.
+                  Let us create the right video, 3D animation or digital content for your brand.
                 </p>
               </BlurReveal>
               <BlurReveal delay={0.18} y={12} blur={6} className="mt-6">

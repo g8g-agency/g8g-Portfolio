@@ -15,9 +15,9 @@ const SCOPE_CARDS = [
     ],
   },
   {
-    title: 'CGI, 3D Animation & AI Visuals',
+    title: '3D animation, 3D Animation & AI Visuals',
     description:
-      'Photorealistic 3D CGI, motion design, and AI-assisted visual creation for modern campaigns.',
+      'Photorealistic 3D Animation, motion design, and AI-assisted visual creation for modern campaigns.',
     scopeLabel: 'Visual Craft',
     bullets: [
       '3D product visualization & motion graphics',

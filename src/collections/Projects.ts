@@ -6,7 +6,7 @@ export const PROJECT_CATEGORIES = [
   { label: 'Explainer Videos', value: 'explainer-video' },
   { label: 'Brand Films', value: 'brand-film' },
   { label: 'Commercials & Ads', value: 'advertising' },
-  { label: 'Animation & CGI', value: 'motion-graphics' },
+  { label: 'Animation & 3D animation', value: 'motion-graphics' },
   { label: 'Digital Product', value: 'digital-product' },
 ] as const
 

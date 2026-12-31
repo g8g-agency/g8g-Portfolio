@@ -79,7 +79,7 @@ export function BlogArticleGrid({
             <p className="mt-2 text-sm text-[#62616A] leading-relaxed">
               {activeCategorySlug
                 ? 'No published articles are available in this category yet.'
-                : 'New production breakdowns, CGI workflows, and social content guides from G8G Media will appear here once published.'}
+                : 'New production breakdowns, 3D animation workflows, and social content guides from G8G Media will appear here once published.'}
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               {activeCategorySlug && (

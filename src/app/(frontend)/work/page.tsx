@@ -7,14 +7,14 @@ export const revalidate = 60
 export const metadata: Metadata = {
   title: 'Selected Work & Brand Campaigns',
   description:
-    'Explore selected brand films, 3D CGI, product commercials, and creative campaigns by G8G Media across hospitality, real estate, F&B, travel, and tech.',
+    'Explore selected brand films, 3D Animation, product commercials, and creative campaigns by G8G Media across hospitality, real estate, F&B, travel, and tech.',
   alternates: {
     canonical: `${SITE_URL}/work`,
   },
   openGraph: {
     title: 'Selected Work & Brand Campaigns | G8G Media',
     description:
-      'Explore selected brand films, 3D CGI, product commercials, and creative campaigns by G8G Media across hospitality, real estate, F&B, travel, and tech.',
+      'Explore selected brand films, 3D Animation, product commercials, and creative campaigns by G8G Media across hospitality, real estate, F&B, travel, and tech.',
     url: `${SITE_URL}/work`,
     images: [
       {

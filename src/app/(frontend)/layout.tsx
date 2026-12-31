@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     template: '%s | G8G Media',
   },
   description:
-    'G8G Media is a creative media and digital brand growth company helping brands build, manage, and grow their online presence through social media management, content creation, video production, CGI, and brand strategy.',
+    'G8G Media is a creative media and digital brand growth company helping brands build, manage, and grow their online presence through social media management, content creation, video production, 3D animation, and brand strategy.',
   keywords: [
     'creative media agency',
     'digital brand growth',
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     'content creation',
     'commercial video production',
     '3D animation studio',
-    'CGI advertising',
+    '3D animation advertising',
     'AI-assisted video creation',
     'brand strategy',
     'G8G Media',
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     siteName: 'G8G Media',
     title: 'G8G Media | Creative Media & Digital Brand Growth',
     description:
-      'G8G Media is a creative media and digital brand growth company uniting social media management, content creation, video production, CGI, and brand strategy.',
+      'G8G Media is a creative media and digital brand growth company uniting social media management, content creation, video production, 3D animation, and brand strategy.',
     images: [
       {
         url: '/g8g-media-logo.png',
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     creator: '@g8gmedia',
     title: 'G8G Media | Creative Media & Digital Brand Growth',
     description:
-      'G8G Media is a creative media and digital brand growth company uniting social media management, content creation, video production, CGI, and brand strategy.',
+      'G8G Media is a creative media and digital brand growth company uniting social media management, content creation, video production, 3D animation, and brand strategy.',
     images: ['/g8g-media-logo.png'],
   },
   robots: {

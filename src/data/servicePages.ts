@@ -295,7 +295,7 @@ export const DEDICATED_SERVICE_PAGES: Record<
       {
         question: 'Do we need to send raw footage for Instagram Reels?',
         answer:
-          'You can share raw product clips or shoot footage, or pair Instagram management with our AI-assisted video, 3D CGI, or commercial production services when no raw shoot exists.',
+          'You can share raw product clips or shoot footage, or pair Instagram management with our AI-assisted video, 3D Animation, or commercial production services when no raw shoot exists.',
       },
       {
         question: 'Does G8G Media guarantee a specific follower count or viral reach?',
@@ -590,7 +590,7 @@ export const DEDICATED_SERVICE_PAGES: Record<
       {
         href: '/services/video-production',
         label: 'Commercial Video Production',
-        description: 'Live-action brand films, product commercials, and 3D CGI.',
+        description: 'Live-action brand films, product commercials, and 3D Animation.',
       },
       {
         href: '/services/instagram-management',
@@ -610,9 +610,9 @@ export const SERVICE_HUB_CARDS = [
   {
     href: '/services/video-production',
     track: 'Production',
-    title: 'Commercial Video, Product Films & 3D CGI',
+    title: 'Commercial Video, Product Films & 3D Animation',
     description:
-      'Brand films, product commercials, 3D CGI animation, and motion graphics crafted for web and campaign launches.',
+      'Brand films, product commercials, 3D animation, and motion graphics crafted for web and campaign launches.',
     ctaLabel: 'Explore Video Production',
   },
   {

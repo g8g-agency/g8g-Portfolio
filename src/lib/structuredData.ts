@@ -55,7 +55,7 @@ export function getOrganizationSchema(origin: string = SITE_URL) {
     slogan: 'We Make Brands Impossible to Ignore.',
     email: CONTACT_EMAIL,
     description:
-      'G8G Media (a division of G8G Agency) is a creative media and digital brand growth company delivering social media management (Instagram & LinkedIn), content creation, video production, CGI, animation, AI-assisted visuals, and brand strategy.',
+      'G8G Media (a division of G8G Agency) is a creative media and digital brand growth company delivering social media management (Instagram & LinkedIn), content creation, video production, 3D animation, animation, AI-assisted visuals, and brand strategy.',
     areaServed: [
       {
         '@type': 'AdministrativeArea',
@@ -88,7 +88,7 @@ export function getOrganizationSchema(origin: string = SITE_URL) {
       'Commercial Advertising',
       'Brand Films',
       'Product Videos',
-      '3D CGI & Animation',
+      '3D Animation & Motion',
       'AI-Assisted Video Creation',
       'Digital Content Strategy',
       'Instagram & LinkedIn Social Media Management',
@@ -110,9 +110,9 @@ export function getOrganizationSchema(origin: string = SITE_URL) {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            name: 'CGI, 3D Animation & AI-Assisted Visual Creation',
+            name: '3D animation, 3D Animation & AI-Assisted Visual Creation',
             description:
-              'Photorealistic 3D CGI, motion design, and AI-assisted video creation for modern brand campaigns.',
+              'Photorealistic 3D Animation, motion design, and AI-assisted video creation for modern brand campaigns.',
           },
         },
         {
@@ -144,7 +144,7 @@ export function getWebsiteSchema(origin: string = SITE_URL) {
       '@id': `${origin}/#organization`,
     },
     description:
-      'We make brands impossible to ignore. G8G Media delivers video production, CGI, animation, AI-assisted visual creation, content strategy, and Instagram & LinkedIn growth.',
+      'We make brands impossible to ignore. G8G Media delivers video production, 3D animation, animation, AI-assisted visual creation, content strategy, and Instagram & LinkedIn growth.',
     inLanguage: 'en-US',
   }
 }
@@ -177,13 +177,13 @@ export function getVideoProductionServiceSchema(origin: string = SITE_URL) {
     '@context': 'https://schema.org',
     '@type': 'Service',
     '@id': `${origin}/services/video-production#service`,
-    name: 'Video Production, CGI, AI Video & Brand Growth',
+    name: 'Video Production, 3D animation, AI Video & Brand Growth',
     serviceType: 'Video Production & Digital Brand Growth',
     provider: {
       '@id': `${origin}/#organization`,
     },
     description:
-      'End-to-end creative services by G8G Media, uniting commercial video production, 3D CGI, animation, AI-assisted video creation, content strategy, and Instagram & LinkedIn social media management.',
+      'End-to-end creative services by G8G Media, uniting commercial video production, 3D Animation, animation, AI-assisted video creation, content strategy, and Instagram & LinkedIn social media management.',
     areaServed: 'Worldwide',
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
@@ -202,9 +202,9 @@ export function getVideoProductionServiceSchema(origin: string = SITE_URL) {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            name: 'CGI, 3D Animation & AI-Assisted Video Creation',
+            name: '3D animation, 3D Animation & AI-Assisted Video Creation',
             description:
-              'Photorealistic 3D CGI, motion design, and AI-assisted visual production for product and brand campaigns.',
+              'Photorealistic 3D Animation, motion design, and AI-assisted visual production for product and brand campaigns.',
           },
         },
         {
@@ -361,7 +361,7 @@ export function getContactPageSchema(origin: string = SITE_URL) {
     url: `${origin}/contact`,
     name: 'Contact G8G Media',
     description:
-      'Direct project inquiry portal for G8G Media across social media management, content creation, video production, CGI, and brand strategy.',
+      'Direct project inquiry portal for G8G Media across social media management, content creation, video production, 3D animation, and brand strategy.',
     mainEntity: {
       '@type': 'ContactPoint',
       contactType: 'Project Inquiries & Partnerships',
@@ -481,7 +481,7 @@ export function getBlogCollectionSchema(posts: BlogPostItem[], origin: string = 
     url: `${origin}/blog`,
     name: 'G8G Media Blog & Editorial Insights',
     description:
-      'Editorial insights on social media management, content creation, brand strategy, video production, 3D CGI, and digital brand growth.',
+      'Editorial insights on social media management, content creation, brand strategy, video production, 3D Animation, and digital brand growth.',
     publisher: {
       '@id': `${origin}/#organization`,
     },

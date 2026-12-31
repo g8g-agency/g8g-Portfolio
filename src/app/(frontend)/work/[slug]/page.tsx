@@ -337,7 +337,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
       {/* ── K. CLOSING INQUIRY CTA ──────────────────────────── */}
       <ClosingCTA
         headline={`Interested in a project like ${project.title.split('·')[0].trim()}?`}
-        supportingCopy="Share your goals across social media management, creative content, video production, CGI, or brand strategy."
+        supportingCopy="Share your goals across social media management, creative content, video production, 3D animation, or brand strategy."
         primaryLabel="Start a Project"
         primaryHref={`/contact?project=${project.slug}`}
         secondaryLabel="Explore More Work"

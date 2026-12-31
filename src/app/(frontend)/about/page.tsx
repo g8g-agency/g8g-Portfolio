@@ -7,14 +7,14 @@ export const metadata: Metadata = {
     absolute: 'About G8G Media & G8G Agency | Creative Media Studio',
   },
   description:
-    'G8G Media is the creative media and video production division of G8G Agency, uniting filmmaking, CGI, AI visuals, and social growth for modern brands.',
+    'G8G Media is the creative media and video production division of G8G Agency, uniting filmmaking, 3D animation, AI visuals, and social growth for modern brands.',
   alternates: {
     canonical: `${SITE_URL}/about`,
   },
   openGraph: {
     title: 'About G8G Media & G8G Agency | Creative Media Studio',
     description:
-      'G8G Media is the creative media and video production division of G8G Agency, uniting filmmaking, CGI, AI visuals, and social growth for modern brands.',
+      'G8G Media is the creative media and video production division of G8G Agency, uniting filmmaking, 3D animation, AI visuals, and social growth for modern brands.',
     url: `${SITE_URL}/about`,
     images: [
       {
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'About G8G Media & G8G Agency | Creative Media Studio',
     description:
-      'G8G Media is the creative media and video production division of G8G Agency, uniting filmmaking, CGI, AI visuals, and social growth for modern brands.',
+      'G8G Media is the creative media and video production division of G8G Agency, uniting filmmaking, 3D animation, AI visuals, and social growth for modern brands.',
     images: ['/g8g-media-logo.png'],
   },
 }

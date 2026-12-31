@@ -38,7 +38,7 @@ export function ServiceFAQ() {
                 <span className="text-accent">questions answered.</span>
               </h2>
               <p className="mt-3 font-body text-sm sm:text-base text-text-muted leading-relaxed">
-                Clear answers regarding social media management, creative content, video and CGI workflows, and brand strategy.
+                Clear answers regarding social media management, creative content, video and 3D animation workflows, and brand strategy.
               </p>
             </div>
           </Reveal>

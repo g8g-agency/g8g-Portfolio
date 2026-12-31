@@ -45,14 +45,14 @@ const SERVICE_CARDS: ServiceCard[] = [
     tiltClass: 'lg:-rotate-[1.5deg] lg:hover:rotate-0',
   },
   {
-    title: '3D CGI & AI Video',
+    title: '3D Animation & AI Video',
     description:
       'Photorealistic 3D product animation, motion graphics, and AI-assisted hybrid commercials.',
     href: '/services/ai-video-production',
     image: '/images/showcase/nexa-media.png',
-    imageAlt: '3D CGI and architectural visual production by G8G Media',
-    badge: '3D CGI · Hybrid AI Visuals',
-    tags: ['3D CGI', 'AI Video', 'Motion'],
+    imageAlt: '3D animation and architectural visual production by G8G Media',
+    badge: '3D Animation · Hybrid AI Visuals',
+    tags: ['3D Animation', 'AI Video', 'Motion'],
     surfaceClass: 'bg-[#FCE3CF]',
   },
   {

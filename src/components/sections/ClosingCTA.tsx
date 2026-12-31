@@ -22,7 +22,7 @@ interface ClosingCTAProps {
  */
 export function ClosingCTA({
   headline = 'Ready to Build Your Brand Online?',
-  supportingCopy = "Share what you're building or growing. We'll help shape the right approach across social media management, creative content, video and CGI, or brand strategy.",
+  supportingCopy = "Share what you're building or growing. We'll help shape the right approach across social media management, creative content, video and 3D animation, or brand strategy.",
   primaryLabel = 'Start a Project',
   primaryHref = '/contact',
   secondaryLabel,

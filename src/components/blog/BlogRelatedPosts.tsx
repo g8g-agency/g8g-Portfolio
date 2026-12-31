@@ -46,7 +46,7 @@ export function BlogRelatedPosts({ posts }: BlogRelatedPostsProps) {
             Ready to build with G8G Media?
           </h2>
           <p className="mt-1 text-xs text-[#62616A]">
-            Explore our video production, CGI, AI visuals, and social growth capabilities.
+            Explore our video production, 3D animation, AI visuals, and social growth capabilities.
           </p>
         </div>
         <div className="flex flex-wrap gap-2.5 shrink-0">

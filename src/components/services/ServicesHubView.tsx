@@ -22,7 +22,7 @@ export function ServicesHubView() {
             </h1>
             <p className="mt-5 text-base sm:text-lg text-[#62616A] leading-relaxed">
               G8G Media partners with businesses in India and internationally to produce commercial
-              videos, 3D CGI, AI-assisted films, and ongoing Instagram &amp; LinkedIn content.
+              videos, 3D Animation, AI-assisted films, and ongoing Instagram &amp; LinkedIn content.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <Link

@@ -12,14 +12,14 @@ export const metadata: Metadata = {
     absolute: 'Contact G8G Media | Start a Project',
   },
   description:
-    'Start a conversation with G8G Media about social media management, Instagram and LinkedIn growth, content creation, video production, CGI, or brand strategy.',
+    'Start a conversation with G8G Media about social media management, Instagram and LinkedIn growth, content creation, video production, 3D animation, or brand strategy.',
   alternates: {
     canonical: `${SITE_URL}/contact`,
   },
   openGraph: {
     title: 'Contact G8G Media | Start a Project',
     description:
-      'Start a conversation with G8G Media about social media management, Instagram and LinkedIn growth, content creation, video production, CGI, or brand strategy.',
+      'Start a conversation with G8G Media about social media management, Instagram and LinkedIn growth, content creation, video production, 3D animation, or brand strategy.',
     url: `${SITE_URL}/contact`,
     images: [
       {
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Contact G8G Media | Start a Project',
     description:
-      'Start a conversation with G8G Media about social media management, Instagram and LinkedIn growth, content creation, video production, CGI, or brand strategy.',
+      'Start a conversation with G8G Media about social media management, Instagram and LinkedIn growth, content creation, video production, 3D animation, or brand strategy.',
     images: ['/g8g-media-logo.png'],
   },
 }
