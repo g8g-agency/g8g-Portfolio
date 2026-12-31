@@ -65,12 +65,12 @@ export const mediaServices: ServiceItem[] = [
     anchorId: 'cgi-ai',
     track: 'production',
     number: '03',
-    title: '3D CGI, Animation & Motion Graphics',
+    title: '3D Animation & Motion Graphics',
     headline: 'Visualize what cameras alone cannot capture.',
     shortDesc:
-      'Photorealistic 3D CGI, architectural visualization, and kinetic motion graphics bring unbuilt spaces, internal product mechanics, and abstract systems to life.',
+      'Photorealistic 3D Animation, architectural visualization, and kinetic motion graphics bring unbuilt spaces, internal product mechanics, and abstract systems to life.',
     deliverables: [
-      '3D CGI sequences',
+      '3D animation sequences',
       'Motion graphics & UI overlays',
       'Web hero loops',
     ],
@@ -181,9 +181,9 @@ export const processSteps: ProcessStep[] = [
   {
     number: '03',
     title: 'Produce',
-    subtitle: 'Filming, CGI, AI & Post',
+    subtitle: 'Filming, 3D animation, AI & Post',
     description:
-      'Execute filming, 3D CGI, AI-assisted visual creation, editing, color, and sound.',
+      'Execute filming, 3D Animation, AI-assisted visual creation, editing, color, and sound.',
   },
   {
     number: '04',
@@ -199,7 +199,7 @@ export const serviceFAQs: FAQItem[] = [
     id: 'faq-types',
     question: 'What types of visual content can G8G Media produce?',
     answer:
-      'We produce brand films, commercials, product videos, explainers, 3D CGI animations, AI-assisted concept and campaign videos, and vertical 9:16 social reels, supported by creative direction and scripting.',
+      'We produce brand films, commercials, product videos, explainers, 3D animations, AI-assisted concept and campaign videos, and vertical 9:16 social reels, supported by creative direction and scripting.',
   },
   {
     id: 'faq-social',
@@ -209,9 +209,9 @@ export const serviceFAQs: FAQItem[] = [
   },
   {
     id: 'faq-formats',
-    question: 'How do you decide between live-action, 3D CGI, and AI-assisted video?',
+    question: 'How do you decide between live-action, 3D Animation, and AI-assisted video?',
     answer:
-      'We recommend the approach that serves the story and brief best. Live action suits hospitality, food, and human connection; 3D CGI excels for unbuilt architecture and product internals; AI-assisted workflows help visualize ambitious concepts rapidly under creative direction.',
+      'We recommend the approach that serves the story and brief best. Live action suits hospitality, food, and human connection; 3D Animation excels for unbuilt architecture and product internals; AI-assisted workflows help visualize ambitious concepts rapidly under creative direction.',
   },
   {
     id: 'faq-milestones',

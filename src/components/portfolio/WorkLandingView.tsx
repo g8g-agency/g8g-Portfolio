@@ -49,7 +49,7 @@ export function WorkLandingView({ projects }: WorkLandingViewProps) {
           </h1>
 
           <p className="mt-4 text-xs sm:text-sm text-text-muted max-w-md mx-auto leading-relaxed">
-            Selected brand films, 3D CGI, AI-assisted visuals, and digital content built to help modern brands grow online.
+            Selected brand films, 3D Animation, AI-assisted visuals, and digital content built to help modern brands grow online.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -71,7 +71,8 @@ export function WorkLandingView({ projects }: WorkLandingViewProps) {
                 muted
                 loop
                 playsInline
-                preload="metadata"
+                preload="none"
+                poster="/images/showcase/terra-media.png"
                 onPlay={() => setPlaying(true)}
                 onPause={() => setPlaying(false)}
                 className="w-full h-full object-cover"
@@ -153,7 +154,7 @@ export function WorkLandingView({ projects }: WorkLandingViewProps) {
       {/* 3. CLOSING CTA */}
       <ClosingCTA
         headline="Ready to Build Your Next Campaign?"
-        supportingCopy="Share your goals across social media management, creative content, video production, CGI, or brand strategy."
+        supportingCopy="Share your goals across social media management, creative content, video production, 3D animation, or brand strategy."
         primaryLabel="Start a Project"
         primaryHref="/contact"
       />

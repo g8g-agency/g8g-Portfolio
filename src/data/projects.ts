@@ -72,7 +72,7 @@ export const filterCategories: FilterCategoryItem[] = [
   { id: 'explainer-video', label: 'Explainer Videos' },
   { id: 'brand-film', label: 'Brand Films' },
   { id: 'advertising', label: 'Commercials & Ads' },
-  { id: 'motion-graphics', label: 'Animation & CGI' },
+  { id: 'motion-graphics', label: 'Animation & 3D animation' },
 ]
 
 export const projects: Project[] = [
@@ -80,13 +80,13 @@ export const projects: Project[] = [
     id: 'prj-nexa',
     slug: 'nexa-audio-commercial',
     title: 'Billionaire Rubaab',
-    eyebrow: 'LUXURY REAL ESTATE · ARCHITECTURAL CGI',
+    eyebrow: 'LUXURY REAL ESTATE · ARCHITECTURAL 3D animation',
     category: 'advertising',
-    categoryLabel: 'Luxury Real Estate · Architectural CGI',
-    tags: ['Luxury Real Estate', 'Architectural CGI', 'Cinema Commercial'],
+    categoryLabel: 'Luxury Real Estate · Architectural 3D animation',
+    tags: ['Luxury Real Estate', 'Architectural 3D animation', 'Cinema Commercial'],
     duration: '0:38',
     description:
-      'A cinematic architectural film combining photorealistic CGI, dramatic lighting and immersive visual storytelling.',
+      'A cinematic architectural film combining photorealistic 3D animation, dramatic lighting and immersive visual storytelling.',
     problem: 'High-net-worth buyers needed an emotional, cinematic immersion into an off-plan ultra-luxury development before ground was even broken.',
     whatWeMade: 'Photorealistic 3D architectural flythroughs, golden-hour anamorphic cinematography, and a bespoke orchestral soundscape.',
     result: 'Architectural Master · 4K',
@@ -102,7 +102,7 @@ export const projects: Project[] = [
     videoUrl: 'https://stream.mux.com/MP3DuFGuhTlLI8MyK8rHEzpb9evbHHMnGQTgxgSOJcE.m3u8',
     previewStartTimes: [18, 9] as [number, number],
     aspect: '16/9',
-    format: 'Luxury Real Estate & 3D Architectural CGI',
+    format: 'Luxury Real Estate & 3D Architectural 3D animation',
     accentColor: '#D4AF37',
     gradient: 'from-[#FFFDF5] via-[#FAFAF8] to-[#FFFFFF]',
     clientName: 'Emirates Billionaire Rubaab',

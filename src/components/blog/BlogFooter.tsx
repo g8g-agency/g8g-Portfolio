@@ -20,7 +20,7 @@ export function BlogFooter() {
         </Link>
 
         <p className="text-xs text-[#62616A] max-w-md">
-          G8G Media — Creative video production, CGI, AI-assisted visual creation, and digital brand growth for Instagram &amp; LinkedIn.
+          G8G Media — Creative video production, 3D animation, AI-assisted visual creation, and digital brand growth for Instagram &amp; LinkedIn.
         </p>
 
         <nav className="flex flex-wrap items-center justify-center gap-5 text-xs font-medium text-[#62616A]" aria-label="Editorial footer navigation">

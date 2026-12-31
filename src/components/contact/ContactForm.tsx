@@ -360,7 +360,7 @@ function ContactFormInner() {
                 className="h-full rounded-full transition-all duration-300 ease-out"
                 style={{
                   width: `${progressPercent}%`,
-                  background: 'linear-gradient(90deg, #FF2E79 0%, #EE82FB 100%)',
+                  background: 'var(--gradient-brand-accent)',
                 }}
               />
             </div>

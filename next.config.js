@@ -30,8 +30,14 @@ const nextConfig = {
   async redirects() {
     return [
       {
-        source: '/services',
-        destination: '/services/video-production',
+        source: '/:path*',
+        has: [
+          {
+            type: 'host',
+            value: 'g8g.agency',
+          },
+        ],
+        destination: 'https://www.g8g.agency/:path*',
         permanent: true,
       },
     ]

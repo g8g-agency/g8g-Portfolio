@@ -80,7 +80,7 @@ export function OurStudioSection() {
             </div>
             <div>
               <div className="font-display text-lg sm:text-xl lg:text-2xl font-extrabold text-[#111111] tracking-tight">
-                CGI &amp; AI Visuals
+                3D animation &amp; AI Visuals
               </div>
               <p className="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-[#111111]/75 mt-1 font-semibold">
                 3D Animation &amp; Generation

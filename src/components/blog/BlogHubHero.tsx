@@ -65,7 +65,7 @@ export function BlogHubHero() {
           We Make Brands Impossible to Ignore.
         </h1>
         <p className="mt-4 text-sm sm:text-base text-[#62616A] max-w-xl mx-auto leading-relaxed">
-          Editorial notes, case studies, and production insights from G8G Media across video production, 3D CGI, AI-assisted visuals, and brand growth.
+          Editorial notes, case studies, and production insights from G8G Media across video production, 3D Animation, AI-assisted visuals, and brand growth.
         </p>
 
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -87,7 +87,7 @@ export function BlogHubHero() {
         <div className="mt-10 mx-auto max-w-[760px] rounded-2xl bg-[#111111] p-3 sm:p-4 shadow-[0_12px_36px_rgba(17,18,21,0.12)]">
           <div className="flex items-center justify-between px-2 pb-2.5 text-[11px] text-white/75 font-medium">
             <span>G8G Media Showreel</span>
-            <span>Commercials · CGI · AI Visuals</span>
+            <span>Commercials · 3D animation · AI Visuals</span>
           </div>
           <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-black">
             <video
@@ -96,7 +96,8 @@ export function BlogHubHero() {
               muted
               loop
               playsInline
-              preload="metadata"
+              preload="none"
+              poster="/images/showcase/terra-media.png"
               onPlay={() => setPlaying(true)}
               onPause={() => setPlaying(false)}
               className="w-full h-full object-cover"

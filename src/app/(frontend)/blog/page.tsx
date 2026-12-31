@@ -9,17 +9,17 @@ export const revalidate = 60
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'G8G Journal — Brand Growth, Video & CGI Insights | G8G Media',
+    absolute: 'G8G Journal — Brand Growth, Video & 3D Animation Insights | G8G Media',
   },
   description:
-    'Practical guides, creative insights and industry trends from G8G Journal to help brands grow with social media management, content creation, video, CGI, and brand strategy.',
+    'Practical guides, creative insights and industry trends from G8G Journal to help brands grow with social media management, content creation, video, 3D animation, and brand strategy.',
   alternates: {
     canonical: `${SITE_URL}/blog`,
   },
   openGraph: {
-    title: 'G8G Journal — Brand Growth, Video & CGI Insights | G8G Media',
+    title: 'G8G Journal — Brand Growth, Video & 3D Animation Insights | G8G Media',
     description:
-      'Practical guides, creative insights and industry trends from G8G Journal to help brands grow with social media management, content creation, video, CGI, and brand strategy.',
+      'Practical guides, creative insights and industry trends from G8G Journal to help brands grow with social media management, content creation, video, 3D animation, and brand strategy.',
     url: `${SITE_URL}/blog`,
     images: [
       {
@@ -27,15 +27,15 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         type: 'image/png',
-        alt: 'G8G Journal — Brand Growth, Video & CGI Insights',
+        alt: 'G8G Journal — Brand Growth, Video & 3D Animation Insights',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'G8G Journal — Brand Growth, Video & CGI Insights | G8G Media',
+    title: 'G8G Journal — Brand Growth, Video & 3D Animation Insights | G8G Media',
     description:
-      'Practical guides, creative insights and industry trends from G8G Journal to help brands grow with social media management, content creation, video, CGI, and brand strategy.',
+      'Practical guides, creative insights and industry trends from G8G Journal to help brands grow with social media management, content creation, video, 3D animation, and brand strategy.',
     images: ['/g8g-media-logo.png'],
   },
 }
@@ -72,7 +72,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
   )
 
   return (
-    <main id="main-content" className="pt-16 bg-white flex-1">
+    <main id="main-content" className="pt-16 bg-soft-white flex-1">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

@@ -61,7 +61,7 @@ export function OurTeamPartnersSection() {
             </h2>
 
             <p className="text-sm sm:text-[15px] leading-relaxed text-text-muted font-normal max-w-lg mb-8">
-              We unite creative direction, scripting, filmmaking, 3D CGI, AI-assisted visual creation, and social strategy so your brand&apos;s visual presence works as one system.
+              We unite creative direction, scripting, filmmaking, 3D Animation, AI-assisted visual creation, and social strategy so your brand&apos;s visual presence works as one system.
             </p>
 
             {/* Pill CTA button matching original #EE82FB theme color */}
@@ -82,7 +82,7 @@ export function OurTeamPartnersSection() {
                 <span>CONNECTED CAPABILITIES</span>
               </div>
               <h3 className="font-display text-base sm:text-lg md:text-xl font-extrabold text-[#111111] leading-snug">
-                Video Production · CGI &amp; AI Visuals · Strategy · Instagram &amp; LinkedIn
+                Video Production · 3D animation &amp; AI Visuals · Strategy · Instagram &amp; LinkedIn
               </h3>
             </div>
 

@@ -42,8 +42,8 @@ export function getOrganizationSchema(origin: string = SITE_URL) {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     '@id': `${origin}/#organization`,
-    name: 'G8G Agency',
-    alternateName: ['G8G Media', 'G8G Creative Studio', 'G8G Production'],
+    name: 'G8G Media',
+    alternateName: ['G8G Agency', 'G8G Creative Studio'],
     url: origin,
     logo: {
       '@type': 'ImageObject',
@@ -55,7 +55,7 @@ export function getOrganizationSchema(origin: string = SITE_URL) {
     slogan: 'We Make Brands Impossible to Ignore.',
     email: CONTACT_EMAIL,
     description:
-      'G8G Agency is a creative enterprise with G8G Media as its creative media and digital brand growth division, delivering social media management (Instagram & LinkedIn), content creation, video production, CGI, animation, AI-assisted visuals, and brand strategy.',
+      'G8G Media (a division of G8G Agency) is a creative media and digital brand growth company delivering social media management (Instagram & LinkedIn), content creation, video production, 3D animation, animation, AI-assisted visuals, and brand strategy.',
     areaServed: [
       {
         '@type': 'AdministrativeArea',
@@ -82,18 +82,13 @@ export function getOrganizationSchema(origin: string = SITE_URL) {
         name: 'European Union',
       },
     ],
-    sameAs: [
-      'https://vimeo.com/g8gmedia',
-      'https://www.youtube.com/@g8gmedia',
-      'https://www.linkedin.com/company/g8g-media',
-      'https://twitter.com/g8gmedia',
-    ],
+    sameAs: ['https://www.instagram.com/g8gmedia/'],
     knowsAbout: [
       'Creative Video Production',
       'Commercial Advertising',
       'Brand Films',
       'Product Videos',
-      '3D CGI & Animation',
+      '3D Animation & Motion',
       'AI-Assisted Video Creation',
       'Digital Content Strategy',
       'Instagram & LinkedIn Social Media Management',
@@ -115,9 +110,9 @@ export function getOrganizationSchema(origin: string = SITE_URL) {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            name: 'CGI, 3D Animation & AI-Assisted Visual Creation',
+            name: '3D animation, 3D Animation & AI-Assisted Visual Creation',
             description:
-              'Photorealistic 3D CGI, motion design, and AI-assisted video creation for modern brand campaigns.',
+              'Photorealistic 3D Animation, motion design, and AI-assisted video creation for modern brand campaigns.',
           },
         },
         {
@@ -149,7 +144,7 @@ export function getWebsiteSchema(origin: string = SITE_URL) {
       '@id': `${origin}/#organization`,
     },
     description:
-      'We make brands impossible to ignore. G8G Media delivers video production, CGI, animation, AI-assisted visual creation, content strategy, and Instagram & LinkedIn growth.',
+      'We make brands impossible to ignore. G8G Media delivers video production, 3D animation, animation, AI-assisted visual creation, content strategy, and Instagram & LinkedIn growth.',
     inLanguage: 'en-US',
   }
 }
@@ -182,13 +177,13 @@ export function getVideoProductionServiceSchema(origin: string = SITE_URL) {
     '@context': 'https://schema.org',
     '@type': 'Service',
     '@id': `${origin}/services/video-production#service`,
-    name: 'Video Production, CGI, AI Video & Brand Growth',
+    name: 'Video Production, 3D animation, AI Video & Brand Growth',
     serviceType: 'Video Production & Digital Brand Growth',
     provider: {
       '@id': `${origin}/#organization`,
     },
     description:
-      'End-to-end creative services by G8G Media, uniting commercial video production, 3D CGI, animation, AI-assisted video creation, content strategy, and Instagram & LinkedIn social media management.',
+      'End-to-end creative services by G8G Media, uniting commercial video production, 3D Animation, animation, AI-assisted video creation, content strategy, and Instagram & LinkedIn social media management.',
     areaServed: 'Worldwide',
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
@@ -207,9 +202,9 @@ export function getVideoProductionServiceSchema(origin: string = SITE_URL) {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            name: 'CGI, 3D Animation & AI-Assisted Video Creation',
+            name: '3D animation, 3D Animation & AI-Assisted Video Creation',
             description:
-              'Photorealistic 3D CGI, motion design, and AI-assisted visual production for product and brand campaigns.',
+              'Photorealistic 3D Animation, motion design, and AI-assisted visual production for product and brand campaigns.',
           },
         },
         {
@@ -222,6 +217,47 @@ export function getVideoProductionServiceSchema(origin: string = SITE_URL) {
           },
         },
       ],
+    },
+  }
+}
+
+export interface DedicatedServiceSchemaInput {
+  slug: string
+  name: string
+  serviceType: string
+  description: string
+  deliverables: string[]
+}
+
+/**
+ * Generates Service JSON-LD for dedicated commercial service landing pages.
+ */
+export function getDedicatedServiceSchema(
+  service: DedicatedServiceSchemaInput,
+  origin: string = SITE_URL,
+) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${origin}/services/${service.slug}#service`,
+    name: service.name,
+    serviceType: service.serviceType,
+    url: `${origin}/services/${service.slug}`,
+    provider: {
+      '@id': `${origin}/#organization`,
+    },
+    description: service.description,
+    areaServed: 'Worldwide',
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: `${service.name} Deliverables`,
+      itemListElement: service.deliverables.map((item) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: item,
+        },
+      })),
     },
   }
 }
@@ -325,7 +361,7 @@ export function getContactPageSchema(origin: string = SITE_URL) {
     url: `${origin}/contact`,
     name: 'Contact G8G Media',
     description:
-      'Direct project inquiry portal for G8G Media across social media management, content creation, video production, CGI, and brand strategy.',
+      'Direct project inquiry portal for G8G Media across social media management, content creation, video production, 3D animation, and brand strategy.',
     mainEntity: {
       '@type': 'ContactPoint',
       contactType: 'Project Inquiries & Partnerships',
@@ -445,7 +481,7 @@ export function getBlogCollectionSchema(posts: BlogPostItem[], origin: string = 
     url: `${origin}/blog`,
     name: 'G8G Media Blog & Editorial Insights',
     description:
-      'Editorial insights on social media management, content creation, brand strategy, video production, 3D CGI, and digital brand growth.',
+      'Editorial insights on social media management, content creation, brand strategy, video production, 3D Animation, and digital brand growth.',
     publisher: {
       '@id': `${origin}/#organization`,
     },

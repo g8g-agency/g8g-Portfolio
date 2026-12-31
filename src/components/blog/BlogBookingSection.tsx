@@ -24,7 +24,7 @@ export function BlogBookingSection() {
               Share your brief, goals &amp; format
             </h3>
             <p className="mt-2 text-xs sm:text-sm text-[#62616A] leading-relaxed max-w-md">
-              Looking for commercial video production, 3D CGI, AI-assisted visual creation, or ongoing Instagram &amp; LinkedIn growth? Send us your project brief directly.
+              Looking for commercial video production, 3D Animation, AI-assisted visual creation, or ongoing Instagram &amp; LinkedIn growth? Send us your project brief directly.
             </p>
             <a
               href={`mailto:${CONTACT_EMAIL}`}

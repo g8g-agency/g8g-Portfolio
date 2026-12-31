@@ -28,9 +28,9 @@ const SOLUTIONS = [
   },
   {
     icon: Box,
-    title: 'CGI & 3D Content',
+    title: '3D animation & 3D Content',
     description:
-      'Photorealistic 3D product visualization, CGI commercials, and AI-assisted visuals that make brands stand out.',
+      'Photorealistic 3D product visualization, 3D animation commercials, and AI-assisted visuals that make brands stand out.',
   },
   {
     icon: Megaphone,
@@ -48,7 +48,7 @@ const SOLUTIONS = [
     icon: Sparkles,
     title: 'Creative Campaigns',
     description:
-      'Integrated visual campaigns uniting film, CGI, and social storytelling for launches and long-term brand value.',
+      'Integrated visual campaigns uniting film, 3D animation, and social storytelling for launches and long-term brand value.',
   },
 ]
 
@@ -61,7 +61,7 @@ const APPROACH_PILLARS = [
   {
     step: '02',
     title: 'Creative Direction & Content',
-    description: 'Scripting, filming, 3D CGI, and AI-assisted visual storytelling built for attention.',
+    description: 'Scripting, filming, 3D Animation, and AI-assisted visual storytelling built for attention.',
   },
   {
     step: '03',
@@ -119,7 +119,7 @@ export function AboutLandingView() {
                 More Than a Production Company &mdash; We Build Brands Online.
               </h2>
               <p className="mt-4 text-xs sm:text-sm text-[#62616A] leading-relaxed">
-                G8G Media is the creative media, video production, and digital brand growth division of G8G Agency. We unite filmmaking, 3D CGI, AI-assisted visual creation, content strategy, and Instagram &amp; LinkedIn management so brands stand out everywhere audiences look.
+                G8G Media is the creative media, video production, and digital brand growth division of G8G Agency. We unite filmmaking, 3D Animation, AI-assisted visual creation, content strategy, and Instagram &amp; LinkedIn management so brands stand out everywhere audiences look.
               </p>
             </div>
           </div>

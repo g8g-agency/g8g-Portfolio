@@ -2,11 +2,73 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─── Typography Variables ─────────────────────────── */
+/* ─── Centralised Design Tokens: G8G Media Brand System ───── */
 :root {
-  --font-space-grotesk: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-instrument-serif: 'Instrument Serif', Georgia, serif;
+  /* 1. Brand & Supporting Colours */
+  --color-brand-orange: #F15A0A;
+  --color-brand-burnt: #B83000;
+  --color-brand-sunlight: #FF8A24;
+  --color-brand-cream: #F8E8D8;
+
+  --color-ink: #171411;
+  --color-soft-white: #FFF7EF;
+  --color-warm-grey: #654B3D;
+  --color-border-warm: #E7D2BC;
+
+  /* RGB Channels for Tailwind Alpha Modifiers (e.g. bg-cream/95) */
+  --rgb-brand-orange: 241 90 10;
+  --rgb-brand-burnt: 184 48 0;
+  --rgb-brand-sunlight: 255 138 36;
+  --rgb-brand-cream: 248 232 216;
+  --rgb-ink: 23 20 17;
+  --rgb-soft-white: 255 247 239;
+  --rgb-warm-grey: 101 75 61;
+  --rgb-border-warm: 231 210 188;
+
+  /* Semantic Backwards-Compatible Aliases */
+  --color-orange-primary: var(--color-brand-orange);
+  --color-orange-bright: var(--color-brand-sunlight);
+  --color-orange-deep: var(--color-brand-burnt);
+  --color-orange-rust: #A83000;
+  --color-cream: var(--color-brand-cream);
+  --color-ivory: var(--color-soft-white);
+  --color-ink-muted: var(--color-warm-grey);
+
+  /* 2. Brand Gradients */
+  --gradient-brand-hero: linear-gradient(110deg, #A83000 0%, #B83000 28%, #E84A00 65%, #FF8A24 100%);
+  --gradient-brand-accent: linear-gradient(135deg, #B83000 0%, #F15A0A 55%, #FF8A24 100%);
+  --gradient-cream-surface: linear-gradient(135deg, #FFF7EF 0%, #F8E8D8 100%);
+
+  /* 3. Typography Families */
+  --font-display: 'Barlow Condensed', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-condensed: var(--font-display);
+  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Legacy font variable aliases mapped to universal system */
+  --font-space-grotesk: var(--font-display);
+  --font-inter: var(--font-body);
+
+  /* 4. Fluid Responsive Typography Scale (clamp) */
+  --text-hero: clamp(3rem, 8.5vw, 11.25rem);        /* 48px -> 180px */
+  --text-section: clamp(2.375rem, 5vw, 5.5rem);     /* 38px -> 88px */
+  --text-subheading: clamp(1.4375rem, 2.2vw, 2.25rem); /* 23px -> 36px */
+  --text-body: clamp(0.9375rem, 1.1vw, 1.125rem);   /* 15px -> 18px */
+  --text-nav: clamp(0.875rem, 1vw, 1.0625rem);      /* 14px -> 17px */
+  --text-label: clamp(0.6875rem, 0.8vw, 0.8125rem); /* 11px -> 13px */
+  --text-metric: clamp(3rem, 6.2vw, 7rem);          /* 48px -> 112px */
+
+  /* 5. Spacing, Radii, Shadows & Container Widths */
+  --space-section-y: clamp(3.5rem, 6vw, 6.5rem);
+  --space-container-x: clamp(1rem, 3vw, 2rem);
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+  --radius-pill: 9999px;
+  --shadow-card: 0 4px 24px -2px rgba(23, 20, 17, 0.06), 0 2px 8px -1px rgba(23, 20, 17, 0.04);
+  --shadow-card-hover: 0 16px 36px -4px rgba(23, 20, 17, 0.10), 0 6px 16px -2px rgba(23, 20, 17, 0.05);
+  --shadow-pill: 0 2px 10px rgba(23, 20, 17, 0.08);
+  --container-max: 1300px;
 }
 
 /* ─── Base ─────────────────────────────────────────── */
@@ -48,6 +110,92 @@
   .animate-industry-marquee {
     animation: marquee 55s linear infinite;
   }
+  .g8g-loop-trace,
+  .g8g-ring-orbit,
+  .g8g-eight-float,
+  .g8g-floor-pulse,
+  .g8g-sunlight-breathe {
+    animation: none !important;
+  }
+}
+
+@keyframes g8g-loop-trace {
+  0% {
+    stroke-dashoffset: 320;
+    opacity: 0.7;
+  }
+  50% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -320;
+    opacity: 0.7;
+  }
+}
+
+@keyframes g8g-ring-orbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.g8g-loop-trace {
+  stroke-dasharray: 320;
+  animation: g8g-loop-trace 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.g8g-ring-orbit {
+  animation: g8g-ring-orbit 4.5s linear infinite;
+}
+
+@keyframes g8g-eight-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: drop-shadow(0 0 22px rgba(255, 210, 110, 0.55));
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) scale(1.025);
+    filter: drop-shadow(0 0 32px rgba(255, 232, 165, 0.8));
+  }
+}
+
+@keyframes g8g-floor-pulse {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scaleX(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scaleX(0.92);
+  }
+}
+
+.g8g-eight-float {
+  animation: g8g-eight-float 2.6s ease-in-out infinite;
+}
+
+.g8g-floor-pulse {
+  animation: g8g-floor-pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes g8g-sunlight-breathe {
+  0%,
+  100% {
+    opacity: 0.34;
+  }
+  50% {
+    opacity: 0.44;
+  }
+}
+
+.g8g-sunlight-breathe {
+  animation: g8g-sunlight-breathe 8s ease-in-out infinite;
 }
 
 /* Hide floating Next dev indicator badges completely */
@@ -64,10 +212,10 @@ html {
 }
 
 body {
-  background-color: #FFFFFF;
-  color: #111111;
-  font-family: var(--font-inter), 'Inter', sans-serif;
-  font-size: 1rem;
+  background-color: var(--color-soft-white);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
   line-height: 1.65;
   margin: 0;
   overflow-x: clip;
@@ -77,12 +225,20 @@ body {
 
 /* ─── Typography ────────────────────────────────────── */
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
+  font-family: var(--font-display);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.02;
   letter-spacing: -0.02em;
-  color: #111111;
+  color: var(--color-ink);
   margin: 0;
+}
+
+.font-metric {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.96;
+  letter-spacing: -0.025em;
 }
 
 p {
@@ -117,14 +273,14 @@ button {
 /* ─── Gradient Text Utility ─────────────────────────── */
 .gradient-text-brand,
 .gradient-text-pink-purple-cyan {
-  background: linear-gradient(135deg, #FF2E79 0%, #EE82FB 55%, #FF8A7A 100%);
+  background: var(--gradient-brand-accent);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 /* ─── Focus visible ─────────────────────────────────── */
 :focus-visible {
-  outline: 2px solid #FF2E79;
+  outline: 2px solid var(--color-brand-orange);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -136,11 +292,11 @@ button {
   left: 1rem;
   z-index: 9999;
   padding: 0.5rem 1rem;
-  background: #FF2E79;
+  background: var(--color-brand-orange);
   color: #FFFFFF;
   font-weight: 700;
   border-radius: 6px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-body);
   transition: top 0.2s;
 }
 .skip-link:focus {
@@ -152,19 +308,19 @@ button {
   width: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #FAFAFA;
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #E9E6EB;
+  background: var(--color-border-warm);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #FF2E79;
+  background: var(--color-brand-orange);
 }
 
 /* ─── Selection ─────────────────────────────────────── */
 ::selection {
-  background: #FF2E79;
+  background: var(--color-brand-orange);
   color: #FFFFFF;
 }
 

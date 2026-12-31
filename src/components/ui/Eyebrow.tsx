@@ -15,13 +15,13 @@ export function Eyebrow({ children, className, dot = true }: EyebrowProps) {
   return (
     <p
       className={clsx(
-        'inline-flex items-center gap-2 font-display text-xs font-semibold uppercase tracking-[0.18em] text-text-muted',
+        'inline-flex items-center gap-2 font-body text-label font-semibold uppercase tracking-[0.16em] text-warm-grey',
         className,
       )}
     >
       {dot && (
         <span
-          className="h-1.5 w-1.5 rounded-full bg-accent flex-shrink-0"
+          className="h-1.5 w-1.5 rounded-full bg-brand-orange flex-shrink-0"
           aria-hidden="true"
         />
       )}

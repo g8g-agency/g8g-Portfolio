@@ -1,4 +1,5 @@
 import crypto from 'crypto'
+import net from 'net'
 import path from 'path'
 import { fileURLToPath } from 'url'
 import { buildConfig } from 'payload'
@@ -24,6 +25,12 @@ import { Posts } from './collections/Posts'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
+
+// Prevent Node.js Happy Eyeballs (250ms per-family timeout) from aborting dual-stack
+// Neon Postgres connections when IPv4/TLS handshake exceeds 250ms.
+if (typeof net.setDefaultAutoSelectFamily === 'function') {
+  net.setDefaultAutoSelectFamily(false)
+}
 
 const MIN_SECRET_LENGTH = 32
 let ephemeralDevSecret: string | undefined
@@ -115,6 +122,9 @@ export default buildConfig({
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
   db: postgresAdapter({
+    // Schema is managed via explicit Payload migrations in src/migrations/;
+    // disable automatic dev schema push ("Pulling schema from database...") on startup/HMR.
+    push: false,
     pool: {
       connectionString: getDatabaseConnectionString(),
     },

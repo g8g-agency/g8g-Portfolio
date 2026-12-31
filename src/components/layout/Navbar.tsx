@@ -3,37 +3,53 @@
 import React, { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { motion, AnimatePresence, useReducedMotion } from 'motion/react'
-import { Menu, X, ArrowRight } from 'lucide-react'
+import { Menu, X, Plus } from 'lucide-react'
 
 const navLinks = [
-  { label: 'Work', to: '/work' },
-  { label: 'Services', to: '/services/video-production' },
+  { label: 'Work', to: '/#work' },
+  { label: 'Services', to: '/#services' },
   { label: 'Blog', to: '/blog' },
-  { label: 'About', to: '/about' },
+  { label: 'About', to: '/#about' },
 ]
 
-/**
- * Navbar – Floating transparent glass header with curved corners in matching light shade (#EE82FB):
- * - Floats centered with curved pill shape (rounded-full)
- * - Transparent sheer glass: bg-[#EE82FB]/20 backdrop-blur-md, crisp glass border & subtle tinted shadow
- * - Left: g8gMEDIA logo
- * - Center: Work | Services | Blog | About links
- * - Right: Black pill "Start a Project →" button
- */
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const pathname = usePathname()
-  const reduced = useReducedMotion()
+  const [navVisible, setNavVisible] = useState(true)
 
-  /* Throttled scroll detection synced to display refresh */
+  useEffect(() => {
+    if (pathname !== '/') {
+      setNavVisible(true)
+      return
+    }
+    const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    const seen = sessionStorage.getItem('g8g_intro_seen') === '1'
+    if (reduced || seen) {
+      setNavVisible(true)
+      return
+    }
+    setNavVisible(false)
+    const onPhase = (e: Event) => {
+      const phase = (e as CustomEvent<string>).detail
+      if (phase === 'reveal' || phase === 'done') {
+        setNavVisible(true)
+      }
+    }
+    window.addEventListener('g8g-hero-phase', onPhase)
+    const safety = window.setTimeout(() => setNavVisible(true), 2600)
+    return () => {
+      window.removeEventListener('g8g-hero-phase', onPhase)
+      window.clearTimeout(safety)
+    }
+  }, [pathname])
+
   useEffect(() => {
     let ticking = false
     const handleScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          const isPast = window.scrollY > 15
+          const isPast = window.scrollY > 12
           setScrolled((prev) => (prev !== isPast ? isPast : prev))
           ticking = false
         })
@@ -44,7 +60,6 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  /* Lock body scroll when mobile menu is open */
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : ''
     return () => {
@@ -52,7 +67,6 @@ export function Navbar() {
     }
   }, [menuOpen])
 
-  /* Close menu on Escape */
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && menuOpen) setMenuOpen(false)
@@ -61,7 +75,6 @@ export function Navbar() {
     return () => window.removeEventListener('keydown', handleKey)
   }, [menuOpen])
 
-  /* Close menu when pathname changes */
   useEffect(() => {
     setMenuOpen(false)
   }, [pathname])
@@ -69,83 +82,79 @@ export function Navbar() {
   return (
     <>
       <header
-        className="fixed top-3 sm:top-4 md:top-5 left-0 right-0 z-50 flex justify-center px-3 sm:px-4 md:px-6 pointer-events-none transition-all duration-200"
+        className={`fixed top-3 sm:top-4 left-0 right-0 z-50 flex justify-center px-3 sm:px-6 pointer-events-none transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          navVisible ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-3'
+        }`}
         role="banner"
       >
         <div
-          className={`w-[min(100%,1220px)] rounded-full transition-all duration-300 pointer-events-auto shadow-[0_8px_30px_rgba(0,0,0,0.04)] ${
+          className={`pointer-events-auto w-[min(100%,1340px)] rounded-full border transition-all duration-200 px-5 sm:px-8 ${
             scrolled
-              ? 'bg-[#EE82FB]/35 backdrop-blur-xl py-2 px-4 sm:px-6 shadow-[0_12px_36px_rgba(0,0,0,0.08)]'
-              : 'bg-[#EE82FB]/20 backdrop-blur-md py-2.5 px-4 sm:px-6'
+              ? 'bg-soft-white/95 backdrop-blur-md border-border-warm py-2 shadow-[0_12px_32px_rgba(23,20,17,0.10)]'
+              : 'bg-cream/95 backdrop-blur-md border-border-warm/90 py-2.5 shadow-[0_8px_24px_rgba(23,20,17,0.07)]'
           }`}
         >
           <nav
-            className="flex items-center justify-between h-8 sm:h-9"
+            className="flex items-center justify-between h-10 sm:h-11"
             aria-label="Main navigation"
           >
-            {/* Left Group: Logo + Desktop Nav Links */}
-            <div className="flex items-center gap-6 sm:gap-8 lg:gap-10">
-              {/* Logo */}
-              <Link
-                href="/"
-                className="flex items-center group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] rounded-md shrink-0"
-                aria-label="G8G Media – Home"
-                onClick={() => setMenuOpen(false)}
-              >
-                <img
-                  src="/images/showcase/logo.png"
-                  alt="g8g MEDIA"
-                  className="h-6 sm:h-7 w-auto object-contain transition-transform duration-200 group-hover:scale-102"
-                  width={130}
-                  height={28}
-                />
-              </Link>
+            {/* Left: G8G Media Logo */}
+            <Link
+              href="/"
+              className="flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5A00] rounded-md shrink-0"
+              aria-label="G8G Media – Home"
+              onClick={() => setMenuOpen(false)}
+            >
+              <img
+                src="/images/showcase/logo.png"
+                alt="G8G Media"
+                className="h-6 sm:h-7 w-auto object-contain"
+                width={130}
+                height={28}
+              />
+            </Link>
 
-              {/* Desktop Nav Links (Space Grotesk, bold, separated, grey) */}
-              <div className="hidden md:flex items-center gap-5 lg:gap-7 xl:gap-8">
-                {navLinks.map((link) => {
-                  const isHash = link.to.includes('#')
-                  const isActive =
-                    !isHash &&
-                    (pathname === link.to ||
-                      (link.to !== '/' && pathname?.startsWith(link.to)))
+            {/* Center: Horizontal Navigation Links */}
+            <div className="hidden md:flex items-center gap-7 lg:gap-10">
+              {navLinks.map((link) => {
+                const isActive =
+                  pathname === link.to ||
+                  (link.to !== '/' && pathname?.startsWith(link.to))
 
-                  return (
-                    <Link
-                      key={link.label}
-                      href={link.to}
-                      className={`font-display text-[13.5px] sm:text-[14px] tracking-wide transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] rounded-sm px-1.5 py-0.5 ${
-                        isActive
-                          ? 'text-text-primary font-bold'
-                          : 'text-text-muted hover:text-text-primary font-semibold'
-                      }`}
-                    >
-                      {link.label}
-                    </Link>
-                  )
-                })}
-              </div>
+                return (
+                  <Link
+                    key={link.label}
+                    href={link.to}
+                    className={`font-body text-nav tracking-[0.01em] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange rounded-sm px-1.5 py-1 ${
+                      isActive
+                        ? 'text-ink font-bold underline decoration-brand-orange decoration-2 underline-offset-4'
+                        : 'text-warm-grey hover:text-ink font-semibold'
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                )
+              })}
             </div>
 
-            {/* Desktop CTA Button (Right) */}
+            {/* Right: Dark Rounded CTA with Contrasting Plus Square */}
             <div className="hidden md:flex items-center">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-1.5 bg-dark-pill text-white font-display text-xs font-semibold px-4 py-2 rounded-full hover:bg-[#242429] active:scale-95 transition-all duration-200 shadow-sm group"
+                className="inline-flex items-center gap-3 rounded-xl bg-ink hover:bg-[#2A201B] text-white font-body text-xs sm:text-[13px] font-semibold pl-4 pr-2 py-2 transition-colors duration-200 shadow-sm group"
               >
                 <span>Start a Project</span>
-                <ArrowRight
-                  size={13}
-                  className="transition-transform duration-200 group-hover:translate-x-0.5"
-                  aria-hidden="true"
-                />
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#2E231D] text-cream border border-white/10 transition-transform duration-200 group-hover:scale-105">
+                  <Plus size={14} strokeWidth={2.2} aria-hidden="true" />
+                </span>
               </Link>
             </div>
 
-            {/* Mobile hamburger button */}
+            {/* Mobile Hamburger Button */}
             <button
+              type="button"
               onClick={() => setMenuOpen(!menuOpen)}
-              className="md:hidden p-1.5 rounded-lg text-[#111111] hover:bg-black/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
+              className="md:hidden p-2 rounded-lg text-[#17120F] hover:bg-[#17120F]/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF5A00]"
               aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={menuOpen}
               aria-controls="mobile-nav-dialog"
@@ -156,67 +165,62 @@ export function Navbar() {
         </div>
       </header>
 
-      {/* Mobile navigation overlay */}
-      <AnimatePresence>
-        {menuOpen && (
-          <div className="fixed inset-0 z-40 md:hidden">
-            {/* Backdrop */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setMenuOpen(false)}
-              className="absolute inset-0 bg-black/25 backdrop-blur-sm"
-            />
+      {/* Mobile Navigation Overlay */}
+      {menuOpen && (
+        <div className="fixed inset-0 z-40 md:hidden">
+          <div
+            onClick={() => setMenuOpen(false)}
+            className="absolute inset-0 bg-[#17120F]/35 backdrop-blur-xs"
+          />
 
-            {/* Floating Mobile Card without harsh outlines */}
-            <motion.div
-              id="mobile-nav-dialog"
-              role="dialog"
-              aria-modal="true"
-              aria-label="Site navigation"
-              initial={reduced ? { opacity: 1 } : { opacity: 0, y: -16, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={reduced ? { opacity: 0 } : { opacity: 0, y: -16, scale: 0.98 }}
-              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-              className="relative mx-3 sm:mx-4 mt-20 max-w-md sm:mx-auto rounded-3xl bg-[#EE82FB]/90 backdrop-blur-xl p-6 flex flex-col justify-between shadow-2xl"
-            >
-              <div className="flex flex-col gap-4">
-                {navLinks.map((link) => {
-                  const isActive = pathname === link.to
+          <div
+            id="mobile-nav-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site navigation"
+            className="relative mx-3 mt-20 rounded-2xl bg-cream border border-border-warm p-6 flex flex-col justify-between shadow-2xl"
+          >
+            <div className="flex flex-col gap-1">
+              {navLinks.map((link) => {
+                const isActive =
+                  pathname === link.to ||
+                  (link.to !== '/' && pathname?.startsWith(link.to))
 
-                  return (
-                    <Link
-                      key={link.label}
-                      href={link.to}
-                      onClick={() => setMenuOpen(false)}
-                      className={`font-display text-lg tracking-wide py-2.5 border-b border-[#EE82FB]/20 ${
-                        isActive ? 'text-text-primary font-bold' : 'text-text-muted hover:text-text-primary font-semibold'
-                      }`}
-                    >
-                      {link.label}
-                    </Link>
-                  )
-                })}
-              </div>
+                return (
+                  <Link
+                    key={link.label}
+                    href={link.to}
+                    onClick={() => setMenuOpen(false)}
+                    className={`font-body text-lg py-3 border-b border-border-warm ${
+                      isActive
+                        ? 'text-brand-orange font-bold'
+                        : 'text-ink hover:text-brand-orange font-semibold'
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                )
+              })}
+            </div>
 
-              <div className="pt-5 border-t border-[#EE82FB]/20 flex flex-col gap-3 mt-4">
-                <Link
-                  href="/contact"
-                  onClick={() => setMenuOpen(false)}
-                  className="w-full flex items-center justify-center gap-2 bg-[#111111] text-white font-display text-xs sm:text-sm font-semibold py-2.5 rounded-full shadow-sm hover:bg-neutral-800"
-                >
-                  <span>Start a Project</span>
-                  <ArrowRight size={14} />
-                </Link>
-                <p className="text-[11px] text-[#111111]/70 text-center font-body">
-                  G8G Media · Creative Media &amp; Digital Brand Growth
-                </p>
-              </div>
-            </motion.div>
+            <div className="pt-5 flex flex-col gap-3">
+              <Link
+                href="/contact"
+                onClick={() => setMenuOpen(false)}
+                className="w-full inline-flex items-center justify-between rounded-xl bg-ink text-white font-body text-sm font-semibold pl-4 pr-2.5 py-2.5 shadow-sm hover:bg-[#2A201B]"
+              >
+                <span>Start a Project</span>
+                <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-[#2E231D] text-cream border border-white/10">
+                  <Plus size={14} strokeWidth={2.2} aria-hidden="true" />
+                </span>
+              </Link>
+              <p className="text-[11px] text-warm-grey text-center font-body">
+                G8G Media · Creative Media &amp; Digital Brand Growth
+              </p>
+            </div>
           </div>
-        )}
-      </AnimatePresence>
+        </div>
+      )}
     </>
   )
 }

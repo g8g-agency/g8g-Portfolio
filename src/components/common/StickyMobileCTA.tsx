@@ -34,22 +34,22 @@ export function StickyMobileCTA() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 80, opacity: 0 }}
           transition={{ duration: 0.25, ease: 'easeOut' }}
-          className="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-white/95 backdrop-blur-md border-t border-neutral-200/80 px-4 py-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgba(0,0,0,0.06)]"
+          className="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-soft-white/95 backdrop-blur-md border-t border-border-warm px-4 py-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgba(23,20,17,0.06)]"
           aria-label="Quick Action"
         >
           <div className="flex items-center justify-between gap-3 max-w-md mx-auto">
             <div>
-              <p className="font-display text-xs font-bold text-text-primary leading-tight">
+              <p className="font-body text-xs font-bold text-ink leading-tight">
                 Ready to grow your brand?
               </p>
-              <p className="text-[11px] text-text-muted">
+              <p className="font-body text-[11px] text-warm-grey">
                 Share your goals with us
               </p>
             </div>
 
             <Link
               href="/contact"
-              className="inline-flex items-center gap-1.5 bg-dark-pill text-white font-display text-xs font-semibold px-4 py-2 rounded-full shadow-sm active:scale-95 transition-all group shrink-0"
+              className="inline-flex items-center gap-1.5 bg-ink text-soft-white font-body text-xs font-semibold px-4 py-2 rounded-full shadow-sm active:scale-95 transition-all group shrink-0"
             >
               <span>Start a Project</span>
               <ArrowRight
