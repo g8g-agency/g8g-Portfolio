@@ -129,6 +129,11 @@ async function ensureMediaUpload(
     return existing.docs[0].id
   }
 
+  if (!process.env.BLOB_READ_WRITE_TOKEN && process.env.ALLOW_LOCAL_MEDIA_SEED !== 'true') {
+    console.warn(`BLOB_READ_WRITE_TOKEN not set; skipping media upload for ${relativePath}`)
+    return null
+  }
+
   const absolutePath = path.resolve(process.cwd(), relativePath)
   if (!fs.existsSync(absolutePath)) {
     console.warn(`Media file not found, skipping inline block: ${relativePath}`)
